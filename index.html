@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261130_V216_ARCHIVE_NO_TOTAL_SCORE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261130_V218_ARCHIVE_CLEAN_LABELS">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -3528,7 +3528,7 @@ function renderClassRanking(){
             const unit=points?Math.floor(bossPool/points):0;
             const bossDistributed=Object.values(scores).reduce((sum,v)=>sum+unit*Math.max(0,Number(v)||0),0);
             const warPoints=db.participationSystem?.weeks?.[weekKey]?.war||{};
-            const warTotal=Object.values(warPoints).reduce((sum,v)=>sum+Math.max(0,Number(v)||0),0);
+            const warTotal=db.users.filter(u=>u.uid||u.isGuest).reduce((sum,u)=>sum+Math.max(0,Number(warPoints[u.uid||('guest:'+String(u.guestId||u.id))])||0),0);
             const warDistributed=warTotal?db.users.filter(u=>u.uid||u.isGuest).reduce((sum,u)=>sum+Math.floor(warPool*Math.max(0,Number(warPoints[u.uid||('guest:'+String(u.guestId||u.id))])||0)/warTotal),0):0;
             return {total,truncated:Math.floor(total/100)*100,expense,reserve,points,unit,
                 bossPool,warPool,bossDistributed,warDistributed,distributed:bossDistributed+warDistributed+expense};
@@ -3920,6 +3920,10 @@ const closed=classWeekClosed(), canStart=closed;
             }).catch(e=>{excelLibraryPromise=null;throw e;});
             return excelLibraryPromise;
         }
+        function classArchiveAllocatedPool(a){
+            const value=(a.type==='war'||a.type==='siege')?a.pool:a.diamonds?.bossPool;
+            return value!=null&&Number.isFinite(Number(value))&&Number(value)>=0?Number(value):null;
+        }
         async function exportWeeklyArchiveExcel(index, archiveOverride=null){
             if(!isCurrentAdmin())return alert('운영진 이상만 보관함을 내보낼 수 있습니다.');
             if(!optionalCloudLoaded.has('archives'))return alert('보관 기록을 서버에서 읽는 중입니다.');
@@ -3931,7 +3935,7 @@ const closed=classWeekClosed(), canStart=closed;
                 const XLSX=await loadArchiveExcelLibrary();
                 const book=XLSX.utils.book_new();
                 const label=a.label||weekLabel(a.weekKey);
-                const meta=[['항목','값'],['보관 이름',label],['기록 종류',a.type==='war'?'쟁':a.type==='siege'?'공성전':'보스'],['주차 시작일',a.weekKey||''],['보관 시각',a.archivedAt||''],['보관 방식',a.archiveMode||'수동'],['총 분배 다이아',a.pool??a.diamonds?.total??0]];
+                const meta=[['항목','값'],['보관 이름',label],['기록 종류',a.type==='war'?'쟁':a.type==='siege'?'공성전':'보스'],['주차 시작일',a.weekKey||''],['보관 시각',a.archivedAt||''],['보관 방식',a.archiveMode||'수동'],['총 분배 다이아',classArchiveAllocatedPool(a)??'배정액 미확인']];
                 const metaSheet=XLSX.utils.aoa_to_sheet(meta.map(r=>r.map(excelSafe)));
                 metaSheet['!cols']=[{wch:22},{wch:65}];
                 XLSX.utils.book_append_sheet(book,metaSheet,'기록정보');
@@ -4098,7 +4102,7 @@ const closed=classWeekClosed(), canStart=closed;
                     const args=escapeAttribute(JSON.stringify([wk,r.name,r.paid!==r.amount,JSON.stringify(r.parts)]));
                     return `<div class="class-v134-archive-member flex flex-wrap justify-between items-center gap-2 border-t border-slate-700/50 py-2"><div class="class-v134-archive-member-text"><strong class="class-archive-nickname">${escapeHtml(r.name)}</strong> <span class="class-v134-day-scores">${r.boss||r.bossAmount?`· <span class="whitespace-nowrap">보스 ${f(r.boss)}점${r.bossAmount?' · '+f(r.bossAmount)+'💎':''}</span> `:''}${r.war||r.warAmount?`· <span class="whitespace-nowrap">쟁 ${f(r.war)}점${r.warAmount?' · '+f(r.warAmount)+'💎':''}</span> `:''}${r.siege?`· <span class="whitespace-nowrap">공성 ✓${r.siegeAmount?' · '+f(r.siegeAmount)+'💎':''}</span> `:''}${r.staff?`· <span class="whitespace-nowrap">운영진 ✓${r.staffAmount===null?' · 미확인':r.staffAmount?' · '+f(r.staffAmount)+'💎':''}</span> `:''} · <span class="whitespace-nowrap">💎 ${f(r.amount+(r.staffAmount??0))}</span>${r.paid>0&&r.paid<r.amount?` · 미지급 ${f(r.amount-r.paid)}`:''}</span></div>${r.amount?`<label><input type="checkbox" ${r.paid===r.amount?'checked':''} ${!c.complete||!cloudManager()||classCombinedBusy.has(wk+'|'+r.name)?'disabled':''} data-combined-args="${args}" onchange="this.disabled=true;classCombinedToggle(...JSON.parse(this.dataset.combinedArgs))"> ${state}</label>`:state}</div>`;
                 }).join('');
-                return `<details data-archive-week="combined-${wk}" class="bg-slate-900/70 border border-slate-700 rounded-xl p-3"><summary class="cursor-pointer text-amber-400 font-bold">${escapeHtml(weekLabel(wk))} 통합 내역</summary><div class="mt-3 text-xs text-slate-300 space-y-2"><div class="class-archive-actions"><button type="button" class="bg-emerald-800 text-white rounded px-2 py-1" ${c.complete?'':'disabled'} onclick="classExportCombined('${wk}')">엑셀 내보내기</button><label class="inline-flex items-center gap-2"><input type="checkbox" ${classArchiveOnlyPending?'checked':''} onchange="classArchiveOnlyPending=this.checked;renderWeeklyArchives()"> 미분배 인원만 보기</label></div><p class="class-archive-meta">총 분배 다이아 💎 ${f(c.grandTotal)}${c.operations===null?' (운영진 분배 미확인)':''} · 분배 완료 ${c.done}/${c.eligible}명 (참여 분배)</p>${c.estimated?'<p>과거 운영진 명단 미보관: 현재 직책 기준 추정액</p>':''}${c.warning?`<p class="text-red-500 font-bold">${escapeHtml(c.warning)}</p>`:''}<div class="space-y-1">${rows||'참여 내역 없음'}</div></div></details>`;
+                return `<details data-archive-week="combined-${wk}" class="bg-slate-900/70 border border-slate-700 rounded-xl p-3"><summary class="cursor-pointer text-amber-400 font-bold">${escapeHtml(weekLabel(wk))} 통합 내역</summary><div class="mt-3 text-xs text-slate-300 space-y-2"><div class="class-archive-actions"><button type="button" class="bg-emerald-800 text-white rounded px-2 py-1" ${c.complete?'':'disabled'} onclick="classExportCombined('${wk}')">엑셀 내보내기</button><label class="inline-flex items-center gap-2"><input type="checkbox" ${classArchiveOnlyPending?'checked':''} onchange="classArchiveOnlyPending=this.checked;renderWeeklyArchives()"> 미분배 인원만 보기</label></div><p class="class-archive-meta">총 분배 다이아 💎 ${f(c.grandTotal)}${c.operations===null?' (운영진 분배 미확인)':''} · 분배 완료 ${c.done}/${c.eligible}명 (참여 분배)</p>${c.warning?`<p class="text-red-500 font-bold">${escapeHtml(c.warning)}</p>`:''}<div class="space-y-1">${rows||'참여 내역 없음'}</div></div></details>`;
             }).join('');
         }
         let classStyledExcelPromise;
@@ -4117,11 +4121,11 @@ const closed=classWeekClosed(), canStart=closed;
                 sh.mergeCells('A1:H1');sh.getCell('A1').value='CLASS | GUILD MANAGEMENT';fill(sh.getCell('A1'),'FF403127','FFE9D2A0',true,18);sh.getRow(1).height=34;
                 sh.mergeCells('A2:H2');sh.getCell('A2').value=weekLabel(wk)+' 통합 주간 내역';fill(sh.getCell('A2'),'FF66503C','FFFFFFFF',true,14);sh.getRow(2).height=28;
                 const end=7+c.rows.length;const range=k=>`${k}7:${k}${end-1}`;const sumFormula=k=>c.rows.length?`SUM(${range(k)})`:'0';
-                sh.mergeCells('A3:H3');sh.mergeCells('A4:H4');sh.getCell('A3').value=c.operations===null?'총 분배 다이아 (운영진 분배 미확인)':c.estimated?'총 분배 다이아 (운영진 분배 추정 포함)':'총 분배 다이아';sh.getCell('A4').value={formula:sumFormula('F'),result:c.grandTotal};fill(sh.getCell('A3'),'FFE9DFCE','FF66503C',true);fill(sh.getCell('A4'),'FFF4EFE6','FF403127',true,16);sh.getCell('A4').numFmt='#,##0';
-                sh.getRow(4).height=28;sh.mergeCells('A5:H5');sh.getCell('A5').value=c.estimated?'과거 운영진 명단 미보관: 현재 직책 기준 추정액 · 분배 상태는 참여 분배 기준':'분배 상태는 참여 분배 기준';sh.getCell('A5').font={name:'맑은 고딕',size:10,color:{argb:'FF66503C'}};
+                sh.mergeCells('A3:H3');sh.mergeCells('A4:H4');sh.getCell('A3').value=c.operations===null?'총 분배 다이아 (운영진 분배 미확인)':'총 분배 다이아';sh.getCell('A4').value={formula:sumFormula('F'),result:c.grandTotal};fill(sh.getCell('A3'),'FFE9DFCE','FF66503C',true);fill(sh.getCell('A4'),'FFF4EFE6','FF403127',true,16);sh.getCell('A4').numFmt='#,##0';
+                sh.getRow(4).height=28;sh.mergeCells('A5:H5');sh.getCell('A5').value='분배 상태는 참여 분배 기준';sh.getCell('A5').font={name:'맑은 고딕',size:10,color:{argb:'FF66503C'}};
                 const bodyStyle=(cell,kind,j)=>{fill(cell,kind==='header'||kind==='total'?'FFF2F2F2':'FFFFFFFF','FF222222',kind!=='body');const edge={style:'thin',color:{argb:'FFD0D0D0'}};cell.border={top:edge,left:edge,bottom:edge,right:edge};if(kind==='body'&&j===1)cell.alignment={horizontal:'left',vertical:'middle',indent:1};if(kind!=='header'&&[6,7].includes(j)){const v=typeof cell.value==='object'&&cell.value!==null?cell.value.result:cell.value;cell.numFmt=Number.isInteger(v)?'#,##0':'#,##0.00';cell.alignment={horizontal:'right',vertical:'middle'};}};
                 const f=n=>Number(n).toLocaleString('ko-KR');const item=(mark,amount)=>amount===null?`${mark} · 미확인`:amount?`${mark} · ${f(amount)}💎`:mark;
-                const head=sh.getRow(6);head.values=['닉네임','보스','쟁','공성전','운영진','총 분배 다이아','미지급 (참여)','분배 상태'];head.eachCell((cell,j)=>bodyStyle(cell,'header',j));head.height=25;
+                const head=sh.getRow(6);head.values=['닉네임','보스','쟁','공성전','운영진','총 분배 다이아','미지급','분배 상태'];head.eachCell((cell,j)=>bodyStyle(cell,'header',j));head.height=25;
                 c.rows.forEach((r,i)=>{const n=i+7;const row=sh.getRow(n);row.values=[r.name,r.boss||r.bossAmount?item(f(r.boss)+'점',r.bossAmount):null,r.war||r.warAmount?item(f(r.war)+'점',r.warAmount):null,r.siege?item('✓',r.siegeAmount):null,r.staff?item('✓',r.staffAmount):null,r.amount+(r.staffAmount??0)?{formula:`SUM(${r.amount},${r.staffAmount??0})`,result:r.amount+(r.staffAmount??0)}:null,(r.amount-r.paid)||null,r.amount===0?'대상 아님':r.paid===r.amount?'완료':r.paid>0?'일부 완료':'대기'];row.height=22;for(let j=1;j<=8;j++)bodyStyle(row.getCell(j),'body',j);});
                 const total=sh.getRow(end);const sums=k=>c.rows.reduce((n,r)=>n+(r[k]??0),0);total.values=['합계',item(f(sums('boss'))+'점',sums('bossAmount')),item(f(sums('war'))+'점',sums('warAmount')),item(c.rows.filter(r=>r.siege).length+'명',sums('siegeAmount')),item(c.rows.filter(r=>r.staff).length+'명',c.operations===null?null:c.staffTotal),{formula:sumFormula('F'),result:c.grandTotal},{formula:sumFormula('G'),result:c.total-c.paid},`${c.done}/${c.eligible}`];total.eachCell((cell,j)=>bodyStyle(cell,'total',j));total.height=25;
                 const bytes=await book.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const link=document.createElement('a');link.href=url;link.download=excelFileName('CLASS_'+weekLabel(wk)+'_통합내역')+'.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -4147,7 +4151,7 @@ const closed=classWeekClosed(), canStart=closed;
                         const box=Number(e.amount)>0?(checked?'분배 완료':'분배 대기'):'';
                         return `<div class="class-v134-archive-member flex flex-wrap justify-between gap-2 border-t border-slate-700/50 py-2"><span class="class-v134-archive-member-text"><strong class="class-archive-nickname">${escapeHtml(e.name)}</strong> · ${a.type==='war'?Number(e.score||0).toLocaleString()+'점':Number(e.weight||1).toFixed(2)+'배'} · 💎 ${Number(e.amount||0).toLocaleString()}</span>${box}</div>`;
                     }).join('');
-                    return `<details data-archive-week="${escapeAttribute(a.weekKey||'')}-${a.type}-${index}" class="bg-slate-900/70 border border-slate-700 rounded-xl p-3"><summary class="cursor-pointer text-amber-400 font-bold">${escapeHtml(a.label||weekLabel(a.weekKey)+' '+(a.type==='war'?'쟁 참여 기록':'공성전 기록'))}${a.archiveMode==='auto'?' <span class="text-xs text-emerald-300 ml-2">자동 보관</span>':(a.archiveMode==='manual'||!a.archiveMode)?' <span class="text-xs text-slate-400 ml-2">수동 보관</span>':''}</summary><div class="mt-3 text-xs text-slate-300 space-y-2"><div class="class-archive-actions"><button onclick="editArchiveLabel(${index})" class="bg-slate-700 text-amber-300 rounded px-2 py-1">주차 이름 수정</button><button onclick="exportWeeklyArchiveExcel(${index})" class="bg-emerald-800 text-white rounded px-2 py-1">엑셀 내보내기</button><button onclick="deleteWeeklyArchive(${index})" class="bg-red-900/60 text-red-200 rounded px-2 py-1">내역 삭제</button></div><p class="class-archive-meta">보관 시각: ${escapeHtml(new Date(a.archivedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))}</p><p class="class-archive-meta">총 분배 다이아 💎 ${Number(a.pool||0).toLocaleString()} · 분배 완료 ${completed}/${eligible.length}명</p>${rows||'<p>참여 내역 없음</p>'}</div></details>`;
+                    return `<details data-archive-week="${escapeAttribute(a.weekKey||'')}-${a.type}-${index}" class="bg-slate-900/70 border border-slate-700 rounded-xl p-3"><summary class="cursor-pointer text-amber-400 font-bold">${escapeHtml(a.label||weekLabel(a.weekKey)+' '+(a.type==='war'?'쟁 참여 기록':'공성전 기록'))}${a.archiveMode==='auto'?' <span class="text-xs text-emerald-300 ml-2">자동 보관</span>':(a.archiveMode==='manual'||!a.archiveMode)?' <span class="text-xs text-slate-400 ml-2">수동 보관</span>':''}</summary><div class="mt-3 text-xs text-slate-300 space-y-2"><div class="class-archive-actions"><button onclick="editArchiveLabel(${index})" class="bg-slate-700 text-amber-300 rounded px-2 py-1">주차 이름 수정</button><button onclick="exportWeeklyArchiveExcel(${index})" class="bg-emerald-800 text-white rounded px-2 py-1">엑셀 내보내기</button><button onclick="deleteWeeklyArchive(${index})" class="bg-red-900/60 text-red-200 rounded px-2 py-1">내역 삭제</button></div><p class="class-archive-meta">보관 시각: ${escapeHtml(new Date(a.archivedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))}</p><p class="class-archive-meta">총 분배 다이아 💎 ${classArchiveAllocatedPool(a)?.toLocaleString()??'배정액 미확인'} · 분배 완료 ${completed}/${eligible.length}명</p>${rows||'<p>참여 내역 없음</p>'}</div></details>`;
                 }
                 const scores=Object.entries(a.scores||{}).sort((x,y)=>y[1]-x[1]);
                 const d=a.diamonds||{};
@@ -4165,7 +4169,7 @@ const closed=classWeekClosed(), canStart=closed;
                     <div class="mt-3 text-xs text-slate-300 space-y-2">
                         <div class="class-archive-actions"><button onclick="editArchiveLabel(${index})" class="bg-slate-700 text-amber-300 rounded px-2 py-1">주차 이름 수정</button><button onclick="exportWeeklyArchiveExcel(${index})" class="bg-emerald-800 text-white rounded px-2 py-1">엑셀 내보내기</button><button onclick="deleteWeeklyArchive(${index})" class="bg-red-900/60 text-red-200 rounded px-2 py-1">내역 삭제</button></div>
                         <p class="class-archive-meta">보관 시각: ${escapeHtml(new Date(a.archivedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))}</p>
-                        <p class="class-archive-meta">총 분배 다이아 💎 ${Number(d.total||0).toLocaleString()} · 분배 완료 ${completed}/${eligible.length}명</p>
+                        <p class="class-archive-meta">총 분배 다이아 💎 ${classArchiveAllocatedPool(a)?.toLocaleString()??'배정액 미확인'} · 분배 완료 ${completed}/${eligible.length}명</p>
                         <div class="space-y-1">${rows||'참여 내역 없음'}</div>
                     </div></details>`;
             }).join('')||'<p class="text-xs text-slate-400">보관된 주차 내역이 없습니다.</p>');

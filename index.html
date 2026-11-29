@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261127_V206_LEGEND_COMPLETE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261129_V207_PERFORMANCE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1366,6 +1366,7 @@ let classRankingRenderSignature='';
           if(userCloudReleaseTimer!==null){clearTimeout(userCloudReleaseTimer);userCloudReleaseTimer=null;}
           if(userCloudStop){userCloudStop();userCloudStop=null;}userCloudScope='';
           classWarmSession=false;
+          classMemberRenderedHtml=null;
           classRankReset();
           if(cloudViewTimer!==null){clearTimeout(cloudViewTimer);cloudViewTimer=null;}
           cloudReady=false; sharedDataLoaded=false; window.__sharedData=null; window.__archiveData=null; lastRenderedCloudState=null;
@@ -1531,8 +1532,12 @@ const subscriptions={
           if(cloudViewTimer!==null)return;
           cloudViewTimer=setTimeout(()=>{cloudViewTimer=null;buildCloudView();},35);
         }
-        function subscribeCloud() {
+        function subscribeCloud(verifiedUid, verifiedProfile) {
           detachCloud();
+          if(verifiedUid===cloudUser?.uid && verifiedProfile && verifiedProfile.approved!==false){
+            profileDocs.set(verifiedUid,verifiedProfile);
+            classWarmSession=true;
+          }
                                                                                               
                                                                                            
           cloudSubscriptionsStarted=true;
@@ -1775,11 +1780,11 @@ const subscriptions={
         let ownProfileGateUnsub = null;
         let authGateSequence = 0;
         let cloudSubscriptionsStarted = false;
-        function startCloudAfterVerifiedProfile(uid, sequence) {
+        function startCloudAfterVerifiedProfile(uid, sequence, verifiedProfile) {
           if(sequence!==authGateSequence || cloudUser?.uid!==uid || cloudSubscriptionsStarted) return;
           cloudSubscriptionsStarted=true;
           if(ownProfileGateUnsub){ownProfileGateUnsub();ownProfileGateUnsub=null;}
-          subscribeCloud();
+          subscribeCloud(uid, verifiedProfile);
         }
         auth.onAuthStateChanged(user=>{
           const sequence = ++authGateSequence;
@@ -1796,7 +1801,7 @@ const subscriptions={
                                                                     
             if(!s.exists || s.metadata.fromCache || s.metadata.hasPendingWrites)return;
             if(s.data().approved===false){showAuthError(s.data().approvalDecidedAt?'가입 신청이 거절된 계정입니다. 관리자에게 문의하세요.':'가입 승인 대기 중입니다. 관리자가 승인하면 자동으로 접속됩니다.');return;}
-            startCloudAfterVerifiedProfile(uid, sequence);
+            startCloudAfterVerifiedProfile(uid, sequence, s.data());
           },e=>{
             if(sequence===authGateSequence)showAuthError('회원 정보 확인 실패: '+errorText(e));
           });
@@ -2399,19 +2404,12 @@ const subscriptions={
         }
          
         function fitGuildMemberNames() {
-            document.querySelectorAll('#member-list-view .guild-member-name').forEach(el => {
-                el.style.fontSize = '';
-                el.style.whiteSpace = 'nowrap';
-                el.style.overflowWrap = '';
-                if (el.scrollWidth > el.clientWidth + 1) {
-                    el.style.fontSize = '10px';
-                }
-                 
-                if (el.scrollWidth > el.clientWidth + 1) {
-                    el.style.whiteSpace = 'normal';
-                    el.style.overflowWrap = 'anywhere';
-                }
-            });
+            const names=[...document.querySelectorAll('#member-list-view .guild-member-name')];
+            names.forEach(el=>{el.style.fontSize='';el.style.whiteSpace='nowrap';el.style.overflowWrap='';});
+            const narrow=names.filter(el=>el.scrollWidth>el.clientWidth+1);
+            narrow.forEach(el=>{el.style.fontSize='10px';});
+            const wrap=narrow.filter(el=>el.scrollWidth>el.clientWidth+1);
+            wrap.forEach(el=>{el.style.whiteSpace='normal';el.style.overflowWrap='anywhere';});
         }
         window.addEventListener('resize', () => fitGuildMemberNames());
 function classRankings(users, scores, weekData) {
@@ -2474,6 +2472,7 @@ function renderClassRanking(){
     foot.title=valid&&Number.isFinite(base.capturedAtMs)?'실제 기준 수집: '+new Date(base.capturedAtMs).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'현재 시간대 기준 데이터가 아직 없습니다.';
 }
 
+        let classMemberRenderedHtml=null;
         function renderMembers() {
             const sorted = db.users.slice().sort((a,b)=>Number(b.power||0)-Number(a.power||0));
             const week = currentWeekKey();
@@ -2509,8 +2508,12 @@ function renderClassRanking(){
                         </div>
                     </div>`;
             });
-            document.getElementById('member-list-view').innerHTML = html;
-            fitGuildMemberNames();
+            const memberList=document.getElementById('member-list-view');
+            if(classMemberRenderedHtml!==html || !memberList.hasChildNodes()){
+                memberList.innerHTML=html;
+                classMemberRenderedHtml=html;
+                if(classCurrentPage()==='members')fitGuildMemberNames();
+            }
             const memberManageTrigger = document.getElementById('class-member-manage-trigger');
             if (memberManageTrigger) memberManageTrigger.style.display = isCurrentAdmin() ? 'inline-flex' : 'none';
             document.getElementById('total-member-count').innerText = `${sorted.length}명`;
@@ -4074,7 +4077,7 @@ const closed=classWeekClosed(), canStart=closed;
 
         setInterval(() => {
             const pane = document.getElementById('content-boss-sched-2');
-            if (pane && !pane.classList.contains('hidden') && db.currentUser) renderBossPreview();
+            if (classCurrentPage()==='boss' && pane && !pane.classList.contains('hidden') && db.currentUser) renderBossPreview();
             else if(db.currentUser && !document.getElementById('maintenance-modal')?.classList.contains('hidden')) renderMaintenanceSchedules();
             if(db.currentUser){
 const kstWeek=calendarWeekKey();
@@ -4329,7 +4332,7 @@ const kstWeek=calendarWeekKey();
 <script id="class-dashboard-script">
 (function(){
 const $=id=>document.getElementById(id);
-function page(name){if(name==='admin'&&!isCurrentAdmin())name='home';document.querySelectorAll('.class-page').forEach(x=>x.classList.toggle('active',x.dataset.page===name));document.querySelectorAll('.class-nav button').forEach(x=>x.classList.toggle('active',x.dataset.target===name));if(typeof window.classSyncCloudSections==='function')window.classSyncCloudSections();window.scrollTo({top:0,behavior:'instant'});if(name==='home')refreshHome();if(typeof window.classV45Refresh==='function')window.classV45Refresh();}
+function page(name){if(name==='admin'&&!isCurrentAdmin())name='home';document.querySelectorAll('.class-page').forEach(x=>x.classList.toggle('active',x.dataset.page===name));document.querySelectorAll('.class-nav button').forEach(x=>x.classList.toggle('active',x.dataset.target===name));if(typeof window.classSyncCloudSections==='function')window.classSyncCloudSections();window.scrollTo({top:0,behavior:'instant'});if(name==='home')refreshHome();if(name==='members')fitGuildMemberNames();if(name==='boss')renderBossPreview();if(typeof window.classV45Refresh==='function')window.classV45Refresh();}
 function renderClassHomeRatios(){
  const el=document.getElementById('class-home-ratio-chart');if(!el||typeof db==='undefined'||!db)return;
  const r=db.participationSystem?.ratios||{reserve:5,operations:20,war:55,boss:20};

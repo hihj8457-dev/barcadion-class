@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261129_V207_PERFORMANCE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261130_V207_COMBINED_ARCHIVE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -595,6 +595,9 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
 <style>.class-catalog-result img[src*="assets/skills/"]{width:34px!important;height:34px!important;object-fit:contain}</style>
 <style id="class-v204-unique-style">#class-catalog-tooltip .class-catalog-tip-unique{border-top:1px solid #795147;padding:9px 0 10px;overflow-wrap:anywhere}#class-catalog-tooltip .class-catalog-unique-title{display:flex;gap:7px;align-items:center;color:#eee!important;font-weight:600}#class-catalog-tooltip .class-catalog-unique-mark{color:#c17add!important}#class-catalog-tooltip .class-catalog-unique-name{padding-left:19px;color:#dfa16a!important;font-weight:600}#class-catalog-tooltip .class-catalog-unique-effect{padding-left:19px;color:#d2d2d2!important;line-height:1.55}</style>
 <style>#class-catalog-tooltip.class-legend-tip{background:radial-gradient(ellipse at 77% 4%,#94752d 0%,#40351c 23%,#1a1b1b 52%,#171919 100%);border-color:#a58a49;box-shadow:0 0 0 2px #302a1d,0 8px 25px #0009;color:#eee8dc!important}#class-catalog-tooltip.class-legend-tip .class-catalog-tip-head,#class-catalog-tooltip.class-legend-tip .class-catalog-tip-unique,#class-catalog-tooltip.class-legend-tip .class-catalog-tip-foot{border-color:#746344}#class-catalog-tooltip.class-legend-tip .class-catalog-tip-head img{width:72px;height:80px;border-color:#a58a49}#class-catalog-tooltip.class-legend-tip .class-catalog-tip-stats{color:#f0ede5!important}#class-catalog-tooltip.class-legend-tip .class-catalog-unique-name{color:#eab27b!important}</style>
+<style>
+.class-combined{color:#44372d;background:#faf7f0;padding:12px;border-radius:10px}.class-combined-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.class-combined-kpis>div{padding:10px;background:#eee5d6;border-radius:7px;display:flex;flex-direction:column;gap:4px}.class-combined-kpis strong{font-size:20px;color:#55412d}.class-combined-progress{height:7px;background:#e1dcd3;border-radius:10px;margin-top:12px;overflow:hidden}.class-combined-progress i{display:block;height:100%;background:#ab8b54}.class-combined table{width:100%;min-width:670px;border-collapse:collapse;font-size:12px;white-space:nowrap}.class-combined th,.class-combined td{padding:9px 6px;text-align:center;border-bottom:1px solid #e2d7c5}.class-combined th{background:#66503c;color:white}.class-combined tbody tr:nth-child(even){background:#eee8dc}.class-combined tfoot{background:#d8c9ad;font-weight:bold}.class-combined input{accent-color:#8a6939}.class-combined button:disabled{opacity:.45}
+</style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen"><div id="class-v131-save-indicator" role="status" aria-live="polite"></div>
 
@@ -1366,7 +1369,6 @@ let classRankingRenderSignature='';
           if(userCloudReleaseTimer!==null){clearTimeout(userCloudReleaseTimer);userCloudReleaseTimer=null;}
           if(userCloudStop){userCloudStop();userCloudStop=null;}userCloudScope='';
           classWarmSession=false;
-          classMemberRenderedHtml=null;
           classRankReset();
           if(cloudViewTimer!==null){clearTimeout(cloudViewTimer);cloudViewTimer=null;}
           cloudReady=false; sharedDataLoaded=false; window.__sharedData=null; window.__archiveData=null; lastRenderedCloudState=null;
@@ -1532,12 +1534,8 @@ const subscriptions={
           if(cloudViewTimer!==null)return;
           cloudViewTimer=setTimeout(()=>{cloudViewTimer=null;buildCloudView();},35);
         }
-        function subscribeCloud(verifiedUid, verifiedProfile) {
+        function subscribeCloud() {
           detachCloud();
-          if(verifiedUid===cloudUser?.uid && verifiedProfile && verifiedProfile.approved!==false){
-            profileDocs.set(verifiedUid,verifiedProfile);
-            classWarmSession=true;
-          }
                                                                                               
                                                                                            
           cloudSubscriptionsStarted=true;
@@ -1780,11 +1778,11 @@ const subscriptions={
         let ownProfileGateUnsub = null;
         let authGateSequence = 0;
         let cloudSubscriptionsStarted = false;
-        function startCloudAfterVerifiedProfile(uid, sequence, verifiedProfile) {
+        function startCloudAfterVerifiedProfile(uid, sequence) {
           if(sequence!==authGateSequence || cloudUser?.uid!==uid || cloudSubscriptionsStarted) return;
           cloudSubscriptionsStarted=true;
           if(ownProfileGateUnsub){ownProfileGateUnsub();ownProfileGateUnsub=null;}
-          subscribeCloud(uid, verifiedProfile);
+          subscribeCloud();
         }
         auth.onAuthStateChanged(user=>{
           const sequence = ++authGateSequence;
@@ -1801,7 +1799,7 @@ const subscriptions={
                                                                     
             if(!s.exists || s.metadata.fromCache || s.metadata.hasPendingWrites)return;
             if(s.data().approved===false){showAuthError(s.data().approvalDecidedAt?'가입 신청이 거절된 계정입니다. 관리자에게 문의하세요.':'가입 승인 대기 중입니다. 관리자가 승인하면 자동으로 접속됩니다.');return;}
-            startCloudAfterVerifiedProfile(uid, sequence, s.data());
+            startCloudAfterVerifiedProfile(uid, sequence);
           },e=>{
             if(sequence===authGateSequence)showAuthError('회원 정보 확인 실패: '+errorText(e));
           });
@@ -2404,12 +2402,19 @@ const subscriptions={
         }
          
         function fitGuildMemberNames() {
-            const names=[...document.querySelectorAll('#member-list-view .guild-member-name')];
-            names.forEach(el=>{el.style.fontSize='';el.style.whiteSpace='nowrap';el.style.overflowWrap='';});
-            const narrow=names.filter(el=>el.scrollWidth>el.clientWidth+1);
-            narrow.forEach(el=>{el.style.fontSize='10px';});
-            const wrap=narrow.filter(el=>el.scrollWidth>el.clientWidth+1);
-            wrap.forEach(el=>{el.style.whiteSpace='normal';el.style.overflowWrap='anywhere';});
+            document.querySelectorAll('#member-list-view .guild-member-name').forEach(el => {
+                el.style.fontSize = '';
+                el.style.whiteSpace = 'nowrap';
+                el.style.overflowWrap = '';
+                if (el.scrollWidth > el.clientWidth + 1) {
+                    el.style.fontSize = '10px';
+                }
+                 
+                if (el.scrollWidth > el.clientWidth + 1) {
+                    el.style.whiteSpace = 'normal';
+                    el.style.overflowWrap = 'anywhere';
+                }
+            });
         }
         window.addEventListener('resize', () => fitGuildMemberNames());
 function classRankings(users, scores, weekData) {
@@ -2472,7 +2477,6 @@ function renderClassRanking(){
     foot.title=valid&&Number.isFinite(base.capturedAtMs)?'실제 기준 수집: '+new Date(base.capturedAtMs).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'현재 시간대 기준 데이터가 아직 없습니다.';
 }
 
-        let classMemberRenderedHtml=null;
         function renderMembers() {
             const sorted = db.users.slice().sort((a,b)=>Number(b.power||0)-Number(a.power||0));
             const week = currentWeekKey();
@@ -2508,12 +2512,8 @@ function renderClassRanking(){
                         </div>
                     </div>`;
             });
-            const memberList=document.getElementById('member-list-view');
-            if(classMemberRenderedHtml!==html || !memberList.hasChildNodes()){
-                memberList.innerHTML=html;
-                classMemberRenderedHtml=html;
-                if(classCurrentPage()==='members')fitGuildMemberNames();
-            }
+            document.getElementById('member-list-view').innerHTML = html;
+            fitGuildMemberNames();
             const memberManageTrigger = document.getElementById('class-member-manage-trigger');
             if (memberManageTrigger) memberManageTrigger.style.display = isCurrentAdmin() ? 'inline-flex' : 'none';
             document.getElementById('total-member-count').innerText = `${sorted.length}명`;
@@ -3812,7 +3812,7 @@ const closed=classWeekClosed(), canStart=closed;
             const fields = [
                 ['길드 총 다이아',d.total],['백 단위 절사 다이아',d.truncated],['운영진 분배 ('+(db.participationSystem?.ratios?.operations??20)+'%)',d.expense],
                 ['길드 여유 자금 ('+(db.participationSystem?.ratios?.reserve??5)+'%)',d.reserve],['길드원 총 참여 점수',d.points],
-                ['보스 분배',d.bossPool],['쟁 분배',d.warPool],['보스 1점당 다이아',d.unit],['총 분배 다이아',d.distributed]
+                ['보스 배정 다이아',d.bossPool],['쟁 배정 다이아',d.warPool],['보스 1점당 다이아',d.unit],['총 배정·분배 금액',d.distributed]
             ];
             container.innerHTML = fields.map(([label,value])=>`<div class="flex justify-between gap-2"><span>${label}</span><strong class="text-amber-300">${Number(value).toLocaleString()}${label.includes('점수')?'점':' 다이아'}</strong></div>`).join('');
             const edit = document.getElementById('diamond-admin-edit');
@@ -3979,7 +3979,9 @@ const closed=classWeekClosed(), canStart=closed;
           try{
             const snap=await store.doc('guildPrivate/'+id).get();
             if(!snap.exists)throw new Error('백업 파일이 없습니다.');
-            for(const archive of snap.data().weeklyArchives||[]){
+            const archived=snap.data().weeklyArchives||[];
+            if(classCombinedWeek(archived,id.slice('archiveBackup_'.length)).complete)await classExportCombined(id.slice('archiveBackup_'.length),archived);
+            for(const archive of archived){
               await exportWeeklyArchiveExcel(-1,archive);
             }
           }catch(e){alert('서버 백업 내보내기 실패: '+errorText(e));}
@@ -4032,20 +4034,113 @@ const closed=classWeekClosed(), canStart=closed;
         function toggleArchiveDistribution(index, encodedName, checked) {
           return classSetArchiveDistribution(index,decodeURIComponent(encodedName),checked,'boss');
         }
+        let classArchiveTab='combined';
+        let classArchiveOnlyPending=false;
+        const classArchiveIdentity=a=>String(a.archivedAt||'')+'|'+String(a.weekKey||'')+'|'+String(a.type||'boss');
+        const classArchiveType=a=>a.type==='war'?'war':a.type==='siege'?'siege':'boss';
+        function classCombinedWeek(archives,wk){
+            const groups=['boss','war','siege'].map(t=>archives.filter(a=>a.weekKey===wk&&classArchiveType(a)===t));
+            const complete=groups.every(g=>g.length===1);
+            const chosen=groups.map(g=>g.length===1?g[0]:null);
+            const map=new Map(), keys=new Map();let ambiguous=false;
+            function row(name,key){
+                name=String(name||'');if(!name){ambiguous=true;return null;}
+                if(key){if(keys.has(name)&&keys.get(name)!==key)ambiguous=true;keys.set(name,key);}
+                if(!map.has(name))map.set(name,{name,boss:0,war:0,siege:0,parts:[]});
+                return map.get(name);
+            }
+            function part(r,a,key,amount){if(r&&amount>0)r.parts.push({id:classArchiveIdentity(a),key,amount,paid:a.distributionCompleted?.[key]===true});}
+            const [b,w,s]=chosen;
+            if(b)for(const [name,score] of Object.entries(b.scores||{})){
+                const r=row(name);if(!r)continue;r.boss=Math.max(0,Number(score)||0);part(r,b,name,Math.floor(r.boss)*Math.max(0,Number(b.diamonds?.unit)||0));
+            }
+            for(const a of [w,s].filter(Boolean)){
+                const seen=new Set();for(const e of a.entries||[]){
+                    const r=row(e.name,e.key);if(!r)continue;if(!e.key||seen.has(e.key))ambiguous=true;seen.add(e.key);
+                    if(a===w)r.war+=Math.max(0,Number(e.score)||0);else r.siege+=1;
+                    part(r,a,e.key,Math.max(0,Number(e.amount)||0));
+                }
+            }
+            const rows=[...map.values()].map(r=>{r.score=r.boss+r.war+r.siege;r.amount=r.parts.reduce((n,p)=>n+p.amount,0);r.paid=r.parts.reduce((n,p)=>n+(p.paid?p.amount:0),0);return r;}).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'ko'));
+            const sum=k=>rows.reduce((n,r)=>n+r[k],0);
+            return {wk,rows,complete:complete&&!ambiguous,warning:ambiguous?'닉네임 또는 회원 식별자가 중복되어 분배 확인을 잠갔습니다.':!complete?'보스·쟁·공성전 보관본이 각각 1개여야 통합 분배가 가능합니다. 누락 또는 중복 보관본을 확인하세요.':'',total:sum('amount'),paid:sum('paid'),score:sum('score'),eligible:rows.filter(r=>r.amount>0).length,done:rows.filter(r=>r.amount>0&&r.paid===r.amount).length};
+        }
+        const classCombinedBusy=new Set();
+        async function classCombinedToggle(wk,name,checked,expected){
+            if(!cloudManager()||!cloudReady)return alert('운영진 이상만 수정 가능합니다.');
+            const busy=wk+'|'+name;if(classCombinedBusy.has(busy))return;
+            const preview=classCombinedWeek(db.weeklyArchives||[],wk).rows.find(r=>r.name===name);
+            if(!preview||!confirm(checked?`${name} : 미지급 ${Math.max(0,preview.amount-preview.paid).toLocaleString('ko-KR')} 다이아 지급을 확인할까요?`:`${name} : 전체 분배 완료 표시를 취소할까요?`)){renderWeeklyArchives();return;}
+            classCombinedBusy.add(busy);
+            try{
+                await waitForPendingSaves();const ref=store.doc('guildPrivate/archives');
+                await store.runTransaction(async tx=>{
+                    const snap=await tx.get(ref);const all=clone(snap.data()?.weeklyArchives||[]);const c=classCombinedWeek(all,wk);const r=c.rows.find(x=>x.name===name);
+                    if(!c.complete||!r||!r.amount||JSON.stringify(r.parts)!==expected)throw Error('보관 또는 분배 상태가 변경되었습니다. 다시 확인하세요.');
+                    for(const p of r.parts){const a=all.find(x=>classArchiveIdentity(x)===p.id);a.distributionCompleted={...(a.distributionCompleted||{}),[p.key]:checked};a.distributionAudit={...(a.distributionAudit||{}),[p.key]:{checked,by:cloudUser.uid,at:new Date().toISOString()}};}
+                    tx.update(ref,{weeklyArchives:all});return all;
+                }).then(all=>{if(window.__archiveData)window.__archiveData.weeklyArchives=all;db.weeklyArchives=all;});
+                classSaveIndicator('통합 분배 상태 저장 완료');
+            }catch(e){alert('분배 상태 저장 실패: '+errorText(e));classSaveIndicator('분배 상태 저장 실패',true);}
+            finally{classCombinedBusy.delete(busy);renderWeeklyArchives();}
+        }
+        function classArchiveTabs(){return `<div class="flex flex-wrap gap-2 mb-3">${[['boss','보스'],['war','쟁'],['siege','공성전'],['combined','통합 내역']].map(([v,n])=>`<button type="button" class="rounded px-3 py-2 border ${classArchiveTab===v?'bg-amber-800 text-white':'bg-slate-700 text-slate-200'}" onclick="classArchiveTab='${v}';renderWeeklyArchives()">${n}</button>`).join('')}</div>`;}
+        function classCombinedRender(weeks){
+            return weeks.map(wk=>{
+                const c=classCombinedWeek(db.weeklyArchives||[],wk),f=n=>Number(n).toLocaleString('ko-KR');
+                const rows=c.rows.filter(r=>!classArchiveOnlyPending||(r.amount>r.paid)).map(r=>{
+                    const state=r.amount===0?'대상 아님':r.paid===r.amount?'완료':r.paid>0?'일부 완료':'대기';
+                    const args=escapeAttribute(JSON.stringify([wk,r.name,r.paid!==r.amount,JSON.stringify(r.parts)]));
+                    return `<tr><td>${escapeHtml(r.name)}</td><td>${f(r.boss)}</td><td>${f(r.war)}</td><td>${f(r.siege)}</td><td><strong>${f(r.score)}</strong></td><td>${f(r.amount)}</td><td>${f(r.amount-r.paid)}</td><td>${r.amount?`<label><input type="checkbox" ${r.paid===r.amount?'checked':''} ${!c.complete||!cloudManager()||classCombinedBusy.has(wk+'|'+r.name)?'disabled':''} data-combined-args="${args}" onchange="this.disabled=true;classCombinedToggle(...JSON.parse(this.dataset.combinedArgs))"> `:''}${state}${r.amount?'</label>':''}</td></tr>`;
+                }).join('');
+                return `<details data-archive-week="combined-${wk}" class="bg-slate-900/70 border border-slate-700 rounded-xl p-3 mb-3" open><summary class="cursor-pointer font-bold text-amber-400">${escapeHtml(weekLabel(wk))} 통합 내역 · ${c.done}/${c.eligible}명 완료</summary><div class="class-combined mt-3"><div class="class-combined-kpis">${[['총 분배 다이아',c.total],['전체 참여 점수',c.score],['분배 완료',c.paid],['미분배 다이아',c.total-c.paid]].map(([n,v])=>`<div><small>${n}</small><strong>${f(v)}</strong></div>`).join('')}</div><div class="class-combined-progress"><i style="width:${c.eligible?100*c.done/c.eligible:0}%"></i></div><p class="text-xs my-2">공성전 참여 1회 = 표시용 1점 · 운영진 별도 분배금 제외 · 실제 지급액 기준 합산</p>${c.warning?`<p class="text-red-500 font-bold my-2">${escapeHtml(c.warning)}</p>`:''}<div class="flex flex-wrap gap-3 items-center my-2"><button type="button" class="bg-emerald-800 text-white rounded px-3 py-2" ${c.complete?'':'disabled'} onclick="classExportCombined('${wk}')">엑셀 내보내기</button><label><input type="checkbox" ${classArchiveOnlyPending?'checked':''} onchange="classArchiveOnlyPending=this.checked;renderWeeklyArchives()"> 미분배 인원만 보기</label></div><div style="overflow-x:auto"><table><thead><tr>${['닉네임','보스','쟁','공성','총점','분배 다이아','미지급','분배 확인'].map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${rows||'<tr><td colspan="8">표시할 인원이 없습니다.</td></tr>'}</tbody><tfoot><tr>${['합계',...['boss','war','siege','score','amount'].map(k=>f(c.rows.reduce((n,r)=>n+r[k],0))),f(c.total-c.paid),`${c.done}/${c.eligible}`].map(v=>`<td>${v}</td>`).join('')}</tr></tfoot></table></div></div></details>`;
+            }).join('');
+        }
+        let classStyledExcelPromise;
+        function classLoadStyledExcel(){
+            if(window.ExcelJS)return Promise.resolve(window.ExcelJS);
+            if(!classStyledExcelPromise)classStyledExcelPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=()=>window.ExcelJS?resolve(window.ExcelJS):reject(Error('엑셀 라이브러리 로딩 실패'));s.onerror=()=>reject(Error('엑셀 라이브러리 연결 실패'));document.head.appendChild(s);}).catch(e=>{classStyledExcelPromise=null;throw e;});return classStyledExcelPromise;
+        }
+        async function classExportCombined(wk,override=null){
+            if(!cloudManager()||!cloudReady)return;
+            const c=classCombinedWeek(override||db.weeklyArchives||[],wk);if(!c.complete)return alert(c.warning);
+            const button=document.activeElement;if(button?.tagName==='BUTTON')button.disabled=true;
+            try{
+                const ExcelJS=await classLoadStyledExcel();const book=new ExcelJS.Workbook();const sh=book.addWorksheet('통합 주간 내역',{views:[{state:'frozen',ySplit:6}]});
+                sh.columns=[{width:24},{width:12},{width:12},{width:12},{width:12},{width:20},{width:20},{width:16}];
+                const fill=(cell,bg,fg,bold=false,size=11)=>{cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:bg}};cell.font={name:'맑은 고딕',size,bold,color:{argb:fg}};cell.alignment={vertical:'middle',horizontal:'center'};};
+                sh.mergeCells('A1:H1');sh.getCell('A1').value='CLASS | GUILD MANAGEMENT';fill(sh.getCell('A1'),'FF403127','FFE9D2A0',true,18);sh.getRow(1).height=34;
+                sh.mergeCells('A2:H2');sh.getCell('A2').value=weekLabel(wk)+' 통합 주간 내역';fill(sh.getCell('A2'),'FF66503C','FFFFFFFF',true,14);sh.getRow(2).height=28;
+                const end=6+c.rows.length;const range=k=>`${k}7:${k}${Math.max(7,end)}`;
+                for(const [l,r,label,value] of [['A','B','총 분배 다이아',{formula:`SUM(${range('F')})`,result:c.total}],['C','D','전체 참여 점수',{formula:`SUM(${range('E')})`,result:c.score}],['E','F','분배 완료',{formula:`SUM(${range('F')})-SUM(${range('G')})`,result:c.paid}],['G','H','미분배 다이아',{formula:`SUM(${range('G')})`,result:c.total-c.paid}]]){
+                    sh.mergeCells(`${l}3:${r}3`);sh.mergeCells(`${l}4:${r}4`);sh.getCell(`${l}3`).value=label;sh.getCell(`${l}4`).value=c.rows.length?value:0;fill(sh.getCell(`${l}3`),'FFE9DFCE','FF66503C',true);fill(sh.getCell(`${l}4`),'FFF4EFE6','FF403127',true,16);sh.getCell(`${l}4`).numFmt='#,##0';
+                }
+                sh.getRow(4).height=28;sh.mergeCells('A5:H5');sh.getCell('A5').value='공성 참여 1회 = 표시용 1점 | 운영진 별도 분배 제외 | 다운로드 시점의 지급 상태';sh.getCell('A5').font={name:'맑은 고딕',size:10,color:{argb:'FF66503C'}};
+                const head=sh.getRow(6);head.values=['닉네임','보스','쟁','공성','총점','분배 다이아','미지급','분배 상태'];head.eachCell(cell=>fill(cell,'FF66503C','FFFFFFFF',true));head.height=25;
+                c.rows.forEach((r,i)=>{const n=i+7;const row=sh.getRow(n);row.values=[r.name,r.boss,r.war,r.siege,{formula:`SUM(B${n}:D${n})`,result:r.score},r.amount,r.amount-r.paid,r.amount===0?'대상 아님':r.paid===r.amount?'완료':r.paid>0?'일부 완료':'대기'];row.height=22;row.eachCell((cell,j)=>{fill(cell,i%2?'FFF0E9DE':'FFFAF7F0',j===6?'FF8A601E':'FF44372D',j===5||j===6);if(j>=2&&j<=7)cell.numFmt='#,##0.##';if(j===1)cell.alignment={horizontal:'left',vertical:'middle'};});});
+                const total=sh.getRow(end+1);total.values=['합계',...['B','C','D','E','F','G'].map((k,i)=>c.rows.length?{formula:`SUM(${range(k)})`,result:c.rows.reduce((n,r)=>n+[r.boss,r.war,r.siege,r.score,r.amount,r.amount-r.paid][i],0)}:0),`${c.done}/${c.eligible}`];total.eachCell((cell,j)=>{fill(cell,'FFD8C9AD','FF44372D',true);if(j>=2&&j<=7)cell.numFmt='#,##0.##';});total.height=25;
+                const backup=book.addWorksheet('원본백업');backup.columns=[{width:12},{width:100}];backup.addRow(['순서','원본 JSON 조각']);const raw=JSON.stringify((override||db.weeklyArchives||[]).filter(a=>a.weekKey===wk));for(let i=0;i<raw.length;i+=15000)backup.addRow([i/15000+1,raw.slice(i,i+15000)]);
+                const bytes=await book.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const link=document.createElement('a');link.href=url;link.download=excelFileName('CLASS_'+weekLabel(wk)+'_통합내역')+'.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+            }catch(e){alert('통합 엑셀 내보내기 실패: '+errorText(e));}finally{if(button?.tagName==='BUTTON')button.disabled=false;}
+        }
+
         function renderWeeklyArchives() {
             const el=document.getElementById('weekly-archive-list');
             if(!el)return;
             if(!isCurrentAdmin()){el.innerHTML='';return;}
-            const opened=[...el.querySelectorAll('details[data-archive-week]')].filter(e=>e.open).map(e=>e.dataset.archiveWeek);
+            const previousDetails=[...el.querySelectorAll('details[data-archive-week]')];
+            const opened=previousDetails.filter(e=>e.open).map(e=>e.dataset.archiveWeek);
+            const closed=previousDetails.filter(e=>!e.open).map(e=>e.dataset.archiveWeek);
             const visibleWeeks=[...new Set((db.weeklyArchives||[]).map(a=>a.weekKey).filter(Boolean))].sort().reverse().slice(0,2);
-            el.innerHTML=db.weeklyArchives.map((a,index)=>({a,index})).filter(({a})=>window.__classShowOldArchives||visibleWeeks.includes(a.weekKey)).map(({a,index})=>{
+            el.innerHTML=classArchiveTabs();
+            if(classArchiveTab==='combined'){const weeks=window.__classShowOldArchives?[...new Set((db.weeklyArchives||[]).map(a=>a.weekKey).filter(w=>/^\d{4}-\d{2}-\d{2}$/.test(w)))].sort().reverse():visibleWeeks.filter(w=>/^\d{4}-\d{2}-\d{2}$/.test(w));el.insertAdjacentHTML('beforeend',classCombinedRender(weeks)||'<p>보관된 주차 내역이 없습니다.</p>');}else el.insertAdjacentHTML('beforeend',db.weeklyArchives.map((a,index)=>({a,index})).filter(({a})=>classArchiveType(a)===classArchiveTab&&(window.__classShowOldArchives||visibleWeeks.includes(a.weekKey))).map(({a,index})=>{
                 if(a.type==='war'||a.type==='siege'){
                     const entries=(a.entries||[]).slice().sort((x,y)=>(y.amount||0)-(x.amount||0));
                     const eligible=entries.filter(e=>Number(e.amount)>0);
                     const completed=eligible.filter(e=>a.distributionCompleted?.[e.key]===true).length;
                     const rows=entries.map(e=>{
                         const checked=a.distributionCompleted?.[e.key]===true;
-                        const box=Number(e.amount)>0?`<label class="inline-flex items-center gap-2 text-sm ${checked?'text-emerald-300':'text-slate-200'}"><input type="checkbox" ${checked?'checked':''} onchange="toggleParticipationArchiveDistribution(${index},'${encodeURIComponent(e.key)}',this.checked)">분배 완료</label>`:'';
+                        const box=Number(e.amount)>0?(checked?'분배 완료':'분배 대기'):'';
                         return `<div class="class-v134-archive-member flex flex-wrap justify-between gap-2 border-t border-slate-700/50 py-2"><span class="class-v134-archive-member-text"><strong class="class-archive-nickname">${escapeHtml(e.name)}</strong> · ${a.type==='war'?Number(e.score||0).toLocaleString()+'점':Number(e.weight||1).toFixed(2)+'배'} · 💎 ${Number(e.amount||0).toLocaleString()}</span>${box}</div>`;
                     }).join('');
                     return `<details data-archive-week="${escapeAttribute(a.weekKey||'')}-${a.type}-${index}" class="bg-slate-900/70 border border-slate-700 rounded-xl p-3"><summary class="cursor-pointer text-amber-400 font-bold">${escapeHtml(a.label||weekLabel(a.weekKey)+' '+(a.type==='war'?'쟁 참여 기록':'공성전 기록'))}${a.archiveMode==='auto'?' <span class="text-xs text-emerald-300 ml-2">자동 보관</span>':(a.archiveMode==='manual'||!a.archiveMode)?' <span class="text-xs text-slate-400 ml-2">수동 보관</span>':''}</summary><div class="mt-3 text-xs text-slate-300 space-y-2"><div class="class-archive-actions"><button onclick="editArchiveLabel(${index})" class="bg-slate-700 text-amber-300 rounded px-2 py-1">주차 이름 수정</button><button onclick="exportWeeklyArchiveExcel(${index})" class="bg-emerald-800 text-white rounded px-2 py-1">엑셀 내보내기</button><button onclick="deleteWeeklyArchive(${index})" class="bg-red-900/60 text-red-200 rounded px-2 py-1">내역 삭제</button></div><p class="class-archive-meta">보관 시각: ${escapeHtml(new Date(a.archivedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))}</p><p class="class-archive-meta">총 분배 다이아 💎 ${Number(a.pool||0).toLocaleString()} · 분배 완료 ${completed}/${eligible.length}명</p>${rows||'<p>참여 내역 없음</p>'}</div></details>`;
@@ -4059,7 +4154,7 @@ const closed=classWeekClosed(), canStart=closed;
                     const dayText=(days||Array(7).fill(0)).map((v,i)=>`<span class="whitespace-nowrap">${['월','화','수','목','금','토','일'][i]} ${Number(v||0).toLocaleString()+'점'}</span>`).join(' <span class="text-slate-600">·</span> ');
                     const amount=Math.floor(Math.max(0,Number(score||0)))*Number(d.unit||0);
                     const checked=a.distributionCompleted?.[name]===true;
-                    const checkbox=amount>0?`<label class="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold ${checked?'text-emerald-300':'text-slate-200'}"><input type="checkbox" class="w-4 h-4 accent-emerald-500" ${checked?'checked':''} onchange="toggleArchiveDistribution(${index},'${encodeURIComponent(name)}',this.checked)">분배 완료</label>`:'';
+                    const checkbox=amount>0?(checked?'분배 완료':'분배 대기'):'';
                     return `<div class="class-v134-archive-member flex flex-wrap justify-between items-center gap-2 border-t border-slate-700/50 py-2"><div class="class-v134-archive-member-text"><strong class="class-archive-nickname">${escapeHtml(name)}</strong> <span class="class-v134-day-scores">· ${dayText} · 총 합 ${Number(score).toLocaleString()}점 · 💎 ${amount.toLocaleString()}</span></div>${checkbox}</div>`;
                 }).join('');
                 return `<details data-archive-week="${escapeAttribute(a.weekKey||'')}" class="bg-slate-900/70 border border-slate-700 rounded-xl p-3"><summary class="cursor-pointer text-amber-400 font-bold">${escapeHtml(archiveDisplayLabel(a)+(a.type?"":" 보스 참여 기록"))}${a.archiveMode==='auto'?' <span class="text-xs text-emerald-300 ml-2">자동 보관</span>':a.archiveMode==='manual'?' <span class="text-xs text-slate-400 ml-2">수동 보관</span>':''}</summary>
@@ -4069,15 +4164,15 @@ const closed=classWeekClosed(), canStart=closed;
                         <p class="class-archive-meta">총 분배 다이아 💎 ${Number(d.total||0).toLocaleString()} · 분배 완료 ${completed}/${eligible.length}명</p>
                         <div class="space-y-1">${rows||'참여 내역 없음'}</div>
                     </div></details>`;
-            }).join('')||'<p class="text-xs text-slate-400">보관된 주차 내역이 없습니다.</p>';
+            }).join('')||'<p class="text-xs text-slate-400">보관된 주차 내역이 없습니다.</p>');
             const olderCount=(db.weeklyArchives||[]).filter(a=>!visibleWeeks.includes(a.weekKey)).length;
             if(olderCount)el.insertAdjacentHTML('beforeend',`<div class="mt-4 border-t border-slate-600 pt-3 text-xs text-slate-400">최근 2개 주차만 기본 표시합니다. 오래된 ${olderCount}개 보관본은 엑셀 백업 후 수동 삭제할 수 있습니다. <button type="button" class="underline text-amber-400" onclick="window.__classShowOldArchives=!window.__classShowOldArchives;renderWeeklyArchives()">${window.__classShowOldArchives?'오래된 보관본 숨기기':'백업·정리할 이전 보관본 표시'}</button></div>`);
-            [...el.querySelectorAll('details[data-archive-week]')].forEach(e=>{if(opened.includes(e.dataset.archiveWeek))e.open=true;});
+            [...el.querySelectorAll('details[data-archive-week]')].forEach(e=>{if(opened.includes(e.dataset.archiveWeek))e.open=true;else if(closed.includes(e.dataset.archiveWeek))e.open=false;});
         }
 
         setInterval(() => {
             const pane = document.getElementById('content-boss-sched-2');
-            if (classCurrentPage()==='boss' && pane && !pane.classList.contains('hidden') && db.currentUser) renderBossPreview();
+            if (pane && !pane.classList.contains('hidden') && db.currentUser) renderBossPreview();
             else if(db.currentUser && !document.getElementById('maintenance-modal')?.classList.contains('hidden')) renderMaintenanceSchedules();
             if(db.currentUser){
 const kstWeek=calendarWeekKey();
@@ -4332,7 +4427,7 @@ const kstWeek=calendarWeekKey();
 <script id="class-dashboard-script">
 (function(){
 const $=id=>document.getElementById(id);
-function page(name){if(name==='admin'&&!isCurrentAdmin())name='home';document.querySelectorAll('.class-page').forEach(x=>x.classList.toggle('active',x.dataset.page===name));document.querySelectorAll('.class-nav button').forEach(x=>x.classList.toggle('active',x.dataset.target===name));if(typeof window.classSyncCloudSections==='function')window.classSyncCloudSections();window.scrollTo({top:0,behavior:'instant'});if(name==='home')refreshHome();if(name==='members')fitGuildMemberNames();if(name==='boss')renderBossPreview();if(typeof window.classV45Refresh==='function')window.classV45Refresh();}
+function page(name){if(name==='admin'&&!isCurrentAdmin())name='home';document.querySelectorAll('.class-page').forEach(x=>x.classList.toggle('active',x.dataset.page===name));document.querySelectorAll('.class-nav button').forEach(x=>x.classList.toggle('active',x.dataset.target===name));if(typeof window.classSyncCloudSections==='function')window.classSyncCloudSections();window.scrollTo({top:0,behavior:'instant'});if(name==='home')refreshHome();if(typeof window.classV45Refresh==='function')window.classV45Refresh();}
 function renderClassHomeRatios(){
  const el=document.getElementById('class-home-ratio-chart');if(!el||typeof db==='undefined'||!db)return;
  const r=db.participationSystem?.ratios||{reserve:5,operations:20,war:55,boss:20};

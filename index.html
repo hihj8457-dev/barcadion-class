@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261202_V224_DAILY_BOSS_PERMISSION">
+    <meta name="class-build-id" content="CLASS_BUILD_20261202_V226_DAILY_BOSS_SERVER">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -4494,6 +4494,7 @@ function classRoutingAt(epoch){
   const upcoming=CLASS_ROTATION_ZONES.find(z=>z.from>epoch);
   return {day,known,today,nextBossDay,nextBoss,zone,upcoming};
 }
+window.classRoutingAt=classRoutingAt;
 function renderClassRouting(force=false,epoch=Date.now()){
   const el=document.getElementById('class-home-routing');if(!el)return;
   const minute=Math.floor(epoch/60000);if(!force&&minute===classRoutingLastMinute)return;
@@ -7069,13 +7070,13 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
 <style>
 #class-daily-dialog{position:fixed;inset:0;z-index:150;background:#0009;display:none;align-items:center;justify-content:center;padding:14px}#class-daily-dialog.open{display:flex}#class-daily-box{background:#fffaf3;color:#493426;border-radius:12px;padding:16px;width:min(100%,440px);max-height:92vh;overflow:auto;box-shadow:0 12px 40px #0005}#class-daily-box button{border:1px solid #bcaa98;border-radius:5px;padding:7px 10px;background:#fff;color:#493426;font-size:12px}#class-daily-box canvas{width:271px;max-width:100%;height:auto;display:block;border:0;margin:10px auto}#class-daily-box input{width:110px;border:1px solid #bba995;border-radius:4px;background:white;padding:4px;color:#493426}#class-daily-box .daily-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}#class-daily-note{font-size:12px;margin:8px 0;color:#795d46}
 </style>
-<div id="class-daily-dialog" role="dialog" aria-modal="true" aria-label="일일 보스 시간표"><div id="class-daily-box"><div style="display:flex;justify-content:space-between;align-items:center"><strong>일일 보스 시간표</strong><button onclick="classCloseDailyBoss()">닫기</button></div><div id="class-daily-note"></div><div class="daily-actions"><button onclick="classDailyMove(-1)">이전</button><button onclick="classDailyAuto()">자동 날짜</button><button onclick="classDailyMove(1)">다음</button></div><div id="class-daily-route" style="margin-top:8px"></div><div class="daily-actions" style="margin-top:8px"><button onclick="classDailyToggleEdit()">시간 수정</button><button onclick="classDailyResetTimes()">기본 시간 복원</button></div><div id="class-daily-edit" style="display:none;margin-top:8px"></div><canvas id="class-daily-canvas" aria-label="일일 보스 시간표 이미지"></canvas><div class="daily-actions"><button onclick="classDailyCopy()">이미지 복사</button><button onclick="classDailyDownload()">PNG 저장</button></div></div></div>
+<div id="class-daily-dialog" role="dialog" aria-modal="true" aria-label="일일 보스 시간표"><div id="class-daily-box"><div style="display:flex;justify-content:space-between;align-items:center"><strong>일일 보스 시간표</strong><button onclick="classCloseDailyBoss()">닫기</button></div><div id="class-daily-note"></div><div class="daily-actions"><button onclick="classDailyMove(-1)">이전</button><button onclick="classDailyAuto()">자동 날짜</button><button onclick="classDailyMove(1)">다음</button></div><div class="daily-actions" style="margin-top:8px"><button onclick="classDailyToggleEdit()">시간 수정</button><button onclick="classDailyResetTimes()">기본 시간 복원</button></div><div id="class-daily-edit" style="display:none;margin-top:8px"></div><canvas id="class-daily-canvas" aria-label="일일 보스 시간표 이미지"></canvas><div class="daily-actions"><button onclick="classDailyCopy()">이미지 복사</button><button onclick="classDailyDownload()">PNG 저장</button></div></div></div>
 <script>
 (function(){
  const $=id=>document.getElementById(id),dayMs=86400000;
  const dailyAllowed=()=>!!auth.currentUser&&isCurrentAdmin();
  function syncDailyPermission(){const allowed=dailyAllowed(),button=$('class-daily-boss-trigger');if(button)button.style.display=allowed?'inline-flex':'none';if(!allowed)$('class-daily-dialog').classList.remove('open');return allowed;}
- let manual=null,shown=null,signature='',rows=[],routeNotes={},timeNotes={},editing=false,baseRows=[];
+ let manual=null,shown=null,signature='',rows=[],timeNotes={},editing=false,baseRows=[];
  const dayKey=t=>localDateKey(new Date(t));
  const start=k=>kstDateFromKey(k).getTime();
  const shift=(k,n)=>dayKey(start(k)+n*dayMs);
@@ -7136,7 +7137,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
    const note=document.createElement('div');note.style.cssText='font-size:12px;margin-bottom:6px';note.textContent='출력용 시간만 변경됩니다. 실제 보스 타이머는 그대로 유지됩니다.';target.append(note);
    for(const r of baseRows){const l=document.createElement('label');l.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;font-size:12px';l.append(document.createTextNode(r.name+' · 기본 '+hhmm(r.t)));const input=document.createElement('input');input.type='time';input.value=timeNotes[shown+'|'+r.key]||hhmm(r.t);input.onchange=()=>{if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(input.value)){input.value=hhmm(r.t);delete timeNotes[shown+'|'+r.key];}else if(input.value===hhmm(r.t))delete timeNotes[shown+'|'+r.key];else timeNotes[shown+'|'+r.key]=input.value;applyTimes();draw();};l.append(input);target.append(l);}
  }
- function getRoute(k,name){return routeNotes[k+'|'+name]||'';}
+ function getRoute(k,name){if(!['라세리엔','툴칸'].includes(name))return '';const r=window.classRoutingAt?.(start(k));if(!r?.known)return '';const base=name==='라세리엔'?Date.UTC(2026,10,23):Date.UTC(2026,10,22);const step=name==='라세리엔'?1:7;const offset=(r.day-base)/86400000/step;if(!Number.isInteger(offset))return '';return String(((offset+2)%3+3)%3+1);}
  function draw(){
    const c=$('class-daily-canvas'),w=271,cols=[0,85,184,270],count=Math.max(20,rows.length),ys=[45];
    const heights=[22,24,24,24,24,22,22,22,22,22,22,22,24,22,22];
@@ -7168,9 +7169,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
    if(!force&&sig===signature)return;
    shown=k;baseRows=next;applyTimes();signature=sig;
    $('class-daily-note').textContent=k+' · '+(manual?'날짜 직접 선택':'자동 날짜')+' · 주기 기준 예상 시간표 (수동 수정 가능)';
-   const target=$('class-daily-route');target.replaceChildren();
-   const names=[...new Set(rows.filter(r=>!/^\d+$/.test(r.name)).map(r=>r.boss.name))];
-   names.forEach(name=>{const l=document.createElement('label');l.style.cssText='display:flex;gap:6px;align-items:center;font-size:12px;margin:4px 0';l.append(document.createTextNode(name+' 룻 (선택)'));const input=document.createElement('input');input.maxLength=12;input.placeholder='예: 3';input.value=getRoute(k,name);input.oninput=()=>{routeNotes[k+'|'+name]=input.value.trim();draw();};l.append(input);target.append(l);});renderTimeEditor();draw();
+   renderTimeEditor();draw();
  }
  window.classOpenDailyBoss=()=>{if(!dailyAllowed())return;if(!cloudReady||!sharedDataLoaded)return alert('보스 일정 로딩 중입니다.');manual=null;editing=false;signature='';$('class-daily-dialog').classList.add('open');refresh(true);};
  window.classCloseDailyBoss=()=> $('class-daily-dialog').classList.remove('open');

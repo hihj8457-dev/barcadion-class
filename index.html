@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261130_V220_COMBINED_GROUPS">
+    <meta name="class-build-id" content="CLASS_BUILD_20261201_V221_BOSS_RECORD_RECOVERY">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1438,7 +1438,7 @@ let classRankingRenderSignature='';
            };
 const subscriptions={
             guests:()=>store.collection('guildGuests').onSnapshot({includeMetadataChanges:true},s=>{guestDocs=new Map(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)optionalCloudLoaded.add('guests');scheduleCloudView();},e=>console.error('비가입 길드원 조회 실패',e)),
-            records:(scope)=>scope==='own' ? store.doc('bossRecords/'+cloudUser.uid).onSnapshot({includeMetadataChanges:true},s=>{recordDocs=new Map([[cloudUser.uid,s.exists?(s.data().entries||{}):{}]]);if(!s.metadata.fromCache)optionalCloudLoaded.add('records');scheduleCloudView();},e=>console.error('본인 보스 기록 조회 실패',e)) : store.collection('bossRecords').onSnapshot({includeMetadataChanges:true},s=>{if(s.metadata.fromCache&&!optionalCloudLoaded.has('records'))return;recordDocs=new Map(s.docs.map(d=>[d.id,d.data().entries||{}]));if(!s.metadata.fromCache){optionalCloudLoaded.add('records');window.classAllBossRecordsReady=true;}scheduleCloudView();if(classBossRegistrationVisible())classRefreshBossModalExpectedDiamond();},e=>console.error('보스 기록 조회 실패',e)),
+            records:(scope)=>scope==='own' ? store.doc('bossRecords/'+cloudUser.uid).onSnapshot({includeMetadataChanges:true},s=>{recordDocs=new Map([[cloudUser.uid,s.exists?(s.data().entries||{}):{}]]);if(!s.metadata.fromCache)optionalCloudLoaded.add('records');scheduleCloudView();},e=>console.error('본인 보스 기록 조회 실패',e)) : store.collection('bossRecords').onSnapshot({includeMetadataChanges:true},s=>{if(s.metadata.fromCache&&!optionalCloudLoaded.has('records'))return;recordDocs=new Map(s.docs.map(d=>[d.id,d.data().entries||{}]));if(!s.metadata.fromCache){if(cloudUser && !recordDocs.has(cloudUser.uid))recordDocs.set(cloudUser.uid,{});optionalCloudLoaded.add('records');window.classAllBossRecordsReady=true;}scheduleCloudView();if(classBossRegistrationVisible())classRefreshBossModalExpectedDiamond();},e=>console.error('보스 기록 조회 실패',e)),
             items:()=>store.collection('items').onSnapshot(s=>{itemDocs=new Map(s.docs.map(d=>[d.id,d.data()]));optionalCloudLoaded.add('items');scheduleCloudView();},e=>console.error('아이템 조회 실패',e)),
             applications:()=>store.collection('applications').where('active','==',true).onSnapshot(s=>{applicationDocs=new Map(s.docs.map(d=>[d.id,d.data().active===true]));optionalCloudLoaded.add('applications');scheduleCloudView();},e=>console.error('신청 내역 조회 실패',e)),
             archives:()=>store.doc('guildPrivate/archives').onSnapshot({includeMetadataChanges:true},s=>{window.__archiveData=s.exists?s.data():{};if(!s.metadata.fromCache)optionalCloudLoaded.add('archives');scheduleCloudView();},e=>{window.__archiveData={};console.error('보관함 조회 실패',e);})
@@ -2754,21 +2754,84 @@ function renderClassRanking(){
         const daysOfWeek = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
         const dayShorts = { '월요일': '월', '화요일': '화', '수요일': '수', '목요일': '목', '금요일': '금', '토요일': '토', '일요일': '일' };
 
-        function openBossModal() {
+        let bossRecordOpening=false;
+        function classBossReadWithTimeout(ref){
+            let timer;
+            return Promise.race([
+                ref.get({source:'server'}),
+                new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('서버 응답 시간 초과'),{code:'deadline-exceeded'})),8000);})
+            ]).finally(()=>clearTimeout(timer));
+        }
+        async function classReadOwnBossRecord(uid,sequence){
+            const ref=store.doc('bossRecords/'+uid);
+            for(let attempt=0;attempt<2;attempt++){
+                if(cloudUser?.uid!==uid || authGateSequence!==sequence)throw new Error('로그인 상태가 변경되었습니다.');
+                try{
+                    const snap=await classBossReadWithTimeout(ref);
+                    if(snap.metadata.fromCache || snap.metadata.hasPendingWrites)throw Object.assign(new Error('서버 기록 확인 중'),{code:'unavailable'});
+                    return snap.exists?clone(snap.data().entries||{}):{};
+                }catch(e){
+                    if(attempt || !['unavailable','deadline-exceeded','aborted','resource-exhausted'].includes(String(e.code||'').replace(/^firestore\//,'')))throw e;
+                    await new Promise(resolve=>setTimeout(resolve,500));
+                }
+            }
+        }
+        async function openBossModal() {
+            if(bossRecordOpening || bossEditSaving || classBossRegistrationVisible())return;
             if(!classAssertRegistrationOpen())return;
-            if (!db.currentUser || !sharedDataLoaded) return alert('보스 일정 로딩 중입니다. 잠시 후 다시 시도하세요.');
-            if(!optionalCloudLoaded.has('records') || !profileDocs.has(cloudUser?.uid) || !recordDocs.has(cloudUser.uid)) return alert('서버 기록을 불러오지 못했습니다. 보스 참여 등록을 다시 열어주세요.');
-            if(bossEditSaving)return;
-            bossEditUser=db.currentUser;
-            bossEditDraft=clone(db.bossRecords[bossEditUser]||{});
-            bossEditDirty=false;
-            const user = db.users.find(u => u.id === db.currentUser);
-            document.getElementById('modal-target-user').textContent = db.currentUser;
-            document.getElementById('boss-reg-modal').classList.remove('hidden');
-            document.getElementById('modal-expected-score').textContent='계산 중';
-            setBossSaveStatus('저장 버튼을 눌러야 반영됩니다');
-            if(typeof window.classSyncCloudSections==='function')window.classSyncCloudSections();
-            loadUserBossRecords();
+            if(!cloudUser || !db.currentUser || !sharedDataLoaded || !cloudReady)return alert('보스 일정 로딩 중입니다. 잠시 후 다시 시도하세요.');
+            const uid=cloudUser.uid, sequence=authGateSequence, week=currentWeekKey();
+            const buttons=[...document.querySelectorAll('button[onclick="openBossModal()"], #class-all-bosses')].filter(b=>!b.disabled);
+            bossRecordOpening=true;
+            buttons.forEach(b=>b.disabled=true);
+            let recovering=false;
+            try{
+                await waitForPendingSaves();
+                if(cloudUser?.uid!==uid || authGateSequence!==sequence)return;
+                const profile=profileDocs.get(uid);
+                if(!profile || profile.approved===false || profile.nickname!==db.currentUser)throw new Error('회원 정보와 로그인 계정을 확인해 주세요.');
+                if(!optionalCloudLoaded.has('records') || !recordDocs.has(uid)){
+                    recovering=true;
+                    classSaveIndicator('참여 기록 불러오는 중...');
+                    const entries=await classReadOwnBossRecord(uid,sequence);
+                    if(cloudUser?.uid!==uid || authGateSequence!==sequence)return;
+                    recordDocs.set(uid,entries);
+                }
+                if(cloudUser?.uid!==uid || authGateSequence!==sequence || !cloudReady || !sharedDataLoaded)return;
+                if(currentWeekKey()!==week)throw new Error('주차가 변경되었습니다. 다시 등록해 주세요.');
+                if(!classAssertRegistrationOpen())return;
+                if(pendingSaves.size)throw new Error('다른 변경사항 저장 중입니다. 저장 완료 후 다시 열어 주세요.');
+                buildCloudView();
+                const own=profileDocs.get(uid);
+                if(!own || own.approved===false || own.nickname!==db.currentUser || !lastSnapshot || !recordDocs.has(uid))throw new Error('본인 기록을 확인하지 못했습니다.');
+                if(currentWeekKey()!==week || !classAssertRegistrationOpen())return;
+                const entries=clone(recordDocs.get(uid));
+                db.bossRecords[db.currentUser]=clone(entries);
+                lastSnapshot.bossRecords[db.currentUser]=clone(entries);
+                bossEditUser=db.currentUser;
+                bossEditDraft=clone(entries);
+                bossEditDirty=false;
+                document.getElementById('modal-target-user').textContent=db.currentUser;
+                document.getElementById('boss-reg-modal').classList.remove('hidden');
+                document.getElementById('modal-expected-score').textContent='계산 중';
+                setBossSaveStatus('저장 버튼을 눌러야 반영됩니다');
+                if(typeof window.classSyncCloudSections==='function')window.classSyncCloudSections();
+                loadUserBossRecords();
+                if(recovering)classSaveIndicator('참여 기록 확인 완료');
+            }catch(e){
+                console.error('본인 보스 참여 기록 확인 실패',e);
+                if(cloudUser?.uid===uid && authGateSequence===sequence){
+                    classSaveIndicator('참여 기록 확인 실패',true);
+                    alert('참여 기록을 확인하지 못했습니다. 기존 기록은 변경되지 않았습니다. '+errorText(e));
+                }
+            }finally{
+                bossRecordOpening=false;
+                buttons.forEach(b=>b.disabled=false);
+                if(recovering && (cloudUser?.uid!==uid || authGateSequence!==sequence || !classBossRegistrationVisible())){
+                    const indicator=document.getElementById('class-v131-save-indicator');
+                    if(indicator?.textContent==='참여 기록 불러오는 중...')indicator.style.display='none';
+                }
+            }
         }
         function closeBossModal() {
             if(bossEditSaving)return;

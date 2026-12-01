@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261202_V223_DAILY_BOSS_LAYOUT">
+    <meta name="class-build-id" content="CLASS_BUILD_20261202_V224_DAILY_BOSS_PERMISSION">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -765,7 +765,7 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                         <h2 id="panel-title-2" class="text-lg font-bold text-amber-400 flex items-center">
                             보스 스케줄
                         </h2>
-                        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" class="class-section-manage-btn" onclick="classOpenDailyBoss()">일일 시간표</button><button type="button" class="class-section-manage-btn" id="class-boss-manage-trigger" onclick="openBossManageModal()" style="display:none" aria-label="보스 관리 설정"><i class="fa-solid fa-gear" aria-hidden="true"></i> 보스 관리</button></div>
+                        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" class="class-section-manage-btn" id="class-daily-boss-trigger" style="display:none" onclick="classOpenDailyBoss()">일일 시간표</button><button type="button" class="class-section-manage-btn" id="class-boss-manage-trigger" onclick="openBossManageModal()" style="display:none" aria-label="보스 관리 설정"><i class="fa-solid fa-gear" aria-hidden="true"></i> 보스 관리</button></div>
                     </div>
                     <div id="content-boss-sched-2" class="space-y-3">
                         <div class="class-v85-boss-tools">
@@ -5659,9 +5659,9 @@ body > div[id$="-modal"]:not(#auth-modal) :is(.text-red-400,.text-red-500){color
   function showAdminButtons(){
     try {
       const allowed = typeof isCurrentAdmin === 'function' && isCurrentAdmin();
-      for(const id of ['class-boss-manage-trigger','class-item-manage-trigger','class-tier-manage-trigger']){
+      for(const id of ['class-daily-boss-trigger','class-boss-manage-trigger','class-item-manage-trigger','class-tier-manage-trigger']){
         const el=document.getElementById(id);
-        if(el) el.style.display=allowed?'inline-flex':'none';
+        if(el) el.style.display=(allowed&&(id!=='class-daily-boss-trigger'||!!auth.currentUser))?'inline-flex':'none';
       }
     } catch(e){console.warn('관리 버튼 표시 갱신:',e)}
   }
@@ -7073,6 +7073,8 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
 <script>
 (function(){
  const $=id=>document.getElementById(id),dayMs=86400000;
+ const dailyAllowed=()=>!!auth.currentUser&&isCurrentAdmin();
+ function syncDailyPermission(){const allowed=dailyAllowed(),button=$('class-daily-boss-trigger');if(button)button.style.display=allowed?'inline-flex':'none';if(!allowed)$('class-daily-dialog').classList.remove('open');return allowed;}
  let manual=null,shown=null,signature='',rows=[],routeNotes={},timeNotes={},editing=false,baseRows=[];
  const dayKey=t=>localDateKey(new Date(t));
  const start=k=>kstDateFromKey(k).getTime();
@@ -7159,7 +7161,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
    rect(0,bottom,184,24,'#ffff00');rect(184,bottom,86,24,'#9d5cbb');label('TOTAL',92,bottom+12,14);label(rows.reduce((n,r)=>n+r.score,0),227,bottom+12,14);
  }
  function refresh(force=false){
-   if(!$('class-daily-dialog').classList.contains('open'))return;
+   if(!syncDailyPermission()||!$('class-daily-dialog').classList.contains('open'))return;
    if(!cloudReady||!sharedDataLoaded)return;
    if(!force&&$('class-daily-edit').contains(document.activeElement))return;
    const k=manual||autoDay(),next=plannedRows(k),sig=JSON.stringify([k,next.map(r=>[r.t,r.name,r.score,r.open])]);
@@ -7170,14 +7172,14 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
    const names=[...new Set(rows.filter(r=>!/^\d+$/.test(r.name)).map(r=>r.boss.name))];
    names.forEach(name=>{const l=document.createElement('label');l.style.cssText='display:flex;gap:6px;align-items:center;font-size:12px;margin:4px 0';l.append(document.createTextNode(name+' 룻 (선택)'));const input=document.createElement('input');input.maxLength=12;input.placeholder='예: 3';input.value=getRoute(k,name);input.oninput=()=>{routeNotes[k+'|'+name]=input.value.trim();draw();};l.append(input);target.append(l);});renderTimeEditor();draw();
  }
- window.classOpenDailyBoss=()=>{if(!cloudReady||!sharedDataLoaded)return alert('보스 일정 로딩 중입니다.');manual=null;editing=false;signature='';$('class-daily-dialog').classList.add('open');refresh(true);};
+ window.classOpenDailyBoss=()=>{if(!dailyAllowed())return;if(!cloudReady||!sharedDataLoaded)return alert('보스 일정 로딩 중입니다.');manual=null;editing=false;signature='';$('class-daily-dialog').classList.add('open');refresh(true);};
  window.classCloseDailyBoss=()=> $('class-daily-dialog').classList.remove('open');
- window.classDailyMove=n=>{manual=shift(shown||autoDay(),n);refresh(true);};
- window.classDailyAuto=()=>{manual=null;refresh(true);};
- window.classDailyToggleEdit=()=>{editing=!editing;renderTimeEditor();};
- window.classDailyResetTimes=()=>{for(const key of Object.keys(timeNotes))if(key.startsWith(shown+'|'))delete timeNotes[key];applyTimes();renderTimeEditor();draw();};
- window.classDailyCopy=async()=>{try{const blob=await new Promise(resolve=>$('class-daily-canvas').toBlob(resolve,'image/png'));if(!blob||!navigator.clipboard?.write||!window.ClipboardItem)throw Error('clipboard unavailable');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('이미지를 복사했습니다.');}catch(e){alert('이미지 복사를 지원하지 않는 환경입니다. PNG 저장을 이용하세요.');}};
- window.classDailyDownload=()=>{const a=document.createElement('a');a.href=$('class-daily-canvas').toDataURL('image/png');a.download=shown+'-보스시간표.png';a.click();};
+ window.classDailyMove=n=>{if(!dailyAllowed())return;manual=shift(shown||autoDay(),n);refresh(true);};
+ window.classDailyAuto=()=>{if(!dailyAllowed())return;manual=null;refresh(true);};
+ window.classDailyToggleEdit=()=>{if(!dailyAllowed())return;editing=!editing;renderTimeEditor();};
+ window.classDailyResetTimes=()=>{if(!dailyAllowed())return;for(const key of Object.keys(timeNotes))if(key.startsWith(shown+'|'))delete timeNotes[key];applyTimes();renderTimeEditor();draw();};
+ window.classDailyCopy=async()=>{if(!dailyAllowed())return;try{const blob=await new Promise(resolve=>$('class-daily-canvas').toBlob(resolve,'image/png'));if(!blob||!navigator.clipboard?.write||!window.ClipboardItem)throw Error('clipboard unavailable');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('이미지를 복사했습니다.');}catch(e){alert('이미지 복사를 지원하지 않는 환경입니다. PNG 저장을 이용하세요.');}};
+ window.classDailyDownload=()=>{if(!dailyAllowed())return;const a=document.createElement('a');a.href=$('class-daily-canvas').toDataURL('image/png');a.download=shown+'-보스시간표.png';a.click();};
  setInterval(()=>refresh(),3000);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')window.classCloseDailyBoss();});
 })();

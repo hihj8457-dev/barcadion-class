@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261202_V226_DAILY_BOSS_SERVER">
+    <meta name="class-build-id" content="CLASS_BUILD_20261203_V227_BOSS_SLOT_RESTORE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1084,7 +1084,7 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
             </div>
             <div class="flex gap-2 px-5 pt-4 border-b border-slate-700 pb-3">
               <button id="boss-manage-config-tab" type="button" onclick="switchBossManageTab('config')" class="flex-1 rounded-lg bg-amber-500 text-slate-950 font-bold py-2">보스 설정</button>
-              <button id="boss-manage-slots-tab" type="button" onclick="switchBossManageTab('slots')" class="flex-1 rounded-lg bg-slate-700 text-white font-bold py-2">보스 시간 수정</button>
+              <button id="boss-manage-slots-tab" type="button" onclick="switchBossManageTab('slots')" class="flex-1 rounded-lg bg-slate-700 text-white font-bold py-2">체크박스 복구</button>
             </div>
             <div id="boss-manage-config-pane" class="p-5 overflow-y-auto space-y-3 flex-1">
                 <p class="text-xs text-slate-400">주기형 보스는 스케줄 화면의 [컷] 버튼을 누른 시각부터 설정된 시간 후 다음 등장으로 계산합니다. 아래에서 보스 배점·요일·주기도 함께 수정할 수 있습니다.</p>
@@ -1105,17 +1105,16 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                 <button type="button" onclick="saveAllBossDefinitions()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl">보스 설정 일괄 저장</button>
             </div>
             <div id="boss-manage-slots-pane" class="hidden p-5 overflow-y-auto space-y-3 flex-1">
-              <p class="text-xs text-slate-300">운영진 이상이 보스의 실제 출현 예정 시각을 수정합니다. 수정한 시각을 기준으로 이후 주기, 메인 화면, 보스 시간표, 참여 체크박스가 함께 바뀝니다. 기존 참여 기록은 삭제되지 않습니다.</p>
+              <p class="text-xs text-slate-300">누락된 참여 체크박스를 복구합니다. 다음 출현 시간과 기존 참여 기록은 변경되지 않습니다.</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label class="text-sm text-slate-300">날짜<input id="boss-slot-date" type="date" onchange="renderBossSlotEditor()" class="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg p-2 text-white"></label>
                 <label class="text-sm text-slate-300">보스<select id="boss-slot-boss" onchange="renderBossSlotEditor()" class="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg p-2 text-white"></select></label>
               </div>
               <div id="boss-slot-editor-state" class="text-xs text-amber-300"></div>
-              <label class="block text-sm text-slate-300">수정할 예정 출현 시각<select id="boss-schedule-original" onchange="classSelectBossScheduleSource()" class="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg p-2 text-white"></select></label>
-              <label class="block text-sm text-slate-300">변경할 출현 날짜와 시간<input id="boss-schedule-new" type="datetime-local" class="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg p-2 text-white"></label>
+              <label class="block text-sm text-slate-300">복구할 출현 시간<input id="boss-schedule-new" type="time" class="mt-1 w-full bg-slate-900 border border-slate-600 rounded-lg p-2 text-white"></label>
               <div id="boss-slot-next-preview" class="text-xs text-sky-200 bg-slate-900/60 border border-slate-700 rounded-lg p-3" aria-live="polite"></div>
-              <button type="button" id="boss-schedule-save" onclick="saveBossScheduleAdjustment()" class="w-full rounded-lg bg-emerald-700 border border-emerald-500 px-3 py-3 font-bold">보스 출현 시간 변경 저장</button>
-              <p class="text-xs text-slate-400">주기형 보스 전용입니다. 입력 시간은 한국 시간으로 처리됩니다. 기존 컷과 점검 기록은 유지하며 새로운 출현 기준만 추가합니다. 이미 체크한 기록은 유지되고, 새로운 일정에 체크박스가 생성됩니다.</p>
+              <button type="button" id="boss-schedule-save" onclick="saveBossScheduleAdjustment()" class="w-full rounded-lg bg-emerald-700 border border-emerald-500 px-3 py-3 font-bold">체크박스 복구</button>
+              <div id="boss-restored-list" class="space-y-2"></div>
             </div>
         </div>
     </div>
@@ -2863,6 +2862,7 @@ function renderClassRanking(){
         }
         function classBossSlotConfirmedAt(boss,slotTime,now=Date.now()) {
             if(!Number.isFinite(slotTime)||!Number.isFinite(now)||slotTime>now)return false;
+            if(classRestoredBossTimes(boss).some(t=>t<=now&&Math.floor(t/60000)===Math.floor(slotTime/60000)))return true;
                                                           
                                                         
                                                                      
@@ -2914,6 +2914,7 @@ function renderClassRanking(){
             }
                                                                   
                                            
+            times.push(...classRestoredBossTimes(boss).filter(t=>t>=dayStart.getTime()&&t<dayEnd.getTime()&&t<=Date.now()));
             const uniqueMinutes = new Map();
             for (const time of times.sort((a,b)=>a-b)) {
                 const minute = Math.floor(time / 60000);
@@ -2956,70 +2957,73 @@ function renderClassRanking(){
             const d=new Date(ms+9*3600000),pad=n=>String(n).padStart(2,'0');
             return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
         }
-        function classSelectBossScheduleSource(){
-            const select=document.getElementById('boss-schedule-original');
-            const dest=document.getElementById('boss-schedule-new');
-            if(select&&dest&&select.value)dest.value=classDateTimeLocal(Number(select.value));
+        function classRestoredBossTimes(boss){
+            const map=db.bossSlotOverrides||{};
+            return Object.values(map).filter(v=>v&&v.kind==='participation_restore'&&v.boss===boss.name&&Number.isFinite(v.time)).map(v=>v.time);
         }
-        function renderBossSlotEditor() {
+        function classRestoreSlotKey(boss,time){return 'restore_'+encodeURIComponent(boss.name)+'_'+Math.floor(time/60000);}
+        function classRestoreWeekValid(time){
+            const start=kstDateFromKey(currentWeekKey()).getTime();
+            return time>=start&&time<start+7*86400000&&time<=Date.now();
+        }
+        function renderBossSlotEditor(){
             const chosen=selectedSharedBossSlot(),state=document.getElementById('boss-slot-editor-state');
-            const select=document.getElementById('boss-schedule-original'),preview=document.getElementById('boss-slot-next-preview');
-            if(!chosen){if(state)state.textContent='날짜와 보스를 선택하세요.';return;}
-            const periodic=Number(chosen.boss.cycleHours)>0;
+            const preview=document.getElementById('boss-slot-next-preview'),list=document.getElementById('boss-restored-list');
+            if(!chosen){state.textContent='날짜와 보스를 선택하세요.';preview.textContent='';list.replaceChildren();return;}
             const occurrences=getBossOccurrencesForDay(chosen.boss,chosen.day);
-            const previous=select.value;
-            select.innerHTML=occurrences.length?occurrences.map(o=>`<option value="${o.time}">${escapeHtml(localDateKey(new Date(o.time))+' '+o.label)}</option>`).join(''):'<option value="">선택 날짜에 계산된 출현이 없습니다</option>';
-            if(occurrences.some(o=>String(o.time)===previous))select.value=previous;
-            else if(occurrences.length)classSelectBossScheduleSource();
-            if(!occurrences.length)document.getElementById('boss-schedule-new').value='';
-            state.textContent=periodic?`${chosen.boss.name} · ${chosen.boss.cycleHours}시간 주기 · 변경 후 이후 일정 자동 조정`:'고정시간 보스는 보스 설정에서 고정 시간을 수정하세요.';
-            document.getElementById('boss-schedule-save').disabled=!periodic||!occurrences.length;
-            if(preview){
-                const begin=new Date(chosen.day);begin.setHours(0,0,0,0);
-                const items=[];
-                for(let i=0;i<7&&items.length<8;i++){
-                    const d=new Date(begin);d.setDate(begin.getDate()+i);
-                    for(const o of getBossOccurrencesForDay(chosen.boss,d)){
-                        items.push(localDateKey(new Date(o.time))+' '+o.label);
-                        if(items.length>=8)break;
-                    }
-                }
-                preview.textContent='현재 출현 일정: '+(items.join(' · ')||'선택 날짜 이후 7일간 출현 없음');
+            state.textContent=chosen.boss.name+' · +'+Number(db.bossScores[chosen.boss.name]??1)+'점/회';
+            preview.textContent='현재 체크박스: '+(occurrences.map(o=>o.label).join(' · ')||'없음');
+            list.replaceChildren();
+            for(const t of classRestoredBossTimes(chosen.boss).filter(t=>localDateKey(new Date(t))===localDateKey(chosen.day))){
+                const row=document.createElement('div');row.className='flex justify-between items-center text-sm';
+                const label=document.createElement('span');label.textContent=classDateTimeLocal(t).slice(11)+' · 복구 기록';
+                const btn=document.createElement('button');btn.type='button';btn.className='text-red-400 font-bold';btn.textContent='삭제';btn.onclick=()=>classRemoveRestoredSlot(chosen.boss,t);row.append(label,btn);list.append(row);
             }
         }
-        async function saveBossScheduleAdjustment(){
+        async function classWriteRestoredSlot(boss,time,remove=false){
             if(!cloudManager()||!cloudReady)return alert('운영진 이상 권한 및 서버 연결이 필요합니다.');
-            const chosen=selectedSharedBossSlot();if(!chosen)return;
-            if(!(Number(chosen.boss.cycleHours)>0))return alert('주기형 보스만 이 화면에서 수정할 수 있습니다.');
-            const source=Number(document.getElementById('boss-schedule-original').value);
-            const value=document.getElementById('boss-schedule-new').value;
-            const target=new Date(value+':00+09:00').getTime();
-            if(!Number.isFinite(source)||source<=0||!Number.isFinite(target)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)||classDateTimeLocal(target)!==value)
-                return alert('수정할 출현과 올바른 날짜·시간을 선택하세요.');
-            const now=Date.now();
-            if(target<=now)return alert('새 출현 시각은 현재보다 미래여야 합니다.');
-            const sourceStillExists=getBossOccurrencesForDay(chosen.boss,chosen.day).some(o=>o.time===source);
-            if(!sourceStillExists)return alert('출현 일정이 변경됐습니다. 다시 선택하세요.');
-            if(source>now && target<now)return alert('이미 지난 시각으로 변경할 수 없습니다.');
-            if(!confirm(`${chosen.boss.name} 출현 시간을\n${classDateTimeLocal(source).replace('T',' ')} → ${value.replace('T',' ')}\n으로 변경할까요?\n이후 주기와 모든 회원의 참여 체크박스에도 적용됩니다. 기존 참여 기록은 삭제하지 않습니다.`))return;
-            const btn=document.getElementById('boss-schedule-save');btn.disabled=true;
-            const savedEvents=clone(db.bossSpawnEvents||{});
+            if(!classAssertRegistrationOpen()||!classRestoreWeekValid(time))return alert('현재 기록 주차의 지나간 시간만 변경할 수 있습니다.');
+            const key=classRestoreSlotKey(boss,time),recordKey='slot_'+classDateTimeLocal(time).slice(0,10)+'_'+boss.name+'_'+classDateTimeLocal(time).slice(11);
+            const btn=document.getElementById('boss-schedule-save');if(btn.disabled)return;btn.disabled=true;
             try{
-                                                                                      
-                db.bossSpawnEvents=db.bossSpawnEvents||{};
-                db.bossSpawnEvents[chosen.boss.name]=[...(db.bossSpawnEvents[chosen.boss.name]||[]),{time:now,type:'manual',spawnTime:target}];
-                await saveDB();
-                renderBossSlotEditor();renderBossPreview();
-                if(typeof window.classRefreshHome==='function')window.classRefreshHome();
-                const reg=document.getElementById('boss-reg-modal');
-                if(reg&&!reg.classList.contains('hidden'))loadUserBossRecords(true);
-                classSaveIndicator('보스 출현 시간 변경 저장 완료');
-            }catch(e){
-                db.bossSpawnEvents=savedEvents;classSaveIndicator('보스 시간 저장 실패',true);
-                                                                          
-                renderBossSlotEditor();
-            }finally{btn.disabled=false;}
+                const ref=store.doc('guildData/main');
+                await store.runTransaction(async tx=>{
+                    const snap=await tx.get(ref);if(!snap.exists)throw new Error('공용 데이터 없음');
+                    const live=snap.data(),gate=live.registrationGate||{};
+                    if(gate.weekKey===currentWeekKey()&&(gate.closed===true||gate.closedUntil?.toMillis?.()>Date.now()))throw new Error('등록이 마감되었습니다.');
+                    if(live.activeWeekKey&&live.activeWeekKey!==currentWeekKey())throw new Error('기록 주차가 변경되었습니다.');
+                    const map=live.bossSlotOverrides||{};
+                    if(remove){
+                        if(!map[key]||map[key].kind!=='participation_restore')throw new Error('복구 기록이 없습니다.');
+                        if(!window.classAllBossRecordsReady)throw new Error('전체 참여 기록 로딩 후 다시 시도하세요.');
+                        const ids=[...profileDocs.keys()];
+                        const records=await Promise.all(ids.map(uid=>tx.get(store.doc('bossRecords/'+uid))));
+                        if(records.some(r=>r.data()?.entries?.[recordKey]===true))throw new Error('이미 참여한 길드원이 있어 삭제할 수 없습니다.');
+                        tx.update(ref,new firebase.firestore.FieldPath('bossSlotOverrides',key),firebase.firestore.FieldValue.delete());
+                    }else{
+                        if(map[key])throw new Error('이미 복구된 체크박스입니다.');
+                        tx.set(ref,{bossSlotOverrides:{[key]:{kind:'participation_restore',boss:boss.name,time}}},{merge:true});
+                    }
+                });
+                const fresh=await ref.get({source:'server'});window.__sharedData={...window.__sharedData,...fresh.data()};
+                db.bossSlotOverrides=clone(fresh.data().bossSlotOverrides||{});if(lastSnapshot)lastSnapshot.bossSlotOverrides=clone(db.bossSlotOverrides);
+                renderBossSlotEditor();renderBossPreview();if(typeof window.classRefreshHome==='function')window.classRefreshHome();
+                if(!document.getElementById('boss-reg-modal').classList.contains('hidden'))loadUserBossRecords(true);
+                classSaveIndicator(remove?'복구 기록 삭제 완료':'체크박스 복구 완료');
+            }catch(e){alert('복구 기록 처리 실패: '+errorText(e));}finally{btn.disabled=false;}
         }
+        async function saveBossScheduleAdjustment(){
+            const chosen=selectedSharedBossSlot();if(!chosen)return;
+            const value=document.getElementById('boss-schedule-new').value;
+            if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return alert('복구할 시간을 입력하세요.');
+            const time=new Date(localDateKey(chosen.day)+'T'+value+':00+09:00').getTime();
+            if(!classRestoreWeekValid(time))return alert('현재 기록 주차의 지나간 시간만 복구할 수 있습니다.');
+            if(!(chosen.boss.days||[]).includes(['일','월','화','수','목','금','토'][chosen.day.getDay()]))return alert('보스 출현 요일이 아닙니다.');
+            if(bossMaintenanceWindows().some(w=>time>=w.start&&time<w.end))return alert('점검 중 시간은 복구할 수 없습니다.');
+            if(getBossOccurrencesForDay(chosen.boss,chosen.day).some(o=>o.label===value&&classBossSlotConfirmedAt(chosen.boss,o.time)))return alert('이미 등록 가능한 체크박스가 있습니다.');
+            if(confirm(chosen.boss.name+' '+value+' 체크박스를 모든 길드원에게 복구할까요?'))await classWriteRestoredSlot(chosen.boss,time);
+        }
+        async function classRemoveRestoredSlot(boss,time){if(confirm('복구 기록을 삭제할까요? 이미 참여 기록이 있으면 삭제할 수 없습니다.'))await classWriteRestoredSlot(boss,time,true);}
         function loadUserBossRecords(preserveOpenDays = false) {
             const scrollPane=document.querySelector('#boss-reg-modal .overflow-y-auto');
             const savedScroll=preserveOpenDays && scrollPane ? scrollPane.scrollTop : null;

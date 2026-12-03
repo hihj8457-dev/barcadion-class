@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261203_V227_BOSS_SLOT_RESTORE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261203_V228_NEW_MEMBER_RECORDS">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1439,7 +1439,7 @@ let classRankingRenderSignature='';
            };
 const subscriptions={
             guests:()=>store.collection('guildGuests').onSnapshot({includeMetadataChanges:true},s=>{guestDocs=new Map(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)optionalCloudLoaded.add('guests');scheduleCloudView();},e=>console.error('비가입 길드원 조회 실패',e)),
-            records:(scope)=>scope==='own' ? store.doc('bossRecords/'+cloudUser.uid).onSnapshot({includeMetadataChanges:true},s=>{recordDocs=new Map([[cloudUser.uid,s.exists?(s.data().entries||{}):{}]]);if(!s.metadata.fromCache)optionalCloudLoaded.add('records');scheduleCloudView();},e=>console.error('본인 보스 기록 조회 실패',e)) : store.collection('bossRecords').onSnapshot({includeMetadataChanges:true},s=>{if(s.metadata.fromCache&&!optionalCloudLoaded.has('records'))return;recordDocs=new Map(s.docs.map(d=>[d.id,d.data().entries||{}]));if(!s.metadata.fromCache){optionalCloudLoaded.add('records');window.classAllBossRecordsReady=true;}scheduleCloudView();if(classBossRegistrationVisible())classRefreshBossModalExpectedDiamond();},e=>console.error('보스 기록 조회 실패',e)),
+            records:(scope)=>scope==='own' ? store.doc('bossRecords/'+cloudUser.uid).onSnapshot({includeMetadataChanges:true},s=>{if(s.metadata.fromCache)return;recordDocs=new Map([[cloudUser.uid,s.exists?(s.data().entries||{}):{}]]);if(!s.metadata.fromCache)optionalCloudLoaded.add('records');scheduleCloudView();},e=>console.error('본인 보스 기록 조회 실패',e)) : store.collection('bossRecords').onSnapshot({includeMetadataChanges:true},s=>{if(s.metadata.fromCache)return;recordDocs=new Map(s.docs.map(d=>[d.id,d.data().entries||{}]));if(!s.metadata.fromCache){if(cloudUser?.uid&&!recordDocs.has(cloudUser.uid))recordDocs.set(cloudUser.uid,{});optionalCloudLoaded.add('records');window.classAllBossRecordsReady=true;}scheduleCloudView();if(classBossRegistrationVisible())classRefreshBossModalExpectedDiamond();},e=>console.error('보스 기록 조회 실패',e)),
             items:()=>store.collection('items').onSnapshot(s=>{itemDocs=new Map(s.docs.map(d=>[d.id,d.data()]));optionalCloudLoaded.add('items');scheduleCloudView();},e=>console.error('아이템 조회 실패',e)),
             applications:()=>store.collection('applications').where('active','==',true).onSnapshot(s=>{applicationDocs=new Map(s.docs.map(d=>[d.id,d.data().active===true]));optionalCloudLoaded.add('applications');scheduleCloudView();},e=>console.error('신청 내역 조회 실패',e)),
             archives:()=>store.doc('guildPrivate/archives').onSnapshot({includeMetadataChanges:true},s=>{window.__archiveData=s.exists?s.data():{};if(!s.metadata.fromCache)optionalCloudLoaded.add('archives');scheduleCloudView();},e=>{window.__archiveData={};console.error('보관함 조회 실패',e);})
@@ -2760,13 +2760,34 @@ function renderClassRanking(){
         const daysOfWeek = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
         const dayShorts = { '월요일': '월', '화요일': '화', '수요일': '수', '목요일': '목', '금요일': '금', '토요일': '토', '일요일': '일' };
 
-        function openBossModal() {
+        let bossOpenLoading=false;
+        async function openBossModal() {
+            if(bossOpenLoading||bossEditSaving||classBossRegistrationVisible())return;
             if(!classAssertRegistrationOpen())return;
-            if (!db.currentUser || !sharedDataLoaded) return alert('보스 일정 로딩 중입니다. 잠시 후 다시 시도하세요.');
-            if(!optionalCloudLoaded.has('records') || !profileDocs.has(cloudUser?.uid) || !recordDocs.has(cloudUser.uid)) return alert('서버 기록을 불러오지 못했습니다. 보스 참여 등록을 다시 열어주세요.');
-            if(bossEditSaving)return;
-            bossEditUser=db.currentUser;
-            bossEditDraft=clone(db.bossRecords[bossEditUser]||{});
+            const uid=cloudUser?.uid;
+            if(!uid||!db.currentUser||!sharedDataLoaded||!cloudReady||!profileDocs.has(uid)||profileDocs.get(uid)?.approved===false)return alert('보스 일정 및 회원 정보 로딩 중입니다. 잠시 후 다시 시도하세요.');
+            const name=db.currentUser;
+            bossOpenLoading=true;
+            let entries;
+            try{
+                await waitForPendingSaves();
+                let snap;
+                for(let attempt=0;attempt<2;attempt++){
+                    try{snap=await store.doc('bossRecords/'+uid).get({source:'server'});break;}
+                    catch(e){if(attempt===1||['permission-denied','unauthenticated'].includes(e.code))throw e;await new Promise(resolve=>setTimeout(resolve,350));}
+                }
+                entries=snap.exists?clone(snap.data().entries||{}):{};
+                if(cloudUser?.uid!==uid||db.currentUser!==name||!cloudReady||!profileDocs.has(uid)||profileDocs.get(uid)?.approved===false)return;
+                if(!classAssertRegistrationOpen())return;
+                recordDocs.set(uid,clone(entries));
+                db.bossRecords[name]=clone(entries);
+                if(lastSnapshot)lastSnapshot.bossRecords[name]=clone(entries);
+            }catch(e){
+                if(cloudUser?.uid===uid)alert('본인 보스 참여 기록 조회 실패: '+errorText(e)+'\n잠시 후 다시 시도해 주세요.');
+                return;
+            }finally{bossOpenLoading=false;}
+            bossEditUser=name;
+            bossEditDraft=clone(entries);
             bossEditDirty=false;
             const user = db.users.find(u => u.id === db.currentUser);
             document.getElementById('modal-target-user').textContent = db.currentUser;

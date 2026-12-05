@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261203_V228_NEW_MEMBER_RECORDS">
+    <meta name="class-build-id" content="CLASS_BUILD_20261205_V229_ROUTING_CALENDAR">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -863,6 +863,7 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                         </div>
                         <div id="admin-control-panel" class="hidden space-y-2 pt-2 border-t border-slate-700">
                             <p class="text-xs font-bold text-amber-400">관리자 전용 제어</p>
+                            <button type="button" onclick="classOpenRouting()" class="w-full bg-slate-700 py-2 rounded-xl text-xs font-semibold">루팅&amp;폭젠</button>
                             <button type="button" onclick="openWeeklyArchiveModal()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-xl text-xs font-semibold">통합 참여 내역 보관함</button>
                             <button onclick="openItemManageModal()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
                                 <i class="fa-solid fa-box-archive mr-1"></i> 분배 아이템 등록/삭제
@@ -4502,7 +4503,7 @@ function classRoutingDayStart(epoch){
 function classRoutingDateLabel(day){
   const d=new Date(day);return `${d.getUTCMonth()+1}/${String(d.getUTCDate()).padStart(2,'0')}`;
 }
-function classRoutingAt(epoch){
+function classLegacyRoutingAt(epoch){
   const day=classRoutingDayStart(epoch);
   const known=day>=CLASS_ROTATION_START&&day<CLASS_ROTATION_END;
   const today=known?CLASS_ROTATION_BOSSES.filter(b=>day>=b.start&&((day-b.start)/86400000)%b.days===0).map(b=>b.name):[];
@@ -4519,27 +4520,70 @@ function classRoutingAt(epoch){
   const upcoming=CLASS_ROTATION_ZONES.find(z=>z.from>epoch);
   return {day,known,today,nextBossDay,nextBoss,zone,upcoming};
 }
-window.classRoutingAt=classRoutingAt;
-function renderClassRouting(force=false,epoch=Date.now()){
-  const el=document.getElementById('class-home-routing');if(!el)return;
-  const minute=Math.floor(epoch/60000);if(!force&&minute===classRoutingLastMinute)return;
-  classRoutingLastMinute=minute;
-  const r=classRoutingAt(epoch);
-  const nextBoss=r.nextBoss.length?`${classRoutingDateLabel(r.nextBossDay)} ${r.nextBoss.join(' · ')}`:'12월 이후 배정표 갱신 필요';
-  const bossText=!r.known?'배정표 확인 필요':r.today.length?r.today.map(n=>`<span class="class-routing-boss-name">${n}</span>`).join(' · '):'루팅 보스 없음';
-  let place='배정표 갱신 필요', period='12/27 22:00 이후 새 자리표 필요', nextZone='';
-  if(r.zone){
-    place=r.zone.zone;
-    const until=new Date(r.zone.until+9*3600000);
-    period=`${classRoutingDateLabel(classRoutingDayStart(r.zone.from))} 22:00 ~ ${classRoutingDateLabel(classRoutingDayStart(r.zone.until))} 21:59`;
-    if(r.upcoming)nextZone=`다음 배정: ${classRoutingDateLabel(classRoutingDayStart(r.upcoming.from))} 22:00 → ${r.upcoming.zone}`;
-    else nextZone='12/27 22:00 이후 새 배정표 필요';
-  }else if(epoch<CLASS_ROTATION_ZONES[0].from){
-    place='12시 방향';period='11/22 22:00부터 3시 방향';
-    nextZone='';
-  }
-  el.innerHTML=`<div class="class-routing-section"><div class="class-routing-kicker">금일 루팅 보스 · ${classRoutingDateLabel(r.day)}</div><div class="class-routing-bosses">${bossText}</div><div class="class-routing-next class-routing-next-boss">다음 룻: ${nextBoss}</div></div><div class="class-routing-section class-routing-zone"><div class="class-routing-kicker">영원한 기원의 땅 5층 폭젠 자리</div><div class="class-routing-zone-name">${place}</div><div class="class-routing-period">${period}</div>${nextZone?`<div class="class-routing-next">${nextZone}</div>`:''}</div>`;
+const routeDayMs=86400000;
+const routeKey=d=>new Date(d).toISOString().slice(0,10);
+const routeMap=()=>window.__sharedData?.routingCalendar||{};
+function routeRecord(day){
+ const key=routeKey(day),saved=routeMap()[key];if(saved&&typeof saved==='object')return saved;
+ const r=classLegacyRoutingAt(day-9*3600000);
+ const server=(name,base,step)=>{const offset=(day-base)/routeDayMs/step;return r.known&&Number.isInteger(offset)?String(((offset+2)%3+3)%3+1):'';};
+ return {known:r.known,bosses:r.today,laser:server('라세리엔',Date.UTC(2026,10,23),1),tulkan:server('툴칸',Date.UTC(2026,10,22),7),zone:r.zone?.zone||''};
 }
+function routeZoneAt(epoch){const day=classRoutingDayStart(epoch),v=routeMap()[routeKey(day)];return v?String(v.zone||''):classLegacyRoutingAt(epoch).zone?.zone||'';}
+function classRoutingAt(epoch){
+ const day=classRoutingDayStart(epoch),v=routeRecord(day),keys=Object.keys(routeMap()).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+ const candidates=new Set(keys.map(k=>Date.parse(k+'T00:00:00Z')).filter(d=>d>day));
+ for(let d=Math.max(day+routeDayMs,CLASS_ROTATION_START);d<CLASS_ROTATION_END;d+=routeDayMs)candidates.add(d);
+ let nextBossDay=Infinity,nextBoss=[];for(const d of [...candidates].sort((a,b)=>a-b)){const r=routeRecord(d);if(r.bosses?.length){nextBossDay=d;nextBoss=r.bosses;break;}}
+ return {day,known:!!(v.known||routeMap()[routeKey(day)]),today:v.bosses||[],nextBossDay,nextBoss,laser:v.laser||'',tulkan:v.tulkan||''};
+}
+window.classRoutingAt=classRoutingAt;
+function routeZoneBounds(epoch){
+ const events=new Set(CLASS_ROTATION_ZONES.flatMap(z=>[z.from,z.until]));
+ for(const k of Object.keys(routeMap())){const t=Date.parse(k+'T00:00:00+09:00');if(Number.isFinite(t)){events.add(t);events.add(t+routeDayMs);}}
+ const changes=[...events].sort((a,b)=>a-b).filter(t=>routeZoneAt(t-1)!==routeZoneAt(t));
+ const from=changes.filter(t=>t<=epoch).pop(),until=changes.find(t=>t>epoch),next=changes.find(t=>t>epoch&&routeZoneAt(t));return {from,until,next};
+}
+function routeTimeLabel(t){const d=new Date(t+9*3600000);return `${classRoutingDateLabel(classRoutingDayStart(t))} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;}
+let routeRenderSignature='';
+function renderClassRouting(force=false,epoch=Date.now()){
+ const el=$('class-home-routing');if(!el)return;
+ if(!cloudReady||!sharedDataLoaded){el.textContent='배정 시간표를 불러오는 중입니다.';routeRenderSignature='';return;}
+ const sig=JSON.stringify([Math.floor(epoch/60000),routeMap()]);if(!force&&sig===routeRenderSignature)return;routeRenderSignature=sig;
+ const r=classRoutingAt(epoch),z=routeZoneAt(epoch),bounds=routeZoneBounds(epoch);
+ const bossText=!r.known?'미등록':r.today.length?r.today.map(n=>`<span class="class-routing-boss-name">${escapeHtml(n)}</span>`).join(' · '):'루팅 보스 없음';
+ const nextBoss=r.nextBoss.length?`${classRoutingDateLabel(r.nextBossDay)} ${r.nextBoss.map(escapeHtml).join(' · ')}`:'미등록';
+ const period=z&&bounds.from!==undefined?routeTimeLabel(bounds.from)+(bounds.until!==undefined?' ~ '+routeTimeLabel(bounds.until-60000):''):'';
+ const nextZone=bounds.next!==undefined?`다음 배정: ${routeTimeLabel(bounds.next)} → ${escapeHtml(routeZoneAt(bounds.next))}`:'다음 배정 미등록';
+ el.innerHTML=`<div class="class-routing-section"><div class="class-routing-kicker">금일 루팅 보스 · ${classRoutingDateLabel(r.day)}</div><div class="class-routing-bosses">${bossText}</div><div class="class-routing-next class-routing-next-boss">다음 룻: ${nextBoss}</div></div><div class="class-routing-section class-routing-zone"><div class="class-routing-kicker">영원한 기원의 땅 5층 폭젠 자리</div><div class="class-routing-zone-name">${escapeHtml(z||'미등록')}</div><div class="class-routing-period">${period}</div><div class="class-routing-next">${nextZone}</div></div>`;
+}
+let routeMonth=0,routeSelected=0,routeBusy=false;
+const routeAllowed=()=>cloudReady&&sharedDataLoaded&&cloudManager()&&isCurrentAdmin();
+function routePick(day){
+ routeSelected=day;const v=routeRecord(day);$('route-date').textContent=routeKey(day);$('route-zone').value=v.zone||'';$('route-laser').value=v.laser||'';$('route-tulkan').value=v.tulkan||'';
+ for(const n of ['라세리엔','툴칸','발락헤이즈'])$('route-boss-'+n).checked=(v.bosses||[]).includes(n);
+ $('route-status').textContent=routeMap()[routeKey(day)]?'저장된 일정':v.known?'기존 배정표 (저장 시 수동 일정으로 변경)':'미등록';
+ routeDraw();
+}
+function routeDraw(){
+ const d=new Date(routeMonth),y=d.getUTCFullYear(),m=d.getUTCMonth(),grid=$('route-grid');$('route-month').textContent=`${y}년 ${m+1}월`;grid.replaceChildren();
+ for(const w of ['일','월','화','수','목','금','토']){const e=document.createElement('div');e.className='route-weekday';e.textContent=w;grid.append(e);}
+ for(let i=0;i<d.getUTCDay();i++)grid.append(document.createElement('div'));
+ for(let i=1;i<=new Date(Date.UTC(y,m+1,0)).getUTCDate();i++){
+  const day=Date.UTC(y,m,i),v=routeRecord(day),btn=document.createElement('button');btn.type='button';btn.className='route-cell'+(day===routeSelected?' selected':'')+(day===classRoutingDayStart(Date.now())?' today':'');
+  const title=document.createElement('strong');title.textContent=i;btn.append(title);const b=document.createElement('small');b.textContent=(v.bosses||[]).join(' · ')||((v.known||routeMap()[routeKey(day)])?'루팅 없음':'미등록');btn.append(b);const z=document.createElement('small');z.textContent=v.zone||'';btn.append(z);btn.onclick=()=>{if(!routeBusy)routePick(day);};grid.append(btn);
+ }
+}
+window.classOpenRouting=()=>{if(!routeAllowed())return alert('운영진 이상 권한 또는 데이터 로딩 상태를 확인하세요.');const day=classRoutingDayStart(Date.now()),d=new Date(day);routeMonth=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1);$('class-route-dialog').showModal();routePick(day);};
+window.classRouteMove=n=>{if(!routeAllowed()||routeBusy)return;const d=new Date(routeMonth);routeMonth=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1);routePick(routeMonth);};
+window.classRouteSave=async()=>{
+ if(!routeAllowed()||routeBusy)return;const day=routeSelected,key=routeKey(day),uid=cloudUser.uid;
+ const value={known:true,bosses:['라세리엔','툴칸','발락헤이즈'].filter(n=>$('route-boss-'+n).checked),laser:$('route-laser').value,tulkan:$('route-tulkan').value,zone:$('route-zone').value.trim().slice(0,100)};
+ routeBusy=true;$('route-save').disabled=true;$('route-status').textContent='저장 중...';
+ try{await store.doc('guildData/main').update(new firebase.firestore.FieldPath('routingCalendar',key),value);if(cloudUser?.uid===uid&&routeAllowed()){window.__sharedData.routingCalendar={...routeMap(),[key]:value};renderClassRouting(true);routePick(day);$('route-status').textContent='저장 완료';}}
+ catch(e){$('route-status').textContent='저장 실패: '+(e.message||e);}
+ finally{routeBusy=false;$('route-save').disabled=false;}
+};
 
 const classBossDisplay={'40보스': 'Lv.40 레마넌트', '50보스': 'Lv.50 베나토리아', '60보스': 'Lv.60 샤렌나', '70보스': 'Lv.70 칼리브락스', '75보스': 'Lv.75 아르칸다르', '80보스': 'Lv.80 벨카르', '85보스': 'Lv.85 샤바토', '90보스': 'Lv.90 말록', '99보스': 'Lv.99 샤를레', '라세리엔': 'Lv.70 라세리엔', '툴칸': 'Lv.85 툴칸', '발락': 'Lv.100 발락헤이즈', '아스녹시엘': 'Lv.100 아스녹시엘', '카시엘': 'Lv.110 카시엘'};
 const classBossImages={'40보스': './images/boss-40.webp', '50보스': './images/boss-50.webp', '60보스': './images/boss-60.webp', '70보스': './images/boss-70.webp', '75보스': './images/boss-75.webp', '80보스': './images/boss-80.webp', '85보스': './images/boss-85.webp', '90보스': './images/boss-90.webp', '99보스': './images/boss-99.webp', '라세리엔': './images/boss-laserien.webp', '툴칸': './images/boss-tulkan.webp', '발락': './images/boss-balak.webp', '아스녹시엘': './images/boss-asnokxiel.webp', '카시엘': './images/boss-kasiel.webp'};
@@ -4605,6 +4649,7 @@ function refreshHome(){
  updateClassBossTimer();
  renderClassHomeRatios();
  renderClassRouting();
+ if($('class-route-dialog')?.open&&!routeAllowed())$('class-route-dialog').close();
  renderClassRanking();
  const managerAccess=isCurrentAdmin();
   const adminLink=$('class-admin-link');
@@ -7162,7 +7207,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
    const note=document.createElement('div');note.style.cssText='font-size:12px;margin-bottom:6px';note.textContent='출력용 시간만 변경됩니다. 실제 보스 타이머는 그대로 유지됩니다.';target.append(note);
    for(const r of baseRows){const l=document.createElement('label');l.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;font-size:12px';l.append(document.createTextNode(r.name+' · 기본 '+hhmm(r.t)));const input=document.createElement('input');input.type='time';input.value=timeNotes[shown+'|'+r.key]||hhmm(r.t);input.onchange=()=>{if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(input.value)){input.value=hhmm(r.t);delete timeNotes[shown+'|'+r.key];}else if(input.value===hhmm(r.t))delete timeNotes[shown+'|'+r.key];else timeNotes[shown+'|'+r.key]=input.value;applyTimes();draw();};l.append(input);target.append(l);}
  }
- function getRoute(k,name){if(!['라세리엔','툴칸'].includes(name))return '';const r=window.classRoutingAt?.(start(k));if(!r?.known)return '';const base=name==='라세리엔'?Date.UTC(2026,10,23):Date.UTC(2026,10,22);const step=name==='라세리엔'?1:7;const offset=(r.day-base)/86400000/step;if(!Number.isInteger(offset))return '';return String(((offset+2)%3+3)%3+1);}
+ function getRoute(k,name){const r=window.classRoutingAt?.(start(k));return name==='라세리엔'?r?.laser||'':name==='툴칸'?r?.tulkan||'':'';}
  function draw(){
    const c=$('class-daily-canvas'),w=271,cols=[0,85,184,270],count=Math.max(20,rows.length),ys=[45];
    const heights=[22,24,24,24,24,22,22,22,22,22,22,22,24,22,22];
@@ -7190,7 +7235,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
    if(!syncDailyPermission()||!$('class-daily-dialog').classList.contains('open'))return;
    if(!cloudReady||!sharedDataLoaded)return;
    if(!force&&$('class-daily-edit').contains(document.activeElement))return;
-   const k=manual||autoDay(),next=plannedRows(k),sig=JSON.stringify([k,next.map(r=>[r.t,r.name,r.score,r.open])]);
+   const k=manual||autoDay(),next=plannedRows(k),sig=JSON.stringify([k,next.map(r=>[r.t,r.name,r.score,r.open,getRoute(k,r.boss.name)])]);
    if(!force&&sig===signature)return;
    shown=k;baseRows=next;applyTimes();signature=sig;
    $('class-daily-note').textContent=k+' · '+(manual?'날짜 직접 선택':'자동 날짜')+' · 주기 기준 예상 시간표 (수동 수정 가능)';
@@ -7209,5 +7254,9 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
 })();
 </script>
 
+<style id="class-route-style">
+#class-route-dialog{width:min(850px,96vw);max-height:92dvh;overflow:auto;background:#fff;color:#222;border:1px solid #d5d5d5;border-radius:14px;padding:18px;margin:auto;box-shadow:0 12px 50px #0004}#class-route-dialog::backdrop{background:#0009}#class-route-dialog button{cursor:pointer}#class-route-dialog .route-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}#class-route-dialog .route-action{background:#252525;color:white;border-radius:7px;padding:8px 14px;font-weight:700}#class-route-dialog .route-action:disabled{opacity:.5}#route-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.route-weekday{text-align:center;font-size:12px;color:#666}.route-cell{border:1px solid #ddd;border-radius:6px;background:#fafafa;text-align:left;padding:6px;min-height:78px;min-width:0;color:#222;overflow:hidden}.route-cell strong,.route-cell small{display:block;overflow-wrap:anywhere}.route-cell small{font-size:11px;line-height:1.35;margin-top:3px}.route-cell.selected{border:2px solid #333;background:#eee}.route-cell.today strong{color:#956b36}#class-route-dialog .route-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#class-route-dialog select,#class-route-dialog input[type=text]{display:block;width:100%;border:1px solid #ccc;background:white;color:#222;border-radius:7px;padding:8px;margin-top:4px}#class-route-dialog .route-checks{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:8px 0}#class-route-dialog input[type=checkbox]{accent-color:#333}#route-status{font-size:12px;color:#555;margin-top:8px}@media(max-width:560px){#class-route-dialog{padding:10px}.route-cell{padding:3px;min-height:68px}.route-cell small{font-size:9px}#route-grid{gap:2px}}
+</style>
+<dialog id="class-route-dialog" aria-label="루팅 및 폭젠 관리"><div class="route-bar"><strong style="font-size:19px">루팅&amp;폭젠</strong><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="route-bar"><button type="button" class="route-action" onclick="classRouteMove(-1)">‹</button><strong id="route-month"></strong><button type="button" class="route-action" onclick="classRouteMove(1)">›</button></div><div id="route-grid"></div><hr style="margin:14px 0;border-color:#ddd"><strong id="route-date"></strong><div class="route-checks"><label><input type="checkbox" id="route-boss-라세리엔"> 라세리엔</label><label><input type="checkbox" id="route-boss-툴칸"> 툴칸</label><label><input type="checkbox" id="route-boss-발락헤이즈"> 발락헤이즈</label></div><div class="route-fields"><label>라세리엔 서버<select id="route-laser"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option></select></label><label>툴칸 서버<select id="route-tulkan"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option></select></label></div><label>폭젠 자리<input type="text" id="route-zone" maxlength="100" placeholder="예: 12시 방향"></label><p style="font-size:12px;color:#666;margin:8px 0">수동 저장한 날짜는 한국시간 00:00부터 적용됩니다. 기존 미수정 일정은 기존 시간 기준을 유지합니다.</p><button id="route-save" type="button" class="route-action" style="width:100%" onclick="classRouteSave()">저장</button><div id="route-status" role="status"></div></dialog>
 </body>
 </html>

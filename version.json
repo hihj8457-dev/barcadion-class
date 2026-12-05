@@ -1,3 +1,3 @@
 {
-  "buildId": "s=>{if(s.metadata.fromCache)return;recordDocs=new Map([[cloudUser.uid,s.exists?(s.data().entries||{}):{}]]);"
+  "buildId": "CLASS_BUILD_20261205_V229_ROUTING_CALENDAR"
 }

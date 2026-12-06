@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261207_V235_SIEGE_NOTICE_SAVE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261207_V236_ADMIN_RECOVERY">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -875,9 +875,6 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                             <button onclick="openBossManageModal()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
                                 <i class="fa-solid fa-dragon mr-1"></i> 보스 관리
                             </button>
-                            <button onclick="openSiteSettingsModal()" class="w-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
-                                <i class="fa-solid fa-sliders mr-1"></i> 홈페이지 설정
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -1004,47 +1001,6 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
     </div>
 
     
-    <div id="site-settings-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 hidden">
-        <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="flex justify-between items-center p-5 border-b border-slate-700 bg-slate-900/50">
-                <h3 class="text-xl font-bold text-amber-400">홈페이지 전체 설정</h3>
-                <button onclick="closeSiteSettingsModal()" class="text-slate-400 hover:text-white text-xl font-bold cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="p-5 overflow-y-auto space-y-4 flex-1">
-                <p class="text-xs text-slate-400">아래 항목은 관리자 계정에서 수정할 수 있습니다. 화면 높이는 4개 메인 패널에 적용됩니다. 데이터는 Firebase에 저장되어 로그인한 길드원과 실시간 공유됩니다.</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <label class="text-xs text-slate-300">홈페이지 제목<input id="setting-site-title" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                    <label class="text-xs text-slate-300">홈페이지 부제목<input id="setting-site-subtitle" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                    <label class="text-xs text-slate-300">1번 패널 제목<input id="setting-panel-1" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                    <label class="text-xs text-slate-300">2번 패널 제목<input id="setting-panel-2" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                    <label class="text-xs text-slate-300">3번 패널 제목<input id="setting-panel-3" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                    <label class="text-xs text-slate-300">4번 패널 제목<input id="setting-panel-4" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                </div>
-                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700 space-y-2">
-                    <label class="text-sm font-bold text-amber-300" for="setting-panel-height">메인 패널 최소 높이: <span id="setting-panel-height-value">800</span>px</label>
-                    <input id="setting-panel-height" type="range" min="350" max="1200" step="10" value="800" class="w-full" oninput="document.getElementById('setting-panel-height-value').innerText=this.value">
-                    <p class="text-xs text-slate-400">값을 높이면 4개 패널이 세로로 더 길어집니다. 350~1200px 조절 가능. 목록 영역도 패널 높이에 맞춰 함께 확장됩니다.</p>
-                </div>
-                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700 space-y-3">
-                    <h4 class="text-sm font-bold text-amber-300">메인 탭 이름</h4>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="text-xs text-slate-300">공지사항 탭<input id="setting-tab-notice" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                        <label class="text-xs text-slate-300">길드원 탭<input id="setting-tab-members" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                        <label class="text-xs text-slate-300">보스 참여 탭<input id="setting-tab-boss-reg" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                        <label class="text-xs text-slate-300">보스 스케줄 탭<input id="setting-tab-boss-sched" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                        <label class="text-xs text-slate-300">분배 기준 탭<input id="setting-tab-dist-standard" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                        <label class="text-xs text-slate-300">아이템 신청 탭<input id="setting-tab-dist-apply" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></label>
-                    </div>
-                </div>
-                <label class="block text-xs text-slate-300">보스 참여 안내 문구<textarea id="setting-boss-guide" rows="3" class="mt-1 w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white"></textarea></label>
-            </div>
-            <div class="p-4 border-t border-slate-700 bg-slate-900/50 flex justify-end gap-2">
-                <button onclick="resetSiteSettings()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-xl text-sm">기본값 복원</button>
-                <button onclick="saveSiteSettings()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-2 rounded-xl">설정 저장</button>
-            </div>
-        </div>
-    </div>
-
     <div id="tier-manage-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 hidden">
         <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
             <div class="flex justify-between items-center p-5 border-b border-slate-700 bg-slate-900/50">
@@ -1310,9 +1266,9 @@ let classRankingRenderSignature='';
         function classStaffEligible(u){return !!u && (['마스터','운영진'].includes(u.role)||(u.uid===ADMIN_UID && u.role==='웹 관리자' && u.staffDistribution===true));}
         function cloudProfile(u) { return {...(u.uid===ADMIN_UID?{staffDistribution:u.staffDistribution===true}:{}),nickname:u.id, role:u.role==='웹 관리자'?'web_admin':u.role==='마스터'?'master':u.role==='운영진'?'staff':'member',approved:u.approved!==false,class:u.class||'레인저',power:Number(u.power)||0}; }
         function localProfile(id,uid,d) {return {id,uid,...(uid===ADMIN_UID?{staffDistribution:d.staffDistribution===true}:{}),role:d.role==='web_admin'?'웹 관리자':d.role==='master'?'마스터':d.role==='staff'?'운영진':'길드원',approved:d.approved!==false,class:d.class||'레인저',power:Number(d.power)||0};}
-        function cloudManager() {return cloudUser && ['web_admin','master','staff'].includes(profileDocs.get(cloudUser.uid)?.role) ;}
-        function cloudAdmin() {return cloudUser && profileDocs.get(cloudUser.uid)?.role==='web_admin' ;}
-        function cloudMaster() {return cloudUser && ['web_admin','master'].includes(profileDocs.get(cloudUser.uid)?.role);}
+        function cloudManager() {return Boolean(cloudAdmin() || (cloudUser && profileDocs.get(cloudUser.uid)?.approved===true && ['master','staff'].includes(profileDocs.get(cloudUser.uid)?.role)));}
+        function cloudAdmin() {return Boolean(cloudUser?.uid===ADMIN_UID && profileDocs.get(cloudUser.uid)?.approved===true && profileDocs.get(cloudUser.uid)?.role==='web_admin');}
+        function cloudMaster() {return Boolean(cloudAdmin() || (cloudUser && profileDocs.get(cloudUser.uid)?.approved===true && profileDocs.get(cloudUser.uid)?.role==='master'));}
                                                                                               
         const optionalCloudStops = new Map();
          const optionalCloudLoaded = new Set();
@@ -1387,7 +1343,7 @@ let classRankingRenderSignature='';
         function syncCloudSections(){
           if(!cloudUser || !cloudSubscriptionsStarted)return;
           const role=profileDocs.get(cloudUser.uid)?.role;
-          const manager=['web_admin','master','staff'].includes(role);
+          const manager=cloudManager();
           const page=classCurrentPage();
                                                                                                   
                                                                                            
@@ -1585,7 +1541,7 @@ const subscriptions={
             if(!old || stable(u)!==stable(old)) {
               if(!uid) throw new Error('Firebase UID가 없는 사용자입니다.');
               const data=cloudProfile(u);
-              if(uid===ADMIN_UID && old?.staffDistribution!==u.staffDistribution && !(cloudUser.uid===ADMIN_UID && cloudAdmin()))throw new Error('운영진 분배 대상 설정은 웹 관리자 본인만 변경할 수 있습니다.');
+              if(uid===ADMIN_UID && old?.staffDistribution!==u.staffDistribution && !(cloudAdmin()))throw new Error('운영진 분배 대상 설정은 웹 관리자 본인만 변경할 수 있습니다.');
               if(uid!==cloudUser.uid && !cloudMaster())throw new Error('다른 회원 정보는 마스터 이상만 수정할 수 있습니다.');
               if(uid!==cloudUser.uid && !cloudAdmin() && (old?.role==='웹 관리자'||old?.role==='마스터'||u.role==='웹 관리자'||u.role==='마스터'))throw new Error('마스터는 웹 관리자·마스터 계정의 권한을 변경할 수 없습니다.');
               if(uid===cloudUser.uid && !cloudAdmin() && old && (data.role!==cloudProfile(old).role||data.approved!==cloudProfile(old).approved)) throw new Error('본인의 권한은 변경할 수 없습니다.');
@@ -1953,7 +1909,7 @@ const subscriptions={
         function openMyProfileModal() {
             const u = db.users.find(u=>u.id===db.currentUser);
             if (!u) return;
-            const staffAllowed=cloudUser?.uid===ADMIN_UID && cloudAdmin() && profileDocs.get(ADMIN_UID)?.approved!==false;
+            const staffAllowed=cloudAdmin();
             document.getElementById('class-self-staff-setting').style.display=staffAllowed?'flex':'none';
             document.getElementById('class-self-staff-check').checked=staffAllowed && u.staffDistribution===true;
             document.getElementById('my-profile-id').value=u.id;
@@ -1977,7 +1933,7 @@ const subscriptions={
               u.id=nickname;db.currentUser=nickname;
             }
             u.power=power;u.class=cls;
-            if(cloudUser?.uid===ADMIN_UID && cloudAdmin() && profileDocs.get(ADMIN_UID)?.approved!==false)u.staffDistribution=document.getElementById('class-self-staff-check').checked;
+            if(cloudAdmin())u.staffDistribution=document.getElementById('class-self-staff-check').checked;
             try{await saveDB();closeMyProfileModal();initApp();classSaveIndicator('내 회원정보 저장 완료');}
             catch(e){classSaveIndicator('내 회원정보 저장 실패',true);classRestoreLastServerView();}
         }
@@ -1999,7 +1955,7 @@ const subscriptions={
             if (typeof window.updateClassProfile === 'function') window.updateClassProfile(currentUserObj);
             document.getElementById('stat-my-id').innerText = currentUserObj.id;
 
-            const isAdmin = (['웹 관리자','마스터','운영진'].includes(currentUserObj.role));
+            const isAdmin = cloudManager();
             document.querySelectorAll('.admin-only').forEach(el => {
                 if (isAdmin) el.classList.remove('hidden');
                 else el.classList.add('hidden');
@@ -2111,53 +2067,7 @@ const subscriptions={
             }
         }
 
-        function openSiteSettingsModal() {
-            if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); return; }
-            const s = db.settings || DEFAULT_DB.settings;
-            document.getElementById('setting-site-title').value = s.siteTitle === '바르카디온3 클래스' ? '바르카디온 클래스 길드' : (s.siteTitle || '');
-            document.getElementById('setting-site-subtitle').value = s.siteSubtitle === '보스 매니저 및 분배 시스템' ? '보스 매니저' : (s.siteSubtitle || '');
-            (s.panelTitles || []).forEach((v, i) => { const el = document.getElementById(`setting-panel-${i+1}`); if (el) el.value = v; });
-            document.getElementById('setting-panel-height').value = s.panelHeight || 800;
-            document.getElementById('setting-panel-height-value').innerText = s.panelHeight || 800;
-            const t = s.tabLabels || {};
-            document.getElementById('setting-tab-notice').value = t.notice || '';
-            document.getElementById('setting-tab-members').value = t.members || '';
-            document.getElementById('setting-tab-boss-reg').value = t.bossReg || '';
-            document.getElementById('setting-tab-boss-sched').value = t.bossSched || '';
-            document.getElementById('setting-tab-dist-standard').value = t.distStandard || '';
-            document.getElementById('setting-tab-dist-apply').value = t.distApply || '';
-            document.getElementById('setting-boss-guide').value = s.bossGuide || '';
-            document.getElementById('site-settings-modal').classList.remove('hidden');
-        }
-        function closeSiteSettingsModal() { document.getElementById('site-settings-modal').classList.add('hidden'); }
-        function isCurrentAdmin() {
-            const u = db.users.find(user => user.id === db.currentUser);
-            return !!u && (['웹 관리자','마스터','운영진'].includes(u.role));
-        }
-        function saveSiteSettings() {
-            if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); return; }
-            db.settings = {
-                siteTitle: document.getElementById('setting-site-title').value.trim() || DEFAULT_DB.settings.siteTitle,
-                siteSubtitle: document.getElementById('setting-site-subtitle').value.trim(),
-                panelTitles: [1,2,3,4].map(i => document.getElementById(`setting-panel-${i}`).value.trim() || DEFAULT_DB.settings.panelTitles[i-1]),
-                panelHeight: Number(document.getElementById('setting-panel-height').value) || 560,
-                tabLabels: {
-                    notice: document.getElementById('setting-tab-notice').value.trim() || DEFAULT_DB.settings.tabLabels.notice,
-                    members: document.getElementById('setting-tab-members').value.trim() || DEFAULT_DB.settings.tabLabels.members,
-                    bossReg: document.getElementById('setting-tab-boss-reg').value.trim() || DEFAULT_DB.settings.tabLabels.bossReg,
-                    bossSched: document.getElementById('setting-tab-boss-sched').value.trim() || DEFAULT_DB.settings.tabLabels.bossSched,
-                    distStandard: document.getElementById('setting-tab-dist-standard').value.trim() || DEFAULT_DB.settings.tabLabels.distStandard,
-                    distApply: document.getElementById('setting-tab-dist-apply').value.trim() || DEFAULT_DB.settings.tabLabels.distApply
-                },
-                bossGuide: document.getElementById('setting-boss-guide').value
-            };
-            saveDB().then(()=>alert('홈페이지 설정이 저장되었습니다.'),()=>classRestoreLastServerView()); applySiteSettings(); closeSiteSettingsModal();
-        }
-        function resetSiteSettings() {
-            if (!confirm('홈페이지 설정을 기본값으로 복원할까요?')) return;
-            db.settings = JSON.parse(JSON.stringify(DEFAULT_DB.settings));
-            saveDB(); openSiteSettingsModal(); applySiteSettings();
-        }
+        function isCurrentAdmin() { return cloudManager(); }
 
         function openTierManageModal() {
             if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); return; }
@@ -3348,7 +3258,7 @@ function renderClassRanking(){
                 const countdown = next === null ? '출현 기준 시간 미설정' : spawned ? '출현 중' : formatBossCountdown(next - nowMs);
                 const nextText = next === null ? '관리자가 기준 시각을 입력해야 합니다' : bossDateLabel(next);
                                                                         
-                const cutButton = cloudUser?.uid === ADMIN_UID && cloudAdmin() && profileDocs.get(cloudUser.uid)?.approved !== false
+                const cutButton = cloudAdmin()
                     ? `<button type="button" onclick="markBossCut(decodeURIComponent('${nameArg}'))" ${spawned ? '' : 'disabled title="보스 등장 후 활성화됩니다"'} class="class-v153-boss-cut ${spawned ? '' : 'opacity-40 cursor-not-allowed'}">컷</button>`
                     : '';
                 const adminButton = admin && Number(boss.cycleHours) > 0 ? `<div class="class-v153-boss-actions">${cutButton}<button type="button" class="class-v153-boss-edit" onclick="openBossQuickTimeEdit(decodeURIComponent('${nameArg}'), ${Number(next)})">시간 수정</button></div>` : '';
@@ -3388,7 +3298,7 @@ function renderClassRanking(){
         }
 
         async function markBossCut(name) {
-            if (!(cloudUser?.uid === ADMIN_UID && cloudAdmin() && profileDocs.get(cloudUser.uid)?.approved !== false)) return alert('보스 컷 기록은 웹 관리자 전용입니다.');
+            if (!(cloudAdmin())) return alert('보스 컷 기록은 웹 관리자 전용입니다.');
             const boss = db.bossListDef.find(b => b.name === name);
             if (!boss || !(Number(boss.cycleHours)>0)) return;
             const cutTime = Date.now();
@@ -3598,6 +3508,8 @@ function renderClassRanking(){
           return localDateKey(new Date(kstDateFromKey(weekKey,12).getTime()+7*86400000));
         }
         function autoArchiveDueWeek() {
+          const gate=classWeekGate();
+          if(gate.weekKey===currentWeekKey() && gate.recoveryKind && !classWeekClosed())return null;
           return ( (sundayArchiveWindow() && currentWeekKey()===calendarWeekKey() && !classWeekClosed()) || currentWeekKey()<calendarWeekKey()) &&
             autoArchiveCompletedSundayWeek!==currentWeekKey()?currentWeekKey():null;
         }
@@ -3711,7 +3623,7 @@ function renderClassRanking(){
             if(closeWeek){
                                                                                     
                if(shared.activeWeekKey && shared.activeWeekKey!==week)throw new Error('서버 주차가 변경됐습니다. 새로고침 후 다시 시도하세요.');
-               tx.set(sharedRef,{...(shared.activeWeekKey?{}:{activeWeekKey:week}),registrationGate:{weekKey:week,closed:true,closedBy:cloudUser.uid,closedAt:firebase.firestore.Timestamp.now()}},{merge:true});
+               tx.update(sharedRef,{...(shared.activeWeekKey?{}:{activeWeekKey:week}),registrationGate:{weekKey:week,closed:true,closedBy:cloudUser.uid,closedAt:firebase.firestore.Timestamp.now()}});
             }
             return {alreadyClosed:false,added:needed};
           });
@@ -3752,7 +3664,7 @@ function renderClassRanking(){
           const next=localDateKey(new Date(kstDateFromKey(previous,12).getTime()+7*86400000));
           if(!/^\d{4}-\d{2}-\d{2}$/.test(previous))return alert('주차 정보를 확인할 수 없습니다.');
           if(!classWeekClosed(previous))return alert('기존 주차를 먼저 [금주 기록 마감] 해주세요.');
-          if(!confirm(`${weekLabel(previous)} 기록을 종료하고 ${weekLabel(next)} 기록을 시작할까요?\n오늘이 새 주차 시작일 전이어도 즉시 다음 주차로 이동합니다. 이전 주차는 다시 열 수 없습니다.`))return;
+          if(!confirm(`${weekLabel(previous)} 기록을 종료하고 ${weekLabel(next)} 기록을 시작할까요?\n오늘이 새 주차 시작일 전이어도 즉시 다음 주차로 이동합니다. 이전 주차는 웹 관리자만 다시 열 수 있습니다.`))return;
           classWeekPointerSyncing=true;
           classSaveIndicator('새 주차 시작 처리 중');
           try{
@@ -3765,7 +3677,7 @@ function renderClassRanking(){
               if(current>=next)throw new Error('이미 시작되었거나 현재 날짜보다 미래인 주차입니다.');
               if(remote.registrationGate?.weekKey!==current || remote.registrationGate?.closed!==true)
                 throw new Error('기존 주차가 마감되지 않았습니다.');
-              tx.set(ref,{activeWeekKey:next,registrationGate:{weekKey:next,closed:false,startedBy:cloudUser.uid,startedAt:firebase.firestore.Timestamp.now()}},{merge:true});
+              tx.update(ref,{activeWeekKey:next,registrationGate:{weekKey:next,closed:false,startedBy:cloudUser.uid,startedAt:firebase.firestore.Timestamp.now()}});
             });
             classSaveIndicator('새 주차 시작 완료');
             alert('새 주차가 시작되었습니다. 보스·쟁·공성전 참여 등록이 가능합니다.');
@@ -3774,35 +3686,68 @@ function renderClassRanking(){
         }
                                                                                                        
                                                                                                  
+        let classRecoveryLoading=false;
+        function classRecoveryWeekValid(key){
+          if(!/^\d{4}-\d{2}-\d{2}$/.test(String(key||'')))return false;
+          const d=new Date(key+'T12:00:00Z');
+          return !isNaN(d.getTime()) && d.toISOString().slice(0,10)===key && d.getUTCDay()===1;
+        }
         async function classRecoverClosure(){
-          if(!cloudReady || !cloudUser || !cloudAdmin())return alert('마감 복구는 웹 관리자만 사용할 수 있습니다.');
-          if(classWeekPointerSyncing || classWeekCloseRunning)return;
-          const active=currentWeekKey();
-          const sameWeekClosed=classWeekClosed(active);
-          const previous=localDateKey(new Date(kstDateFromKey(active,12).getTime()-7*86400000));
-          const target=sameWeekClosed?active:previous;
-          if(!/^\d{4}-\d{2}-\d{2}$/.test(active)||!/^\d{4}-\d{2}-\d{2}$/.test(target))return alert('주차 정보가 올바르지 않습니다.');
-          const explanation=sameWeekClosed
-            ? `${weekLabel(active)}의 마감을 취소하고 참여 등록을 다시 허용합니다.`
-            : `${weekLabel(active)}에서 직전 주차인 ${weekLabel(previous)}로 되돌리고 등록을 다시 허용합니다.`;
-          if(!confirm(`마감 복구 (웹 관리자 전용)\n\n${explanation}\n\n보관함 기록과 기존 참여 내역은 삭제하거나 덮어쓰지 않습니다. 이미 저장된 보관본은 자동 갱신되지 않습니다.\n\n복구를 실행할까요?`))return;
+          if(!cloudReady || !cloudAdmin())return alert('마감 복구는 웹 관리자만 사용할 수 있습니다.');
+          if(classWeekPointerSyncing || classWeekCloseRunning || classRecoveryLoading)return;
+          classRecoveryLoading=true;
+          const owner=cloudUser.uid;
+          try{
+            const [main,archives]=await Promise.all([store.doc('guildData/main').get({source:'server'}),store.collection('guildPrivate').get({source:'server'})]);
+            if(!cloudAdmin()||cloudUser.uid!==owner)return;
+            const remote=main.data()||{},active=remote.activeWeekKey;
+            if(!classRecoveryWeekValid(active))throw new Error('현재 주차 정보가 올바르지 않습니다.');
+            const gate=remote.registrationGate||{};
+            const closed=gate.weekKey===active&&(gate.closed===true||gate.closedUntil?.toMillis?.()>Date.now());
+            const keys=new Set();
+            for(const doc of archives.docs){
+              if(doc.id!=='archives'&&!doc.id.startsWith('archiveBackup_'))continue;
+              for(const a of doc.data().weeklyArchives||[])if(classRecoveryWeekValid(a.weekKey)&&a.weekKey<active)keys.add(a.weekKey);
+            }
+            if(closed)keys.add(active);
+            const weeks=[...keys].sort().reverse();
+            if(!weeks.length)return alert('복구 가능한 마감 또는 보관 주차가 없습니다.');
+            let dialog=document.getElementById('class-week-recovery-dialog');
+            if(!dialog){dialog=document.createElement('dialog');dialog.id='class-week-recovery-dialog';dialog.style.cssText='width:min(460px,calc(100% - 28px));padding:22px;border:1px solid #d5c1ad;border-radius:14px;background:#fffaf6;color:#36291f;box-shadow:0 15px 55px #0005';document.body.appendChild(dialog);}
+            dialog.innerHTML=`<h3 style="font-size:19px;font-weight:800;margin-bottom:14px">마감 복구</h3><p style="font-size:13px;margin-bottom:10px">현재 기록: ${escapeHtml(weekLabel(active))}</p><label for="class-recovery-week" style="font-size:13px;font-weight:700">복구할 주차</label><select id="class-recovery-week" style="display:block;width:100%;margin:7px 0 14px;padding:10px;border:1px solid #bbb;border-radius:7px;background:white;color:#252525">${weeks.map(w=>`<option value="${w}">${escapeHtml(weekLabel(w))}</option>`).join('')}</select><p style="font-size:12px;line-height:1.6;color:#70523b">선택한 주차의 등록을 다시 열고 현재 작업 주차를 변경합니다. 다른 주차의 기록과 기존 보관본은 삭제되지 않습니다. 보관본은 자동 갱신되지 않습니다.</p><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button type="button" id="class-recovery-cancel" style="padding:8px 14px;border:1px solid #bbb;border-radius:7px">취소</button><button type="button" id="class-recovery-confirm" style="padding:8px 14px;background:#252525;color:white;border-radius:7px">복구 실행</button></div>`;
+            dialog.querySelector('#class-recovery-cancel').onclick=()=>dialog.close();
+            dialog.querySelector('#class-recovery-confirm').onclick=()=>{
+              const target=dialog.querySelector('#class-recovery-week').value;
+              if(!weeks.includes(target)||!cloudAdmin())return;
+              if(!confirm(weekLabel(target)+' 등록을 다시 열까요? 현재 주차가 변경됩니다.'))return;
+              dialog.close();classExecuteWeekRecovery(active,target,closed);
+            };
+            if(!dialog.open)dialog.showModal();
+          }catch(e){alert('복구 주차 조회 실패: '+errorText(e));}
+          finally{classRecoveryLoading=false;}
+        }
+        async function classExecuteWeekRecovery(active,target,wasClosed){
+          if(!cloudReady||!cloudAdmin()||classWeekPointerSyncing||classWeekCloseRunning)return;
+          if(!classRecoveryWeekValid(target)||target>active||(target===active&&!wasClosed))return;
+          if(bossEditDirty||bossEditSaving)return alert('보스 참여 기록의 저장 또는 취소를 먼저 진행하세요.');
           classWeekPointerSyncing=true;
           classSaveIndicator('마감 복구 처리 중');
           try{
+            await waitForPendingSaves();
             await store.runTransaction(async tx=>{
-              const ref=store.doc('guildData/main');
-              const snapshot=await tx.get(ref);
-              const remote=snapshot.exists?snapshot.data():{};
-              if(remote.activeWeekKey!==active)throw new Error('다른 운영진이 주차를 변경했습니다. 새로고침 후 확인하세요.');
+              const ref=store.doc('guildData/main'),snapshot=await tx.get(ref),remote=snapshot.data()||{};
+              if(!cloudAdmin()||remote.activeWeekKey!==active)throw new Error('권한 또는 현재 주차가 변경되었습니다.');
               const gate=remote.registrationGate||{};
-              const actuallyClosed=gate.weekKey===active&&(gate.closed===true || (typeof gate.closedUntil?.toMillis==='function' && gate.closedUntil.toMillis()>Date.now()));
-              if(actuallyClosed!==sameWeekClosed)throw new Error('마감 상태가 달라졌습니다. 다시 확인하세요.');
-              if(!actuallyClosed && localDateKey(new Date(kstDateFromKey(active,12).getTime()-7*86400000))!==target)
-                throw new Error('복구 대상은 직전 주차만 가능합니다.');
-              const recoveredAt=firebase.firestore.Timestamp.now();
+              const closed=gate.weekKey===active&&(gate.closed===true||gate.closedUntil?.toMillis?.()>Date.now());
+              if(closed!==wasClosed)throw new Error('마감 상태가 변경되었습니다. 다시 확인하세요.');
+              if(target!==active){
+                const [a,b]=await Promise.all([tx.get(store.doc('guildPrivate/archives')),tx.get(classArchiveBackupRef(target))]);
+                if(![a,b].some(d=>d.exists&&(d.data().weeklyArchives||[]).some(x=>x.weekKey===target)))throw new Error('선택한 주차의 보관 기록이 없습니다.');
+              }
+              const kind=target===active?'reopen':'rollback';
               const history=Array.isArray(remote.weekRecoveryLog)?remote.weekRecoveryLog.slice(-49):[];
-              history.push({fromWeek:active,toWeek:target,kind:actuallyClosed?'reopen':'rollback',by:cloudUser.uid,at:recoveredAt});
-              tx.set(ref,{activeWeekKey:target,weekRecoveryLog:history,registrationGate:{weekKey:target,closed:false,recoveredBy:cloudUser.uid,recoveredAt,recoveryFromWeek:active,recoveryKind:actuallyClosed?'reopen':'rollback'}},{merge:true});
+              history.push({fromWeek:active,toWeek:target,kind,by:cloudUser.uid,at:firebase.firestore.Timestamp.now()});
+              tx.update(ref,{activeWeekKey:target,weekRecoveryLog:history,registrationGate:{weekKey:target,closed:false,recoveredBy:cloudUser.uid,recoveredAt:firebase.firestore.FieldValue.serverTimestamp(),recoveryFromWeek:active,recoveryKind:kind}});
             });
             classSaveIndicator('마감 복구 완료');
             alert(`마감 복구 완료: ${weekLabel(target)}\n기존 보관 기록은 변경되지 않았습니다.`);
@@ -4243,11 +4188,12 @@ const kstWeek=calendarWeekKey();
         window.addEventListener('pageshow',()=>{window.__classDisplayedKstWeek=null;});
 
         function isMasterOrWebAdministrator() {
-            return db.users.some(u=>u.id===db.currentUser && ['웹 관리자','마스터'].includes(u.role));
+            return cloudMaster();
         }
         function isWebAdministrator() {
-            return db.users.some(u=>u.id===db.currentUser && u.role==='웹 관리자');
+            return cloudAdmin();
         }
+        function classCanEditMemberDetails(u) { return Boolean(u && cloudManager() && (u.isGuest || cloudAdmin() || (u.uid && u.uid===cloudUser?.uid))); }
         function openUserManageModal() {
             if (!isCurrentAdmin()) return;
             let html = '';
@@ -4256,13 +4202,13 @@ const kstWeek=calendarWeekKey();
                     <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-700 flex justify-between items-center text-xs">
                         <div>
                             <span class="font-bold text-white text-sm">${escapeHtml(u.id)}</span>${u.isGuest?'<span class="text-sky-300 ml-2">[비가입]</span>':''}
-                            <span class="text-slate-400 ml-2">[${u.class} / 전투력: ${u.power.toLocaleString()}]</span>
-                            <div class="flex flex-wrap gap-1 mt-2">
+                            <span class="text-slate-400 ml-2">[${escapeHtml(u.class)} / 전투력: ${u.power.toLocaleString()}]</span>
+                            ${classCanEditMemberDetails(u)?`<div class="flex flex-wrap gap-1 mt-2">
                                 <select id="manage-class-${escapeAttribute(u.id)}" class="w-28 bg-slate-900 border border-slate-700 rounded p-1 text-xs text-white">${['레인저','소서리스','파이터','어쌔신'].map(c => `<option value="${c}" ${u.class === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
                                 <input id="manage-power-${escapeAttribute(u.id)}" type="number" value="${Number(u.power)||0}" placeholder="전투력" class="w-24 bg-slate-900 border border-slate-700 rounded p-1 text-xs text-white">
                                 
-                                ${u.isGuest || isWebAdministrator() || u.uid===cloudUser?.uid ? `<button onclick="saveUserDetails('${escapeAttribute(u.id)}')" class="bg-amber-500 text-slate-950 font-bold px-2 py-1 rounded text-xs">정보 저장</button>` : ''}
-                            </div>
+                                <button onclick="saveUserDetails('${escapeAttribute(u.id)}')" class="bg-amber-500 text-slate-950 font-bold px-2 py-1 rounded text-xs">정보 저장</button>
+                            </div>`: ''}
                         </div>
                         <div class="flex items-center space-x-2">
                             ${u.isGuest ? `<div class="flex flex-col gap-1"><span class="text-slate-400">명단 전용</span>${db.users.some(m=>!m.isGuest && m.id===u.id) ? `<button type="button" onclick="linkGuestToMember('${escapeAttribute(u.guestId)}')" class="bg-sky-700 hover:bg-sky-600 text-white rounded px-2 py-1 text-xs">정식 회원 연결</button>` : '<span class="text-slate-500 text-[10px]">동일 닉네임 가입 대기</span>'}</div>` : u.role === '웹 관리자' ? '<span class="text-purple-300 font-bold">웹 관리자</span>' : !(isMasterOrWebAdministrator() && (isWebAdministrator() || u.role !== '마스터')) ? `<span class="text-slate-300">${escapeHtml(u.role)}</span>` : `<select onchange="changeUserRole('${u.id}', this.value)" class="bg-slate-900 border border-slate-700 text-white rounded p-1 text-xs">
@@ -4320,7 +4266,7 @@ const kstWeek=calendarWeekKey();
         }
         async function saveUserDetails(userId) {
             if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); return; }
-            const user = db.users.find(u => u.id === userId); if (!user) return;
+            const user = db.users.find(u => u.id === userId); if (!classCanEditMemberDetails(user)) return alert('수정 권한이 없습니다.');
             const className = document.getElementById(`manage-class-${userId}`).value.trim();
             const power = Number(document.getElementById(`manage-power-${userId}`).value);
             const newPw = '';
@@ -4328,7 +4274,7 @@ const kstWeek=calendarWeekKey();
             user.class = className; user.power = power; 
             try {
                 if(user.isGuest)await store.doc('guildGuests/'+user.guestId).update({class:className,power});
-                else await saveDB();
+                else await store.doc('users/'+user.uid).update({class:className,power});
                 openUserManageModal();renderMembers();
                 alert(`${userId}님의 정보를 저장했습니다.`);
             }catch(e){classSaveIndicator('회원 정보 저장 실패',true);classRestoreLastServerView();alert('회원 정보 저장 실패: '+errorText(e));}
@@ -4479,7 +4425,7 @@ let siegeNoticePending=false,siegeNoticeBusy=false,siegeNoticeMemory=new Set(),s
 const siegeNoticeData=()=>{const v=window.__sharedData?.siegeMissionNotice||siegeNoticeDefault;return {...v,rows:(v.rows||[]).map(row=>Array.isArray(row)?row:[row.day??'',row.period??'',row.mission??''])};};
 const siegeNoticeDay=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 const siegeNoticeApproved=()=>Boolean(cloudReady&&sharedDataLoaded&&cloudUser&&profileDocs.get(cloudUser.uid)?.approved===true);
-const siegeNoticeAdmin=()=>siegeNoticeApproved()&&cloudUser.uid===ADMIN_UID&&profileDocs.get(cloudUser.uid)?.role==='web_admin';
+const siegeNoticeAdmin=()=>siegeNoticeApproved()&&cloudAdmin();
 const siegeNoticeKey=()=>`class-siege-notice:${cloudUser?.uid}:${siegeNoticeDay()}`;
 function siegeNoticeHidden(){const key=siegeNoticeKey();try{return siegeNoticeMemory.has(key)||localStorage.getItem(key)==='1';}catch(e){return siegeNoticeMemory.has(key);}}
 function siegeNoticeActive(v){return v.enabled===true&&siegeNoticeDay()<v.until;}
@@ -5076,7 +5022,7 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
 
  function renderWar(){
   const el=$('class-war-system');if(!el||typeof db==='undefined')return;
-  const canIssue=!!cloudUser?.uid&&users().some(u=>memberKey(u)===cloudUser.uid&&['웹 관리자','마스터'].includes(u.role));
+  const canIssue=cloudMaster();
   const canCorrect=manager()&&classRegistrationAllowed();
   const current=users();
   const totalWar=current.reduce((sum,item)=>sum+score(item),0);
@@ -5104,7 +5050,7 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
  }
  window.classIssueWarCode=async function(button){
   if(!cloudReady||!store||!cloudUser)return alert('서버 연결을 확인하세요.');
-  if(!users().some(u=>memberKey(u)===cloudUser.uid&&['웹 관리자','마스터'].includes(u.role)))return alert('마스터 이상만 코드를 생성할 수 있습니다.');
+  if(!cloudMaster())return alert('마스터 이상만 코드를 생성할 수 있습니다.');
   if(!classAssertRegistrationOpen())return;
   const points=Number($('class-war-code-points')?.value);
   const minutes=Number($('class-war-code-minutes')?.value);
@@ -6879,10 +6825,10 @@ html body #class-pages > .class-page[data-page="items"] #class-item-slot #tier-l
 <script id="class-v144-approval-and-score">
                                                                    
 let classV144EditorUid=null, classV144EditorWeek=null, classV144EditorBaseline=null;
-const classV144Manager=()=>Boolean(cloudUser && profileDocs.get(cloudUser.uid)?.approved!==false && ['web_admin','master','staff'].includes(profileDocs.get(cloudUser.uid)?.role));
-const classV144Master=()=>Boolean(cloudUser && profileDocs.get(cloudUser.uid)?.approved!==false && ['web_admin','master'].includes(profileDocs.get(cloudUser.uid)?.role));
+const classV144Manager=()=>cloudManager();
+const classV144Master=()=>cloudMaster();
 const classV149Approval=()=>classV144Manager();                            
-const classV144Admin=()=>Boolean(cloudUser?.uid===ADMIN_UID && profileDocs.get(cloudUser.uid)?.role==='web_admin' && profileDocs.get(cloudUser.uid)?.approved!==false);
+const classV144Admin=()=>cloudAdmin();
 let classV151ResetAvailable=false;
 let classV151ResetChecking=false;
 let classV151ResetBusy=false;

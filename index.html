@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261207_V236_ADMIN_RECOVERY">
+    <meta name="class-build-id" content="CLASS_BUILD_20261207_V237_ADMIN_MENU">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -863,18 +863,9 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                         </div>
                         <div id="admin-control-panel" class="hidden space-y-2 pt-2 border-t border-slate-700">
                             <p class="text-xs font-bold text-amber-400">관리자 전용 제어</p>
-                            <button id="siege-notice-admin-button" hidden type="button" onclick="classSiegeNoticeEdit()" class="w-full bg-slate-700 py-2 rounded-xl text-xs font-semibold">공성전 안내창 관리</button>
-                            <button type="button" onclick="classOpenRouting()" class="w-full bg-slate-700 py-2 rounded-xl text-xs font-semibold">루팅&amp;폭젠</button>
-                            <button type="button" onclick="openWeeklyArchiveModal()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-xl text-xs font-semibold">통합 참여 내역 보관함</button>
-                            <button onclick="openItemManageModal()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
-                                <i class="fa-solid fa-box-archive mr-1"></i> 분배 아이템 등록/삭제
-                            </button>
-                            <button onclick="openTierManageModal()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
-                                <i class="fa-solid fa-tags mr-1"></i> 분배 기준 추가 / 수정
-                            </button>
-                            <button onclick="openBossManageModal()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
-                                <i class="fa-solid fa-dragon mr-1"></i> 보스 관리
-                            </button>
+                            <button type="button" onclick="openWeeklyArchiveModal()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-xl text-xs font-semibold">✥  통합 참여 내역 보관함  ✥</button>
+                            <button type="button" onclick="classOpenRouting()" class="w-full bg-slate-700 py-2 rounded-xl text-xs font-semibold">✥  루팅 &amp; 폭젠 관리  ✥</button>
+                            <button id="siege-notice-admin-button" hidden type="button" onclick="classSiegeNoticeEdit()" class="w-full bg-slate-700 py-2 rounded-xl text-xs font-semibold">✥  공성전 안내창 관리  ✥</button>
                         </div>
                     </div>
                 </div>

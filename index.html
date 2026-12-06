@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261207_V234_SIEGE_NOTICE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261207_V235_SIEGE_NOTICE_SAVE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -4476,7 +4476,7 @@ function page(name){if(name==='admin'&&!isCurrentAdmin())name='home';document.qu
 
 const siegeNoticeDefault={enabled:true,title:'포인트 누적 임무 안내',until:'2026-12-14',rows:[['1일차','12/7 12:00 ~ 12/8 11:00','몬스터 처치 / 성소 생산물 수확'],['2일차','12/8 12:00 ~ 12/9 11:00','[장비] 강화·세공·분해 / [권능] 합성·분해'],['3일차','12/9 12:00 ~ 12/10 11:00','[클레온 결정], [근원의 열매], [성장의 열매], [성소의 숨결] 사용'],['4일차','12/10 12:00 ~ 12/11 11:00','길드 연구 지원 / 길드 주화 획득 / [여명의 뿔피리] 몬스터 소환'],['5일차','12/11 12:00 ~ 12/12 11:00','[초월/무기 외형] 소환·합성·성장']]};
 let siegeNoticePending=false,siegeNoticeBusy=false,siegeNoticeMemory=new Set(),siegeNoticeRendered='';
-const siegeNoticeData=()=>window.__sharedData?.siegeMissionNotice||siegeNoticeDefault;
+const siegeNoticeData=()=>{const v=window.__sharedData?.siegeMissionNotice||siegeNoticeDefault;return {...v,rows:(v.rows||[]).map(row=>Array.isArray(row)?row:[row.day??'',row.period??'',row.mission??''])};};
 const siegeNoticeDay=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 const siegeNoticeApproved=()=>Boolean(cloudReady&&sharedDataLoaded&&cloudUser&&profileDocs.get(cloudUser.uid)?.approved===true);
 const siegeNoticeAdmin=()=>siegeNoticeApproved()&&cloudUser.uid===ADMIN_UID&&profileDocs.get(cloudUser.uid)?.role==='web_admin';
@@ -4491,7 +4491,7 @@ window.classSiegeNoticeDismiss=hide=>{if(hide&&cloudUser){const key=siegeNoticeK
 function siegeNoticeAddRow(values=['','','']){const tr=document.createElement('tr');values.forEach((value,i)=>{const td=document.createElement('td'),input=document.createElement(i===2?'textarea':'input');input.value=value;input.maxLength=500;input.setAttribute('aria-label',['구분','포인트 누적 임무 수행 기간','미션'][i]);if(i===2)input.rows=2;td.append(input);tr.append(td);});const td=document.createElement('td'),button=document.createElement('button');button.type='button';button.textContent='삭제';button.onclick=()=>tr.remove();td.append(button);tr.append(td);$('siege-editor-rows').append(tr);}
 window.classSiegeNoticeAdd=()=>{if(siegeNoticeAdmin()&&!siegeNoticeBusy&&$('siege-editor-rows').children.length<30)siegeNoticeAddRow();};
 window.classSiegeNoticeEdit=()=>{if(!siegeNoticeAdmin())return;const v=siegeNoticeData();$('siege-editor-enabled').checked=v.enabled===true;$('siege-editor-title').value=v.title;$('siege-editor-until').value=v.until;$('siege-editor-rows').replaceChildren();for(const row of v.rows||[])siegeNoticeAddRow(row);$('siege-editor-status').textContent='';$('siege-notice-editor').showModal();};
-window.classSiegeNoticeSave=async()=>{if(!siegeNoticeAdmin()||siegeNoticeBusy)return;const uid=cloudUser.uid,rows=Array.from($('siege-editor-rows').rows,tr=>Array.from(tr.querySelectorAll('input,textarea'),el=>el.value.trim()));const v={enabled:$('siege-editor-enabled').checked,title:$('siege-editor-title').value.trim(),until:$('siege-editor-until').value,rows};const status=$('siege-editor-status');if(!v.title||!/^\d{4}-\d{2}-\d{2}$/.test(v.until)||rows.length>30||(v.enabled&&(!rows.length||rows.some(row=>row.some(x=>!x))))){status.textContent='제목, 종료일과 표 내용을 확인하세요.';return;}siegeNoticeBusy=true;const save=$('siege-editor-save');save.disabled=true;status.textContent='저장 중…';try{await store.doc('guildData/main').update({siegeMissionNotice:v});if(cloudUser?.uid===uid&&siegeNoticeAdmin()){window.__sharedData.siegeMissionNotice=v;status.textContent='저장 완료';siegeNoticeSync();}}catch(e){status.textContent='저장 실패: '+(e.message||e);}finally{siegeNoticeBusy=false;save.disabled=false;}};
+window.classSiegeNoticeSave=async()=>{if(!siegeNoticeAdmin()||siegeNoticeBusy)return;const uid=cloudUser.uid,rows=Array.from($('siege-editor-rows').rows,tr=>Array.from(tr.querySelectorAll('input,textarea'),el=>el.value.trim()));const v={enabled:$('siege-editor-enabled').checked,title:$('siege-editor-title').value.trim(),until:$('siege-editor-until').value,rows:rows.map(([day,period,mission])=>({day,period,mission}))};const status=$('siege-editor-status');if(!v.title||!/^\d{4}-\d{2}-\d{2}$/.test(v.until)||rows.length>30||(v.enabled&&(!rows.length||rows.some(row=>row.some(x=>!x))))){status.textContent='제목, 종료일과 표 내용을 확인하세요.';return;}siegeNoticeBusy=true;const save=$('siege-editor-save');save.disabled=true;status.textContent='저장 중…';try{await store.doc('guildData/main').update({siegeMissionNotice:v});if(cloudUser?.uid===uid&&siegeNoticeAdmin()){window.__sharedData.siegeMissionNotice=v;status.textContent='저장 완료';siegeNoticeSync();}}catch(e){status.textContent='저장 실패: '+(e.message||e);}finally{siegeNoticeBusy=false;save.disabled=false;}};
 function renderClassHomeRatios(){
  const el=document.getElementById('class-home-ratio-chart');if(!el||typeof db==='undefined'||!db)return;
  const r=db.participationSystem?.ratios||{reserve:5,operations:20,war:55,boss:20};

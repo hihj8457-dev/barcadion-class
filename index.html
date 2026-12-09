@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261209_V239_EXTERNAL_DIVIDER">
+    <meta name="class-build-id" content="CLASS_BUILD_20261209_V240_SIEGE_PREVIEW">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -4189,7 +4189,7 @@ const kstWeek=calendarWeekKey();
         function openUserManageModal() {
             if (!isCurrentAdmin()) return;
             let html = '';
-            db.users.forEach(u => {
+            db.users.slice().sort((a,b)=>(Number(b.power)||0)-(Number(a.power)||0)||String(a.id).localeCompare(String(b.id),'ko')).forEach(u => {
                 html += `
                     <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-700 flex justify-between items-center text-xs">
                         <div>
@@ -4974,10 +4974,9 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
  const users=()=>db.users.filter(u=>u.uid||u.isGuest).slice().sort((a,b)=>Number(b.power||0)-Number(a.power||0));
  const score=(u)=>Math.max(0,Number(weekData().war?.[memberKey(u)])||0);
  const weight=(u,list)=>{const powers=list.map(x=>Math.max(0,Number(x.power)||0));const min=Math.min(...powers),max=Math.max(...powers);if(!powers.length||max<=min)return 1;const power=Math.max(0,Number(u.power)||0);return 1+7*Math.pow(Math.max(0,Math.min(1,(power-min)/(max-min))),2);};
- const siegeList=()=>users().filter(u=>weekData().siege?.participants?.[memberKey(u)]===true);
- const siegeShares=()=>{
-   const list=siegeList(),weights=list.map(u=>weight(u,list)),total=weights.reduce((a,b)=>a+b,0);
-   const pool=Math.max(0,Math.floor(Number(weekData().siege?.diamonds)||0));
+ const siegeShares=(siege=weekData().siege)=>{
+   const list=users().filter(u=>siege?.participants?.[memberKey(u)]===true),weights=list.map(u=>weight(u,list)),total=weights.reduce((a,b)=>a+b,0);
+   const pool=Math.max(0,Math.floor(Number(siege?.diamonds)||0));
    return Object.fromEntries(list.map((u,i)=>[memberKey(u),{weight:weights[i],amount:total?Math.floor(pool*weights[i]/total):0}]));
  };
  window.classMemberSummaryContext=(scores,calculation)=>{
@@ -5182,15 +5181,25 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
    if(!confirm(`${weekLabel(targetWeek)} 쟁 점수 등록 내역 ${count}건을 모두 삭제할까요?\n실제 누적 쟁 점수와 보관 기록은 변경되지 않습니다.`))return;
    await classV142CommitHistory({type:'all',weekKey:targetWeek,expectedCount:count},button);
  };
+ const siegeEditKey=()=>JSON.stringify([cloudUser?.uid||'',week()]);
+ function readSiegeInputs(){
+  const field=$('class-v45-siege-diamonds');
+  if(!field)return null;
+  return {raw:field.value,diamonds:Number(field.value),participants:Object.fromEntries([...document.querySelectorAll('#class-siege-system [data-siege-uid]')].map(el=>[el.dataset.siegeUid,el.checked]))};
+ }
  function renderSiege(){
   const el=$('class-siege-system');if(!el||typeof db==='undefined')return;
-  const editable=manager()&&classRegistrationAllowed(),w=weekData(),shares=siegeShares();
+  const editable=manager()&&classRegistrationAllowed(),w=weekData(),key=siegeEditKey();
+  const draft=editable&&el.dataset.siegeKey===key&&el.dataset.siegeDirty==='1'?readSiegeInputs():null;
+  const siege=draft||w.siege||{};
+  const shares=siegeShares(siege);
+  el.dataset.siegeKey=key;el.dataset.siegeDirty=draft?'1':'0';
   el.innerHTML=`<p class="class-v45-muted">길드 자금과 별개인 서버 지급 공성전 다이아를 입력합니다.</p>
-  <div class="class-v45-panel"><label>서버 지급 공성전 다이아 <input id="class-v45-siege-diamonds" type="number" min="0" step="1" class="class-v45-input" value="${Math.max(0,Number(w.siege?.diamonds)||0)}" ${editable?'':'disabled'}></label>
+  <div class="class-v45-panel"><label>서버 지급 공성전 다이아 <input id="class-v45-siege-diamonds" type="number" min="0" step="1" class="class-v45-input" value="${draft?esc(draft.raw):Math.max(0,Number(siege.diamonds)||0)}" ${editable?'':'disabled'}></label>
   <p class="class-v45-muted" style="margin-top:8px">참여자 중 최고 전투력과 최저 전투력을 기준으로 제곱 곡선으로 계산합니다.</p>
   ${editable?`<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0"><button type="button" class="class-v45-btn" style="padding:4px 8px;font-size:11px;line-height:1.3;min-height:0;width:auto;flex:none" onclick="classV51SetAllSiege(true)">전체 체크</button><button type="button" class="class-v45-btn" style="padding:4px 8px;font-size:11px;line-height:1.3;min-height:0;width:auto;flex:none" onclick="classV51SetAllSiege(false)">전체 해제</button><span class="class-v45-muted" id="class-v51-siege-selected"></span></div>`:''}
   <table class="class-v45-table"><thead><tr><th>참여</th><th>닉네임</th><th>전투력</th><th>가중치</th><th>예상 다이아</th></tr></thead><tbody>
-  ${users().map(u=>`<tr class="${cloudUser?.uid&&memberKey(u)===cloudUser.uid?'class-siege-own-row':''}"><td><input type="checkbox" data-siege-uid="${esc(memberKey(u))}" ${w.siege?.participants?.[memberKey(u)]===true?'checked':''} ${editable?'':'disabled'}></td><td>${esc(u.id)}${u.isGuest?' (미가입)':''}</td><td>${num(u.power)}</td><td>${shares[memberKey(u)]?.weight.toFixed(2)||'-'}</td><td>${num(shares[memberKey(u)]?.amount||0)} 💎</td></tr>`).join('')}</tbody></table>
+  ${users().map(u=>`<tr class="${cloudUser?.uid&&memberKey(u)===cloudUser.uid?'class-siege-own-row':''}"><td><input type="checkbox" data-siege-uid="${esc(memberKey(u))}" ${(draft&&Object.prototype.hasOwnProperty.call(draft.participants,memberKey(u))?draft.participants[memberKey(u)]:w.siege?.participants?.[memberKey(u)])===true?'checked':''} ${editable?'':'disabled'}></td><td>${esc(u.id)}${u.isGuest?' (미가입)':''}</td><td>${num(u.power)}</td><td data-siege-preview-weight>${shares[memberKey(u)]?.weight.toFixed(2)||'-'}</td><td data-siege-preview-amount>${num(shares[memberKey(u)]?.amount||0)} 💎</td></tr>`).join('')}</tbody></table>
   ${editable?'<div style="text-align:right;margin-top:12px"><button class="class-v45-btn" onclick="classV45SaveSiege()">공성전 설정 저장</button></div>':''}</div>`;
   updateClassV51SiegeSelected();
  }
@@ -5318,20 +5327,40 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
  function updateClassV51SiegeSelected(){
   const checkboxes=[...document.querySelectorAll('#class-siege-system [data-siege-uid]')];
   const label=document.getElementById('class-v51-siege-selected');
-  if(label)label.textContent=`선택 ${checkboxes.filter(c=>c.checked).length} / ${checkboxes.length}명 · 저장 버튼을 눌러 적용`;
+  const root=$('class-siege-system'),draft=readSiegeInputs();
+  if(!root||!draft||!label)return;
+  const valid=Number.isSafeInteger(draft.diamonds)&&draft.diamonds>=0;
+  const shares=valid?siegeShares(draft):{};
+  for(const box of checkboxes){
+   const row=box.closest('tr'),share=shares[box.dataset.siegeUid];
+   row.querySelector('[data-siege-preview-weight]').textContent=share?share.weight.toFixed(2):'-';
+   row.querySelector('[data-siege-preview-amount]').textContent=valid?`${num(share?.amount||0)} 💎`:'-';
+  }
+  label.textContent=`선택 ${checkboxes.filter(c=>c.checked).length} / ${checkboxes.length}명 · ${!valid?'다이아는 0 이상의 정수로 입력':root.dataset.siegeDirty==='1'?'미저장 예상 분배금':'저장된 참여 내역'}`;
  }
  window.classV51SetAllSiege=function(checked){
-  if(!manager())return;
+  if(!manager()||!classRegistrationAllowed())return;
+  const root=$('class-siege-system');if(!root||root.dataset.siegeKey!==siegeEditKey())return;
   document.querySelectorAll('#class-siege-system [data-siege-uid]:not(:disabled)').forEach(el=>{el.checked=checked;});
-  updateClassV51SiegeSelected();
+  root.dataset.siegeDirty='1';updateClassV51SiegeSelected();
  };
- document.addEventListener('change',e=>{if(e.target.matches?.('#class-siege-system [data-siege-uid]'))updateClassV51SiegeSelected();});
+ function siegePreviewInput(e){
+  if(!e.target.matches?.('#class-siege-system [data-siege-uid],#class-v45-siege-diamonds')||e.target.disabled||!manager()||!classRegistrationAllowed())return;
+  const root=$('class-siege-system');if(root.dataset.siegeKey!==siegeEditKey())return;
+  root.dataset.siegeDirty='1';updateClassV51SiegeSelected();
+ }
+ document.addEventListener('input',siegePreviewInput);
+ document.addEventListener('change',siegePreviewInput);
  window.classV45SaveSiege=async function(){
   if(!classAssertRegistrationOpen())return;
   const n=Number($('class-v45-siege-diamonds')?.value);
   if(!Number.isSafeInteger(n)||n<0)return alert('공성전 다이아는 0 이상의 정수로 입력하세요.');
-  const participants=Object.fromEntries([...document.querySelectorAll('[data-siege-uid]')].map(el=>[el.dataset.siegeUid,el.checked]));
-  await persist(x=>{x.weeks=x.weeks||{};x.weeks[week()]=x.weeks[week()]||{};x.weeks[week()].siege={diamonds:n,participants};},document.activeElement);
+  const root=$('class-siege-system'),key=siegeEditKey(),targetWeek=week();
+  if(!root||root.dataset.siegeKey!==key)return alert('주차가 변경되었습니다. 다시 확인하세요.');
+  const participants=readSiegeInputs().participants;
+  const signature=JSON.stringify(readSiegeInputs());
+  const saved=await persist(x=>{if(week()!==targetWeek||siegeEditKey()!==key)throw new Error('주차 또는 계정이 변경되었습니다.');x.weeks=x.weeks||{};x.weeks[targetWeek]=x.weeks[targetWeek]||{};x.weeks[targetWeek].siege={diamonds:n,participants};},document.activeElement);
+  if(saved&&root.dataset.siegeKey===key&&siegeEditKey()===key&&JSON.stringify(readSiegeInputs())===signature){root.dataset.siegeDirty='0';updateClassV51SiegeSelected();}
  };
  window.classV132SaveDiamondAndRatios=async function(){
    if(!manager()||!cloudReady)return alert('운영진 이상 권한과 서버 연결을 확인하세요.');
@@ -5364,7 +5393,7 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
   if(typeof db==='undefined'||!cloudReady)return;
   const active=document.querySelector('.class-page.active')?.dataset.page;
   if(active==='war' && !document.querySelector('#class-war-system input:focus'))renderWar();
-  if(active==='siege' && !document.querySelector('#class-siege-system input:focus'))renderSiege();
+  if(active==='siege' && (!document.querySelector('#class-siege-system input:focus')||$('class-siege-system')?.dataset.siegeKey!==siegeEditKey()||!manager()||!classRegistrationAllowed()))renderSiege();
   if(active==='admin' && !document.querySelector('#class-ratio-system input:focus'))renderRatios();
   if($('class-profile-weekly')?.offsetParent)renderProfile();
  }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261212_V275_CHEST_ANIMATION">
+    <meta name="class-build-id" content="CLASS_BUILD_20261212_V276_ARCHIVE_POWER">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -3480,7 +3480,7 @@ function renderClassRanking(){
             if (!weekKey || !/^\d{4}-\d{2}-\d{2}$/.test(weekKey)) return false;
             db.weeklyArchives = db.weeklyArchives || [];
             if (mode==='auto' && db.weeklyArchives.some(a=>!a.type && a.weekKey===weekKey && a.archiveMode==='auto')) return false;
-            const scores = weeklyScores(weekKey);
+            const scores = Object.fromEntries(Object.entries(weeklyScores(weekKey)).sort((a,b)=>a[0].localeCompare(b[0],'ko')));
             const records = {};
             const start = weekKey;
             const next = new Date(kstDateFromKey(weekKey,12).getTime()+7*86400000);
@@ -3489,7 +3489,7 @@ function renderClassRanking(){
                 const selected = Object.fromEntries(Object.entries(entries || {}).filter(([key]) => key.startsWith('slot_') && key.slice(5,15)>=start && key.slice(5,15)<end));
                 if (Object.keys(selected).length) records[user] = selected;
             }
-            db.weeklyArchives.push({weekKey, archiveMode:mode, label:weekLabel(weekKey), archivedAt:new Date().toISOString(), scores, dailyScores:weeklyDailyScores(weekKey), records, staffSnapshot:(db.users||[]).filter(u=>(u.uid||u.isGuest)&&classStaffEligible(u)).map(u=>({name:u.id,power:Number(u.power)||0})), diamonds:diamondCalculation(weekKey,scores)});
+            db.weeklyArchives.push({weekKey, archiveMode:mode, memberOrder:'name-ko', label:weekLabel(weekKey), archivedAt:new Date().toISOString(), scores, dailyScores:weeklyDailyScores(weekKey), records, staffSnapshot:(db.users||[]).filter(u=>(u.uid||u.isGuest)&&classStaffEligible(u)).map(u=>({name:u.id,power:Number(u.power)||0})), diamonds:diamondCalculation(weekKey,scores)});
             db.weeklyArchives.sort((a,b)=>b.weekKey.localeCompare(a.weekKey));
             return true;
         }
@@ -3531,7 +3531,8 @@ function renderClassRanking(){
             const total=weights.reduce((a,b)=>a+b,0);
             selected.forEach((u,i)=>entries.push({key:key(u),name:u.id,power:Number(u.power)||0,weight:weights[i],amount:total?Math.floor(pool*weights[i]/total):0}));
           }else throw new Error('지원하지 않는 보관 종류');
-          return {type,weekKey:wk,label:weekLabel(wk)+' '+(type==='war'?'쟁 참여 기록':'공성전 기록'),
+          entries.sort((a,b)=>String(a.name).localeCompare(String(b.name),'ko'));
+          return {type,weekKey:wk,memberOrder:'name-ko',label:weekLabel(wk)+' '+(type==='war'?'쟁 참여 기록':'공성전 기록'),
             archiveMode:'auto',archivedAt:new Date().toISOString(),pool,entries,distributionCompleted:{}};
         }
         function canTriggerWeeklyAutoArchive(){
@@ -4073,7 +4074,9 @@ const closed=classWeekClosed(), canStart=closed;
         function classCombinedRender(weeks){
             return weeks.map(wk=>{
                 const c=classCombinedWeek(db.weeklyArchives||[],wk),f=n=>Number(n).toLocaleString('ko-KR');
-                const rows=c.rows.filter(r=>!classArchiveOnlyPending||r.amount>r.paid).map(r=>{
+                const weekArchives=(db.weeklyArchives||[]).filter(a=>a.weekKey===wk);
+                const ordered=weekArchives.length&&weekArchives.every(a=>a.memberOrder==='name-ko')?c.rows.slice().sort((a,b)=>a.name.localeCompare(b.name,'ko')):c.rows;
+                const rows=ordered.filter(r=>!classArchiveOnlyPending||r.amount>r.paid).map(r=>{
                     const state=r.amount===0?'대상 아님':r.paid===r.amount?'분배 완료':r.paid>0?'일부 완료':'분배 대기';
                     const args=escapeAttribute(JSON.stringify([wk,r.name,r.paid!==r.amount,JSON.stringify(r.parts)]));
                     return `<div class="class-v134-archive-member flex flex-wrap justify-between items-center gap-2 border-t border-slate-700/50 py-2"><div class="class-v134-archive-member-text"><strong class="class-archive-nickname">${escapeHtml(r.name)}</strong> <span class="class-v134-day-scores class-combined-groups">${r.boss||r.bossAmount?`<span class="class-combined-group">[보스 ${f(r.boss)}점${r.bossAmount?'·'+f(r.bossAmount)+' 💎':''}]</span>`:''}${r.war||r.warAmount?`<span class="class-combined-group">[쟁 ${f(r.war)}점${r.warAmount?'·'+f(r.warAmount)+' 💎':''}]</span>`:''}${r.siege?`<span class="class-combined-group">[공성 ✓${r.siegeAmount?'·'+f(r.siegeAmount)+' 💎':''}]</span>`:''}${r.staff?`<span class="class-combined-group">[운영진 ✓${r.staffAmount===null?'·미확인':r.staffAmount?'·'+f(r.staffAmount)+' 💎':''}]</span>`:''}<span class="class-combined-group class-combined-total">총 합 ${f(r.amount+(r.staffAmount??0))} 💎</span>${r.paid>0&&r.paid<r.amount?`<span class="class-combined-group">미지급 ${f(r.amount-r.paid)} 💎</span>`:''}</span></div>${r.amount?`<label><input type="checkbox" ${r.paid===r.amount?'checked':''} ${!c.complete||!cloudManager()||classCombinedBusy.has(wk+'|'+r.name)?'disabled':''} data-combined-args="${args}" onchange="this.disabled=true;classCombinedToggle(...JSON.parse(this.dataset.combinedArgs))"> ${state}</label>`:state}</div>`;
@@ -4119,7 +4122,7 @@ const closed=classWeekClosed(), canStart=closed;
             el.innerHTML=classArchiveTabs();
             if(classArchiveTab==='combined'){const weeks=window.__classShowOldArchives?[...new Set((db.weeklyArchives||[]).map(a=>a.weekKey).filter(w=>/^\d{4}-\d{2}-\d{2}$/.test(w)))].sort().reverse():visibleWeeks.filter(w=>/^\d{4}-\d{2}-\d{2}$/.test(w));el.insertAdjacentHTML('beforeend',classCombinedRender(weeks)||'<p>보관된 주차 내역이 없습니다.</p>');}else el.insertAdjacentHTML('beforeend',db.weeklyArchives.map((a,index)=>({a,index})).filter(({a})=>classArchiveType(a)===classArchiveTab&&(window.__classShowOldArchives||visibleWeeks.includes(a.weekKey))).map(({a,index})=>{
                 if(a.type==='war'||a.type==='siege'){
-                    const entries=(a.entries||[]).slice().sort((x,y)=>(y.amount||0)-(x.amount||0));
+                    const entries=(a.entries||[]).slice().sort((x,y)=>a.memberOrder==='name-ko'?String(x.name).localeCompare(String(y.name),'ko'):(y.amount||0)-(x.amount||0));
                     const eligible=entries.filter(e=>Number(e.amount)>0);
                     const completed=eligible.filter(e=>a.distributionCompleted?.[e.key]===true).length;
                     const rows=entries.map(e=>{
@@ -4129,7 +4132,7 @@ const closed=classWeekClosed(), canStart=closed;
                     }).join('');
                     return `<details data-archive-week="${escapeAttribute(a.weekKey||'')}-${a.type}-${index}" class="bg-slate-900/70 border border-slate-700 rounded-xl p-3"><summary class="cursor-pointer text-amber-400 font-bold">${escapeHtml(a.label||weekLabel(a.weekKey)+' '+(a.type==='war'?'쟁 참여 기록':'공성전 기록'))}${a.archiveMode==='auto'?' <span class="text-xs text-emerald-300 ml-2">자동 보관</span>':(a.archiveMode==='manual'||!a.archiveMode)?' <span class="text-xs text-slate-400 ml-2">수동 보관</span>':''}</summary><div class="mt-3 text-xs text-slate-300 space-y-2"><div class="class-archive-actions"><button onclick="editArchiveLabel(${index})" class="bg-slate-700 text-amber-300 rounded px-2 py-1">주차 이름 수정</button><button onclick="exportWeeklyArchiveExcel(${index})" class="bg-emerald-800 text-white rounded px-2 py-1">엑셀 내보내기</button><button onclick="deleteWeeklyArchive(${index})" class="bg-red-900/60 text-red-200 rounded px-2 py-1">내역 삭제</button></div><p class="class-archive-meta">보관 시각: ${escapeHtml(new Date(a.archivedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))}</p><p class="class-archive-meta">총 분배 다이아 ${classArchiveAllocatedPool(a)==null?'배정액 미확인':classArchiveAllocatedPool(a).toLocaleString()+' 💎'} · 분배 완료 ${completed}/${eligible.length}명</p>${rows||'<p>참여 내역 없음</p>'}</div></details>`;
                 }
-                const scores=Object.entries(a.scores||{}).sort((x,y)=>y[1]-x[1]);
+                const scores=Object.entries(a.scores||{}).sort((x,y)=>a.memberOrder==='name-ko'?x[0].localeCompare(y[0],'ko'):y[1]-x[1]);
                 const d=a.diamonds||{};
                 const eligible=scores.filter(([name,score])=>Math.floor(Math.max(0,Number(score||0)))*Number(d.unit||0)>0);
                 const completed=eligible.filter(([name])=>a.distributionCompleted?.[name]===true).length;
@@ -4188,6 +4191,7 @@ const kstWeek=calendarWeekKey();
             return cloudAdmin();
         }
         function classCanEditMemberDetails(u) { return Boolean(u && cloudManager() && (u.isGuest || cloudAdmin() || (u.uid && u.uid===cloudUser?.uid))); }
+        function classCanEditMemberPower(u) { return classCanEditMemberDetails(u)||Boolean(u&&u.uid&&cloudMaster()); }
         function openUserManageModal() {
             if (!isCurrentAdmin()) return;
             let html = '';
@@ -4197,8 +4201,8 @@ const kstWeek=calendarWeekKey();
                         <div>
                             <span class="font-bold text-white text-sm">${escapeHtml(u.id)}</span>${u.isGuest?'<span class="text-sky-300 ml-2">[비가입]</span>':''}
                             <span class="text-slate-400 ml-2">[${escapeHtml(u.class)} / 전투력: ${u.power.toLocaleString()}]</span>
-                            ${classCanEditMemberDetails(u)?`<div class="flex flex-wrap gap-1 mt-2">
-                                <select id="manage-class-${escapeAttribute(u.id)}" class="w-28 bg-slate-900 border border-slate-700 rounded p-1 text-xs text-white">${['레인저','소서리스','파이터','어쌔신'].map(c => `<option value="${c}" ${u.class === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+                            ${classCanEditMemberPower(u)?`<div class="flex flex-wrap gap-1 mt-2">
+                                ${classCanEditMemberDetails(u)?`<select id="manage-class-${escapeAttribute(u.id)}" class="w-28 bg-slate-900 border border-slate-700 rounded p-1 text-xs text-white">${['레인저','소서리스','파이터','어쌔신'].map(c => `<option value="${c}" ${u.class === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`:''}
                                 <input id="manage-power-${escapeAttribute(u.id)}" type="number" value="${Number(u.power)||0}" placeholder="전투력" class="w-24 bg-slate-900 border border-slate-700 rounded p-1 text-xs text-white">
                                 
                                 <button onclick="saveUserDetails('${escapeAttribute(u.id)}')" class="bg-amber-500 text-slate-950 font-bold px-2 py-1 rounded text-xs">정보 저장</button>
@@ -4260,15 +4264,16 @@ const kstWeek=calendarWeekKey();
         }
         async function saveUserDetails(userId) {
             if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); return; }
-            const user = db.users.find(u => u.id === userId); if (!classCanEditMemberDetails(user)) return alert('수정 권한이 없습니다.');
-            const className = document.getElementById(`manage-class-${userId}`).value.trim();
+            const user = db.users.find(u => u.id === userId); if (!classCanEditMemberPower(user)) return alert('수정 권한이 없습니다.');
+            const editDetails=classCanEditMemberDetails(user);
+            const className = editDetails?document.getElementById(`manage-class-${userId}`).value.trim():user.class;
             const power = Number(document.getElementById(`manage-power-${userId}`).value);
             const newPw = '';
-            if (!className || !Number.isFinite(power) || power < 0) { alert('클래스와 올바른 전투력을 입력하세요.'); return; }
+            if ((editDetails&&!className) || !Number.isFinite(power) || power < 0) { alert('클래스와 올바른 전투력을 입력하세요.'); return; }
             user.class = className; user.power = power; 
             try {
                 if(user.isGuest)await store.doc('guildGuests/'+user.guestId).update({class:className,power});
-                else await store.doc('users/'+user.uid).update({class:className,power});
+                else await store.doc('users/'+user.uid).update(editDetails?{class:className,power}:{power});
                 openUserManageModal();renderMembers();
                 alert(`${userId}님의 정보를 저장했습니다.`);
             }catch(e){classSaveIndicator('회원 정보 저장 실패',true);classRestoreLastServerView();alert('회원 정보 저장 실패: '+errorText(e));}
@@ -7336,7 +7341,7 @@ html body #app-container #class-nav #class-quiz-link[hidden]{display:none!import
 (()=>{const $=id=>document.getElementById('cq-'+id);const el=id=>$(id);const call=async(action,extra={})=>(await classFunctions.httpsCallable('classPersonQuiz')({action,...extra})).data;let epoch=0,session=null,question=null,raf=0,advance=0,deadline=0,busy=false,mode='normal',snapshot=null,credits=[],uid=null,screen='lobby',composing=false,lastTyped='',poll=0,coinTick=0,refreshing=false,clockOffset=0,lastRefreshAt=0;
 const music=new Audio('./audio/quiz-bgm.wav');music.loop=true;music.volume=.32;music.preload='none';let muted=false;const syncMusic=()=>{const b=el('music');if(b){b.textContent=muted?'BGM 켜기':'BGM 끄기';b.setAttribute('aria-pressed',String(muted));}};const stopMusic=()=>{music.pause();try{music.currentTime=0;}catch{}};const playMusic=()=>{music.muted=muted;void music.play().catch(()=>{});};document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause();else if(screen==='game'&&current()&&session)playMusic();});window.addEventListener('pagehide',stopMusic);const current=()=>classQuizApproved()&&document.querySelector('.class-page.active[data-page="quiz"]')!==null&&!document.getElementById("class-quiz-root")?.hidden;const valid=(e)=>epoch===e&&current()&&uid===auth.currentUser?.uid;const say=x=>{if(el('status'))el('status').textContent=x||'';};const cancelTimers=()=>{cancelAnimationFrame(raf);clearTimeout(advance);raf=0;advance=0;};const show=name=>{screen=name;for(const k of ['lobby','game','end'])el(k).hidden=k!==name;};const enable=on=>{el('answer').disabled=!on;el('submit').disabled=!on;};const text=(id,x)=>el(id).textContent=String(x);const fail=e=>String(e?.message||'연결 오류').replace(/^FirebaseError:\s*/,'');
 const modeNames={hard:'하드',normal:'노멀',easy:'이지'};
-function renderRanks(){for(const m of ['hard','normal','easy'])el(m).setAttribute('aria-pressed',String(mode===m));text('rank-title',modeNames[mode]+' 랭킹'+(snapshot?.weekClosed?' · 마감':''));text('best-label','명예의 전당');const champion=snapshot?.hallChampion;text('best-total',!snapshot?'—':champion?'1등 '+champion.name+' '+champion.score+'개':'아직 등록된 기록이 없습니다.');if(!snapshot)return;const list=el('ranking-list');list.replaceChildren();const rows=snapshot.weeklyRanks?.[mode];if(!rows?.length){list.textContent=snapshot.weekClosed?'이번 주 랭킹 마감 · 등록된 기록 없음':'아직 등록된 기록이 없습니다.';return;}let rank=0,last=null;rows.forEach((r,i)=>{if(r.score!==last)rank=i+1;last=r.score;const row=document.createElement('div');for(const x of [rank,r.name,r.score+'개']){const sp=document.createElement('span');sp.textContent=x;row.append(sp);}list.append(row);});}
+function renderRanks(){for(const m of ['hard','normal','easy'])el(m).setAttribute('aria-pressed',String(mode===m));text('rank-title',modeNames[mode]+' 랭킹'+(snapshot?.weekClosed?' · 마감':''));text('best-label','명예의 전당');const legacy=snapshot?.hallChampion;const champion=snapshot?.hallChampions?.[mode]??(legacy?.difficulty===mode||legacy?.mode===mode||(!legacy?.difficulty&&!legacy?.mode&&mode==='hard')?legacy:null);text('best-total',!snapshot?'—':champion?'🏆 '+champion.name+' · '+champion.score+'개':snapshot.hallChampions?'아직 등록된 기록이 없습니다.':'역대 기록 서버 업데이트 필요');if(!snapshot)return;const list=el('ranking-list');list.replaceChildren();const rows=snapshot.weeklyRanks?.[mode];if(!rows?.length){list.textContent=snapshot.weekClosed?'이번 주 랭킹 마감 · 등록된 기록 없음':'아직 등록된 기록이 없습니다.';return;}let rank=0,last=null;rows.forEach((r,i)=>{if(r.score!==last)rank=i+1;last=r.score;const row=document.createElement('div');for(const x of [rank,r.name,r.score+'개']){const sp=document.createElement('span');sp.textContent=x;row.append(sp);}list.append(row);});}
 function setCoinIcons(count){const slots=document.getElementById('cq-coin-slots');if(!slots)return;slots.setAttribute('aria-label',count===null?'코인 확인 중':'코인 '+count+' / 5');slots.querySelectorAll('img').forEach((img,i)=>img.classList.toggle('empty',count===null||i>=count));}
 function coinDisplay(){if(!snapshot)return;const n=el('coins');const now=Date.now()+clockOffset;const gained=snapshot.rechargeAt&&now>=snapshot.rechargeAt?1+Math.floor((now-snapshot.rechargeAt)/3600000):0;const shown=Math.min(5,snapshot.coins+gained);setCoinIcons(shown);const left=Math.max(0,Math.ceil((snapshot.rechargeAt+gained*3600000-now)/1000));text('recharge',shown>=5?'충전 완료':Math.floor(left/60)+'분 '+String(left%60).padStart(2,'0')+'초 후 코인 +1');el('start').disabled=busy||!snapshot.ready||snapshot.coins<=0;}
 function renderStatus(d){snapshot=d;clockOffset=d.serverNow-Date.now();coinDisplay();renderRanks();if(screen==='lobby')say(!d.ready?'문제은행 준비 중 · 검수 완료 '+d.count+'장':d.active?'이전 게임이 남아 있습니다. 새 게임을 시작하면 이전 게임은 종료됩니다.':d.coins<=0?'코인이 부족합니다. 충전 후 이용해 주세요.':'');}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261213_V286_TIMER_TEXT_ONLY">
+    <meta name="class-build-id" content="CLASS_BUILD_20261213_V287_GUEST_MANAGE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -6849,6 +6849,15 @@ html body #class-pages > .class-page[data-page="items"] #class-item-slot #tier-l
 #class-v144-admin-tools,#arcade-guest-admin{border:1px solid #dfc7ad;border-radius:13px;padding:14px;margin:12px 0;background:#fff8ee;color:#412b1c}
 #class-v144-admin-tools button,#arcade-guest-admin button,.class-v144-action{background:#65432c;color:#fff;padding:8px 12px;border-radius:8px;font-weight:700;font-size:12px;margin:3px}
 #class-v144-admin-tools .danger,#arcade-guest-admin .danger{background:#a33535}
+#arcade-guest-admin>summary{cursor:pointer;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+#arcade-guest-admin>summary::-webkit-details-marker{display:none}
+#arcade-guest-admin>summary:after{content:'▾';font-size:15px;color:#65432c}
+#arcade-guest-admin[open]>summary:after{content:'▴'}
+#arcade-guest-admin .guest-admin-body{margin-top:12px;border-top:1px solid #ead5bf;padding-top:12px}
+#arcade-guest-admin .guest-approved-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0!important}
+#arcade-guest-admin .guest-approved-row .guest-identity{min-width:0;overflow-wrap:anywhere;flex:1}
+#arcade-guest-admin .guest-approved-row .guest-actions{flex-shrink:0;white-space:nowrap}
+#arcade-guest-admin .guest-approved-row button{margin:0;padding:6px 11px}
 #class-v144-editor{position:fixed;inset:0;z-index:9990;background:#0009;display:flex;align-items:center;justify-content:center;padding:12px}
 #class-v144-editor[hidden]{display:none!important}
 #class-v144-editor .v144-card{background:#fffaf5;border:1px solid #d7b89e;border-radius:16px;color:#392719;width:min(850px,100%);max-height:88vh;overflow:auto;padding:18px}
@@ -6911,7 +6920,7 @@ function classV144EnsureTools(){
   panel.querySelectorAll('[data-v144-score]').forEach(button=>button.remove());
 }
 const classV144OriginalOpenUsers=openUserManageModal;
-openUserManageModal=function(){classV144OriginalOpenUsers();classV144EnsureTools();void classV151RefreshResetAvailability();void classGuestAdmin();};
+openUserManageModal=function(){classV144OriginalOpenUsers();classV144EnsureTools();void classV151RefreshResetAvailability();const guestBox=document.getElementById('arcade-guest-admin');if(guestBox)guestBox.open=false;void classGuestAdmin();};
 async function classV144Decide(uid,approved){
  if(!classV149Approval())return alert('운영진 이상 권한이 필요합니다.');
  const d=profileDocs.get(uid);if(!d||d.role==='web_admin'||d.approved!==false||d.approvalDecidedAt)return alert('처리할 승인 대기 계정이 없습니다.');
@@ -7402,34 +7411,35 @@ function showRewardPopup(item){const dialog=$('class-reward-popup');if(dialog.op
 async function classGuestAdmin(){
  if(!classV149Approval())return;
  const panel=document.getElementById('user-manage-list');let box=document.getElementById('arcade-guest-admin');
- if(!box){box=document.createElement('section');box.id='arcade-guest-admin';panel.before(box);}
- box.textContent='게스트 조회 중';
+ if(!box){box=document.createElement('details');box.id='arcade-guest-admin';panel.before(box);}
+ const summary=document.createElement('summary');summary.textContent='게스트 관리';
+ const body=document.createElement('div');body.className='guest-admin-body';body.textContent='게스트 조회 중';box.replaceChildren(summary,body);
  try{
   const snap=await store.collection('arcadeGuests').get({source:'server'});if(!classV149Approval())return;
   const pending=snap.docs.filter(doc=>doc.data().approved===false&&!doc.data().approvalDecidedAt);
   const accepted=snap.docs.filter(doc=>doc.data().approved===true);
-  box.replaceChildren();
-  function heading(text){const title=document.createElement('strong');title.style.cssText='display:block;margin-bottom:7px';title.textContent=text;box.append(title);}
+  body.replaceChildren();summary.textContent='게스트 관리 (승인 대기 '+pending.length+'명 · 승인 '+accepted.length+'명)';
+  function heading(text){const title=document.createElement('strong');title.style.cssText='display:block;margin-bottom:7px';title.textContent=text;body.append(title);}
   function row(doc,active){
    const d=doc.data(),row=document.createElement('div');row.style.cssText='padding:9px 0;border-bottom:1px solid #ead5bf';
-   row.append(document.createTextNode((d.nickname||doc.id)+' '));const details=document.createElement('small');details.textContent='('+(d.loginId||doc.id)+', '+(d.guildName||'')+')';row.append(details);
-   const actions=document.createElement('div');
-   for(const [ok,txt] of (active?[[false,'가입 거절']]:[[true,'가입 승인'],[false,'가입 거절']])){
+   const identity=document.createElement('div');identity.className='guest-identity';identity.append(document.createTextNode((d.nickname||doc.id)+' '));const details=document.createElement('small');details.textContent='('+(d.loginId||doc.id)+', '+(d.guildName||'')+')';identity.append(details);row.append(identity);if(active)row.className='guest-approved-row';
+   const actions=document.createElement('div');actions.className='guest-actions';
+   for(const [ok,txt] of (active?[[false,'추방']]:[[true,'가입 승인'],[false,'가입 거절']])){
     const button=document.createElement('button');button.type='button';button.textContent=txt;if(!ok)button.className='danger';
     button.onclick=async()=>{
      if(!classV149Approval())return;
-     if(!confirm((d.nickname||doc.id)+' 님의 가입 '+(ok?'신청을 승인하시겠습니까?':'승인을 거절하시겠습니까?')))return;
+     if(!confirm((d.nickname||doc.id)+(active?' 님을 추방하시겠습니까?':' 님의 가입 '+(ok?'신청을 승인하시겠습니까?':'승인을 거절하시겠습니까?'))))return;
      for(const b of actions.querySelectorAll('button'))b.disabled=true;
      try{
       await store.runTransaction(async tx=>{const fresh=await tx.get(doc.ref);if(!fresh.exists||fresh.data().approved!==active||(!active&&fresh.data().approvalDecidedAt))throw new Error('신청 상태가 변경되었습니다.');tx.update(doc.ref,{approved:ok,approvalDecidedAt:firebase.firestore.FieldValue.serverTimestamp(),approvalDecidedBy:cloudUser.uid});});
-      await classGuestAdmin();alert(ok?'가입 승인이 완료되었습니다.':'가입이 거절되었습니다.');
+      await classGuestAdmin();alert(active?'게스트 추방이 완료되었습니다.':ok?'가입 승인이 완료되었습니다.':'가입이 거절되었습니다.');
      }catch(e){alert('처리 실패: '+errorText(e));await classGuestAdmin();}
     };actions.append(button);
-   }row.append(actions);box.append(row);
+   }row.append(actions);body.append(row);
   }
   heading('게스트 승인 대기 ('+pending.length+'명)');
-  if(pending.length)pending.forEach(doc=>row(doc,false));else{const empty=document.createElement('div');empty.style.fontSize='12px';empty.textContent='현재 대기 중인 신청이 없습니다.';box.append(empty);}
-  if(accepted.length){const divider=document.createElement('div');divider.style.marginTop='14px';box.append(divider);heading('승인된 게스트 ('+accepted.length+'명)');accepted.forEach(doc=>row(doc,true));}
- }catch(e){box.textContent='게스트 조회 실패: '+errorText(e);}
+  if(pending.length)pending.forEach(doc=>row(doc,false));else{const empty=document.createElement('div');empty.style.fontSize='12px';empty.textContent='현재 대기 중인 신청이 없습니다.';body.append(empty);}
+  if(accepted.length){const divider=document.createElement('div');divider.style.marginTop='14px';body.append(divider);heading('승인된 게스트 ('+accepted.length+'명)');accepted.forEach(doc=>row(doc,true));}
+ }catch(e){body.textContent='게스트 조회 실패: '+errorText(e);}
 }
 </script>

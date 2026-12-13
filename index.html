@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261213_V299_BOSS_VIEW">
+    <meta name="class-build-id" content="CLASS_BUILD_20261213_V300_BGM">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -7478,6 +7478,37 @@ function showRewardPopup(item){const dialog=$('class-reward-popup');if(dialog.op
  async function load(){if(!allowed()||modal.hidden)return close();const uid=select.value,member=profileDocs.get(uid),ticket=++request,week=currentWeekKey();body.replaceChildren();if(!uid||member?.approved!==true||uid===ADMIN_UID){info.textContent='회원을 선택하세요.';return;}info.textContent='서버 기록 조회 중…';try{const snap=await store.doc('bossRecords/'+uid).get({source:'server'});if(ticket!==request||modal.hidden||!allowed())return;if(week!==currentWeekKey()){info.textContent='주차가 변경되었습니다. 다시 조회하세요.';return;}const entries=snap.exists?snap.data().entries||{}:{};const monday=kstDateFromKey(week,12);let total=0,count=0;const seen=new Set();const sections=[];for(let offset=0;offset<7;offset++){const date=new Date(monday.getTime()+offset*86400000),stamp=localDateKey(date);let points=0;const groups=[];for(const boss of db.bossListDef){const slots=getSharedBossOccurrences(boss,date);if(!slots.length)continue;const score=Number(db.bossScores[boss.name]??1);const labels=slots.map(slot=>{const key=`slot_${stamp}_${boss.name}_${slot.label}`;seen.add(key);const checked=entries[key]===true;if(checked){count++;points+=score;}return `<label><span>${escapeHtml(slot.label)}</span><input type="checkbox" disabled ${checked?'checked':''} aria-label="${escapeAttribute(boss.name+' '+slot.label)}"></label>`;});groups.push(`<div class="mbv-group"><span class="mbv-name">${escapeHtml(boss.name)}</span><div class="mbv-slots">${labels.join('')}</div><span class="mbv-points">+${score}점/회</span></div>`);}total+=points;sections.push(`<details ${stamp===localDateKey(new Date())?'open':''}><summary>${daysOfWeek[offset]} (${stamp}) · ${points}점</summary>${groups.join('')||'<div class="mbv-group">출현 일정 없음</div>'}</details>`);}const end=localDateKey(new Date(monday.getTime()+7*86400000));const unmatched=Object.keys(entries).filter(k=>entries[k]===true&&k.startsWith('slot_')&&k.slice(5,15)>=week&&k.slice(5,15)<end&&!seen.has(k));if(unmatched.length)sections.push(`<details open><summary>현재 일정과 일치하지 않는 저장 기록 (${unmatched.length}개)</summary>${unmatched.sort().map(k=>`<div class="mbv-group"><input type="checkbox" checked disabled><span>${escapeHtml(k.slice(5).replaceAll('_',' '))}</span></div>`).join('')}</details>`);body.innerHTML=sections.join('');info.textContent=(member.nickname||'회원')+' · '+weekLabel(week)+' · 일정 기준 '+count+'회 / '+total.toLocaleString()+'점'+(unmatched.length?' · 별도 저장 기록 '+unmatched.length+'개':'');}catch(e){if(ticket===request&&!modal.hidden&&allowed())info.textContent='조회 실패: '+errorText(e);}}
  trigger.addEventListener('click',()=>{if(!allowed())return;modal.hidden=false;search.value='';members();info.textContent='회원을 선택하세요.';search.focus();});
  search.addEventListener('input',members);select.addEventListener('change',load);$('mbv-refresh').addEventListener('click',load);$('mbv-close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});auth.onAuthStateChanged(()=>{close();sync();});sync();
+})();
+</script>
+<style id="class-v300-bgm-style">
+#class-bgm-controls{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:6px 9px;border:1px solid #ddc5ad;border-radius:12px;background:#fffaf5;color:#65432d;min-width:0}
+#class-bgm-controls button{display:grid;place-items:center;width:31px;height:31px;border:1px solid #ddc5ad;border-radius:8px;background:#faf3eb;color:#65432d;cursor:pointer;flex:none}
+#class-bgm-controls input{width:80px;accent-color:#765139;cursor:pointer;margin:0}
+#class-bgm-controls output{font-size:11px;min-width:29px;text-align:right;font-weight:700;white-space:nowrap}
+@media(max-width:600px){#class-bgm-controls{gap:4px;padding:4px 6px}#class-bgm-controls input{width:49px}#class-bgm-controls button{width:27px;height:27px}#class-bgm-controls output{font-size:10px;min-width:25px}}
+</style>
+<script id="class-v300-bgm-script">
+(()=>{
+ const by=id=>document.getElementById(id);
+ const audio=new Audio();audio.loop=true;audio.preload='none';
+ const controls=document.createElement('div');controls.id='class-bgm-controls';controls.hidden=true;
+ controls.innerHTML='<button type="button" aria-label="배경음악 재생" title="배경음악 재생"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button><input type="range" min="0" max="100" step="1" value="30" aria-label="배경음악 볼륨"><output>30%</output>';
+ const button=controls.querySelector('button'),slider=controls.querySelector('input'),out=controls.querySelector('output');
+ let uid=null,enabled=true,volume=30,pending=false,blocked=false,serial=0;
+ const key=()=> 'class.bgm.v1.'+uid;
+ function prefs(){enabled=true;volume=30;try{const p=JSON.parse(localStorage.getItem(key())||'null');if(p){enabled=p.enabled!==false;if(Number.isFinite(p.volume))volume=Math.max(0,Math.min(100,p.volume));}}catch{}audio.volume=volume/100;audio.muted=volume===0;slider.value=String(volume);}
+ function save(){if(uid)try{localStorage.setItem(key(),JSON.stringify({enabled,volume}));}catch{}}
+ function eligible(){return !!(uid&&auth.currentUser?.uid===uid&&classQuizApproved()&&!by('app-container')?.classList.contains('hidden'));}
+ function game(){return classCurrentPage()==='quiz'&&['class-quiz-root','class-holdem-root','class-reward-root'].some(id=>{const el=by(id);return el&&!el.hidden;});}
+ function wanted(){return eligible()&&enabled&&volume>0&&!game();}
+ function paint(){const playing=!audio.paused&&wanted();button.firstElementChild.className='fa-solid '+(playing?'fa-volume-high':'fa-volume-xmark');button.setAttribute('aria-pressed',String(enabled));button.setAttribute('aria-label',playing?'배경음악 끄기':'배경음악 재생');button.title=game()?'미니게임 이용 중 일시 정지':playing?'배경음악 끄기':enabled?'배경음악 재생':'배경음악 켜기';out.textContent=volume+'%';}
+ function stop(){if(pending||!audio.paused){serial++;pending=false;audio.pause();}paint();}
+ function sync(gesture=false){const current=auth.currentUser?.uid||null;if(uid!==current){stop();uid=current;blocked=false;try{audio.currentTime=0;}catch{}if(uid)prefs();}controls.hidden=!eligible();if(!wanted()){stop();return;}if((blocked&&!gesture)||pending||!audio.paused){paint();return;}if(!audio.getAttribute('src'))audio.src='./audio/class-bgm.mp3';const ticket=++serial;pending=true;audio.play().then(()=>{if(ticket!==serial)return;pending=false;blocked=false;if(!wanted())stop();else paint();}).catch(()=>{if(ticket!==serial)return;pending=false;blocked=true;paint();});}
+ button.addEventListener('click',()=>{if(!eligible())return;if(enabled&&!audio.paused){enabled=false;}else if(enabled&&game()){enabled=false;}else{enabled=true;if(volume===0){volume=30;slider.value='30';audio.volume=.3;audio.muted=false;}}save();sync(true);});
+ slider.addEventListener('input',()=>{volume=Number(slider.value);audio.volume=volume/100;audio.muted=volume===0;save();sync(true);});
+ for(const type of ['play','pause','error','ended'])audio.addEventListener(type,paint);
+ function boot(){const wrap=by('class-profile-wrap');if(wrap&&!controls.isConnected)wrap.before(controls);const observer=new MutationObserver(()=>sync());for(const el of [by('app-container'),...document.querySelectorAll('#class-pages .class-page'),by('class-quiz-root'),by('class-holdem-root'),by('class-reward-root')])if(el)observer.observe(el,{attributes:true,attributeFilter:['class','hidden']});auth.onAuthStateChanged(()=>sync());document.addEventListener('click',e=>{if(!controls.contains(e.target))sync(true);});document.addEventListener('keydown',e=>{if(!controls.contains(e.target))sync(true);});window.addEventListener('pagehide',()=>stop());window.addEventListener('pageshow',()=>sync());sync();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
 </body>

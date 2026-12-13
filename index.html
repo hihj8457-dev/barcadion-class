@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261213_V294_FOLD_HIDE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261213_V295_MEMBER_NO_SIEGE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -2421,9 +2421,9 @@ function renderClassRanking(){
                 const points = Math.max(0, Math.floor(Number(scores[u.id]) || 0));
                 const participation = ready && typeof window.classMemberParticipationSummary==='function'
                     ? window.classMemberParticipationSummary(u,points,context)
-                    : {war:0,siege:0};
+                    : {war:0};
                 const diamonds=ready&&typeof window.classMemberDiamondSummary==='function'?window.classMemberDiamondSummary(u,context):null;
-                const participationItems=[`보스 ${points.toLocaleString()}점`,`쟁 ${Number(participation.war||0).toLocaleString()}점`,participation.siegeParticipated?'공성전 참여':'공성전 미참여'];
+                const participationItems=[`보스 ${points.toLocaleString()}점`,`쟁 ${Number(participation.war||0).toLocaleString()}점`];
                 if(classStaffEligible(u))participationItems.push('운영진 분배');
                 const diamondLabel=diamonds?`${Number(diamonds.total).toLocaleString()} 💎`:'계산 중';
                 const participationDisplay=ready?`${participationItems.join(' · ')} / ${diamondLabel}`:'보스 점수 및 예상 다이아 계산 중';
@@ -5036,12 +5036,10 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
  };
  window.classMemberSummaryContext=(scores,calculation)=>{
   const currentUsers=users();
-  return {scores,calculation,totalWar:currentUsers.reduce((sum,item)=>sum+score(item),0),siege:siegeShares(),staffCount:Math.max(1,currentUsers.filter(item=>classStaffEligible(item)).length)};
+  return {scores,calculation,totalWar:currentUsers.reduce((sum,item)=>sum+score(item),0),staffCount:Math.max(1,currentUsers.filter(item=>classStaffEligible(item)).length)};
  };
  window.classMemberParticipationSummary=(u,bossPoints,context)=>{
-  const key=memberKey(u);
-  const siege=(context?.siege||siegeShares())[key];
-  return {war:score(u),siege:siege?Number(siege.amount)||0:0,siegeParticipated:!!siege};
+  return {war:score(u)};
  };
  const calc=()=>diamondCalculation(week());
  const warShare=(u,total,warPool)=>{
@@ -5055,9 +5053,8 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
   const {scores,calculation,totalWar,staffCount}=context;
   const bp=Math.max(0,Number(scores[u.id])||0);
   const war=totalWar?Math.floor(calculation.warPool*score(u)/totalWar):0;
-  const siege=context.siege[memberKey(u)];
   const staff=classStaffEligible(u)?Math.floor(calculation.expense/staffCount):0;
-  return {total:Math.floor(bp*calculation.unit)+war+Math.floor(siege?.amount||0)+staff,war:score(u),siegeParticipated:!!siege};
+  return {total:Math.floor(bp*calculation.unit)+war+staff,war:score(u)};
  };
 
  const opsShare=u=>classStaffEligible(u)?Math.floor(calc().expense/Math.max(1,users().filter(x=>classStaffEligible(x)).length)):0;

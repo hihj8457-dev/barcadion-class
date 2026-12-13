@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261213_V296_AUTO_UPDATE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261213_V297_KST">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -2747,7 +2747,7 @@ function renderClassRanking(){
             const fixed=String(boss.fixedTime||'');
             if (!(anchor>0) && /^([01]\d|2[0-3]):[0-5]\d$/.test(fixed)) {
                 const [h,m]=fixed.split(':').map(Number);
-                const d=new Date(fromMs);d.setHours(h,m,0,0);anchor=d.getTime();
+                anchor=kstDateFromKey(localDateKey(fromMs)).getTime()+(h*60+m)*60000;
             }
             const windows=bossMaintenanceWindows();
             const events=periodicBossEvents(boss);
@@ -2756,7 +2756,7 @@ function renderClassRanking(){
             const changes=[...events.filter(e=>e.type!=='maintenance_cut').map(e=>({time:e.time,type:e.type,spawnTime:e.spawnTime})),...windows.map(w=>({time:w.end,type:'reset',start:w.start}))]
                 .sort((a,b)=>a.time-b.time || (a.type==='reset'?-1:1));
             const out=[];
-            const add=(time)=>{if(time>=fromMs && time<toMs && validDays.includes(dayNames[new Date(time).getDay()]) && !windows.some(w=>time>=w.start && time<w.end))out.push(time);};
+            const add=(time)=>{if(time>=fromMs && time<toMs && validDays.includes(dayNames[kstCalendarDate(time).getUTCDay()]) && !windows.some(w=>time>=w.start && time<w.end))out.push(time);};
             let segmentStart=fromMs;
             let currentAnchor=anchor>0?anchor:null;
             const generate=(until)=>{
@@ -2818,9 +2818,9 @@ function renderClassRanking(){
             );
         }
         function getBossOccurrencesForDay(boss, dayDate) {
-            const dayStart=new Date(dayDate);dayStart.setHours(0,0,0,0);
-            const dayEnd=new Date(dayStart);dayEnd.setDate(dayEnd.getDate()+1);
-            const dayShort=['일','월','화','수','목','금','토'][dayStart.getDay()];
+            const dayStart=kstDateFromKey(localDateKey(dayDate));
+            const dayEnd=new Date(dayStart.getTime()+86400000);
+            const dayShort=['일','월','화','수','목','금','토'][kstCalendarDate(dayStart).getUTCDay()];
             if (!(boss.days||[]).includes(dayShort))return [];
             let times=[];
             if(Number(boss.cycleHours)>0){
@@ -2828,7 +2828,7 @@ function renderClassRanking(){
             }else if(boss.fixedTime){
                 const [h,m]=boss.fixedTime.split(':').map(Number);
                 if(Number.isFinite(h)&&Number.isFinite(m)){
-                    const d=new Date(dayStart);d.setHours(h,m,0,0);times=[d.getTime()];
+                    times=[dayStart.getTime()+(h*60+m)*60000];
                 }
             }
                                                                                          
@@ -2847,7 +2847,7 @@ function renderClassRanking(){
                         const label = key.slice(prefix.length);
                         if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(label)) continue;
                         const [h, m] = label.split(':').map(Number);
-                        const d = new Date(dayStart); d.setHours(h, m, 0, 0);
+                        const d = new Date(dayStart.getTime()+(h*60+m)*60000);
                         if (d.getTime() <= now) times.push(d.getTime());
                     }
                 }
@@ -2860,7 +2860,7 @@ function renderClassRanking(){
                 const minute = Math.floor(time / 60000);
                 if (!uniqueMinutes.has(minute)) uniqueMinutes.set(minute, time);
             }
-            return [...uniqueMinutes.values()].map(time=>{const d=new Date(time);return {time,label:`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};});
+            return [...uniqueMinutes.values()].map(time=>{const d=kstCalendarDate(time);return {time,label:`${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`};});
         }
                                                                          
         function getSharedBossOccurrences(boss,date) {
@@ -2890,7 +2890,7 @@ function renderClassRanking(){
             const name=document.getElementById('boss-slot-boss').value;
             const boss=db.bossListDef.find(b=>b.name===name);
             if(!boss||!/^\d{4}-\d{2}-\d{2}$/.test(dayStr))return null;
-            const day=new Date(dayStr+'T12:00:00');if(isNaN(day.getTime())||localDateKey(day)!==dayStr)return null;
+            const day=kstDateFromKey(dayStr,12);if(isNaN(day.getTime())||localDateKey(day)!==dayStr)return null;
             return {day,boss};
         }
         function classDateTimeLocal(ms){
@@ -2958,7 +2958,7 @@ function renderClassRanking(){
             if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return alert('복구할 시간을 입력하세요.');
             const time=new Date(localDateKey(chosen.day)+'T'+value+':00+09:00').getTime();
             if(!classRestoreWeekValid(time))return alert('현재 기록 주차의 지나간 시간만 복구할 수 있습니다.');
-            if(!(chosen.boss.days||[]).includes(['일','월','화','수','목','금','토'][chosen.day.getDay()]))return alert('보스 출현 요일이 아닙니다.');
+            if(!(chosen.boss.days||[]).includes(['일','월','화','수','목','금','토'][kstCalendarDate(chosen.day).getUTCDay()]))return alert('보스 출현 요일이 아닙니다.');
             if(bossMaintenanceWindows().some(w=>time>=w.start&&time<w.end))return alert('점검 중 시간은 복구할 수 없습니다.');
             if(getBossOccurrencesForDay(chosen.boss,chosen.day).some(o=>o.label===value&&classBossSlotConfirmedAt(chosen.boss,o.time)))return alert('이미 등록 가능한 체크박스가 있습니다.');
             if(confirm(chosen.boss.name+' '+value+' 체크박스를 모든 길드원에게 복구할까요?'))await classWriteRestoredSlot(chosen.boss,time);
@@ -2979,10 +2979,10 @@ function renderClassRanking(){
             const monday=kstDateFromKey(currentWeekKey(),12);
             let containerHtml = '', totalScore = 0, maxPossibleScore = 0;
             for (let offset=0; offset<7; offset++) {
-                const date = new Date(monday); date.setDate(monday.getDate()+offset);
-                const dayKey = ['일','월','화','수','목','금','토'][date.getDay()];
+                const date = new Date(monday.getTime()+offset*86400000);
+                const dayKey = ['일','월','화','수','목','금','토'][kstCalendarDate(date).getUTCDay()];
                 const dayFull = daysOfWeek[offset];
-                const dayStamp = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+                const dayStamp = localDateKey(date);
                 let dayScore=0, dayMaxScore=0;
                 const rows=[];
                 db.bossListDef.forEach((boss, idx) => {
@@ -3049,7 +3049,7 @@ function renderClassRanking(){
             if (!targetUser) return;
             if (confirm(`${targetUser}님의 이번 주 보스 참여 체크를 초기화하시겠습니까?`)) {
                 const monday = kstDateFromKey(currentWeekKey(),12);
-                const sunday = new Date(monday); sunday.setDate(monday.getDate()+7);
+                const sunday = new Date(monday.getTime()+7*86400000);
                 const start = localDateKey(monday), end = localDateKey(sunday);
                 if(!bossEditDraft || bossEditUser!==targetUser)return;
                 for (const key of Object.keys(bossEditDraft)) {
@@ -3216,8 +3216,8 @@ function renderClassRanking(){
             const [h,m]=boss.fixedTime.split(':').map(Number);
             if(!Number.isFinite(h)||!Number.isFinite(m))return null;
             for(let i=0;i<14;i++){
-                const d=new Date(nowMs);d.setHours(h,m,0,0);d.setDate(d.getDate()+i);
-                if(d.getTime()>nowMs && (boss.days||[]).includes(days[d.getDay()]))return d.getTime();
+                const d=new Date(kstDateFromKey(localDateKey(nowMs)).getTime()+i*86400000+(h*60+m)*60000);
+                if(d.getTime()>nowMs && (boss.days||[]).includes(days[kstCalendarDate(d).getUTCDay()]))return d.getTime();
             }
             return null;
         }
@@ -3238,7 +3238,7 @@ function renderClassRanking(){
             return (d ? `${d}일 ` : '') + (h ? `${h}시간 ` : '') + `${m}분 ${String(s).padStart(2,'0')}초 지남`;
         }
         function bossDateLabel(timestamp) {
-            return new Date(timestamp).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+            return new Date(timestamp).toLocaleString('ko-KR', { timeZone:'Asia/Seoul', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
         }
 
         function renderBossPreview() {
@@ -3311,7 +3311,7 @@ function renderClassRanking(){
             const status = periodicBossStatus(boss, cutTime);
             if (!status || !status.spawned) return alert('아직 등장하지 않은 보스입니다. 등장 시각 이후에 컷할 수 있습니다.');
             const next = new Date(cutTime + Number(boss.cycleHours)*3600000);
-            if (!confirm(`${name} 컷을 지금 시각으로 기록할까요?\n다음 출현 예상: ${next.toLocaleString('ko-KR')}`)) return;
+            if (!confirm(`${name} 컷을 지금 시각으로 기록할까요?\n다음 출현 예상: ${next.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`)) return;
             db.bossSpawnAnchors = db.bossSpawnAnchors || {};
             if (!(Number(db.bossSpawnAnchors[name])>0)) db.bossSpawnAnchors[name]=cutTime;
             db.bossSpawnEvents=db.bossSpawnEvents||{};
@@ -3322,7 +3322,7 @@ function renderClassRanking(){
             const modal=document.getElementById('boss-reg-modal');
             if(modal && !modal.classList.contains('hidden')) loadUserBossRecords(true);
         }
-        function maintenanceDateText(ms){return new Date(ms).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});}
+        function maintenanceDateText(ms){return new Date(ms).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});}
         function renderMaintenanceSchedules(){
             const now=Date.now();
             const windows=bossMaintenanceWindows().filter(w=>w.end>now);
@@ -3335,8 +3335,8 @@ function renderClassRanking(){
         function closeMaintenanceEditor(){document.getElementById('maintenance-modal').classList.add('hidden');}
         function addMaintenanceSchedule(){
             if(!isCurrentAdmin())return;
-            const start=new Date(document.getElementById('maintenance-start').value).getTime();
-            const end=new Date(document.getElementById('maintenance-end').value).getTime();
+            const start=new Date(document.getElementById('maintenance-start').value+'+09:00').getTime();
+            const end=new Date(document.getElementById('maintenance-end').value+'+09:00').getTime();
             if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return alert('올바른 점검 시작/종료 시간을 입력하세요.');
             if(bossMaintenanceWindows().some(w=>start<w.end&&end>w.start))return alert('기존 점검 시간과 겹칩니다.');
             db.bossMaintenance=db.bossMaintenance||[];
@@ -5160,7 +5160,7 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
     if(!Number.isSafeInteger(existing)||!Number.isSafeInteger(existing+points))throw new Error('점수가 허용 범위를 넘었습니다.');
     const history=Array.isArray(weekRecord.warHistory)?[...weekRecord.warHistory]:[];
     const nickname=users().find(u=>memberKey(u)===uid)?.id||'';
-    history.push({at:new Date().toLocaleString('ko-KR'),by:nickname,editorUid:uid,type:'code',code,entries:[{uid,name:nickname,points}]});
+    history.push({at:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),by:nickname,editorUid:uid,type:'code',code,entries:[{uid,name:nickname,points}]});
     tx.update(mainRef,new firebase.firestore.FieldPath('participationSystem','weeks',targetWeek,'war',uid),existing+points,new firebase.firestore.FieldPath('participationSystem','weeks',targetWeek,'warHistory'),history);
     tx.set(claimRef,{code,uid,weekKey:targetWeek,points,redeemedAt:firebase.firestore.FieldValue.serverTimestamp()});
     credited=points;
@@ -5344,7 +5344,7 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
       const actualFrom=Math.max(0,Number(w.war[uid])||0);
       w.war[uid]=to;
       w.warHistory=Array.isArray(w.warHistory)?w.warHistory:[];
-      w.warHistory.push({at:new Date().toLocaleString('ko-KR'),by:currentWarEditorName(),editorUid:cloudUser?.uid||'',type:'correction',entries:[{uid,name:user.id,from:actualFrom,to}]});
+      w.warHistory.push({at:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),by:currentWarEditorName(),editorUid:cloudUser?.uid||'',type:'correction',entries:[{uid,name:user.id,from:actualFrom,to}]});
     },null);
     if(ok){
       const label=field.closest('td')?.querySelector('[data-war-total-label]');
@@ -5387,7 +5387,7 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
       w.war[uid]=current+delta;
     }
     w.warHistory=Array.isArray(w.warHistory)?w.warHistory:[];
-    w.warHistory.push({at:new Date().toLocaleString('ko-KR'),by:currentWarEditorName(),editorUid:cloudUser?.uid||'',entries});
+    w.warHistory.push({at:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),by:currentWarEditorName(),editorUid:cloudUser?.uid||'',entries});
   },btn);
  };
  function updateClassV51SiegeSelected(){

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261213_V295_MEMBER_NO_SIEGE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261213_V296_AUTO_UPDATE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -4461,6 +4461,8 @@ const kstWeek=calendarWeekKey();
 const $=id=>document.getElementById(id);
 function page(name){if(isArcadeGuest()&&name!=='quiz'){alert('길드원 이외에 이용하실 수 없습니다.');return;}if(name==='quiz'&&!classQuizApproved())name='home';if(name==='admin'&&!isCurrentAdmin())name='home';document.querySelectorAll('.class-page').forEach(x=>x.classList.toggle('active',x.dataset.page===name));document.querySelectorAll('.class-nav button').forEach(x=>x.classList.toggle('active',x.dataset.target===name));if(typeof window.classSyncCloudSections==='function')window.classSyncCloudSections();window.scrollTo({top:0,behavior:'instant'});if(name==='home')refreshHome();if(typeof window.classV45Refresh==='function')window.classV45Refresh();siegeNoticeEnter(name);if(typeof window.classQuizPage==='function')window.classQuizPage(name);}
 
+window.classRestoreUpdatePage=page;
+
 const siegeNoticeDefault={enabled:true,title:'포인트 누적 임무 안내',until:'2026-12-14',rows:[['1일차','12/7 12:00 ~ 12/8 11:00','몬스터 처치 / 성소 생산물 수확'],['2일차','12/8 12:00 ~ 12/9 11:00','[장비] 강화·세공·분해 / [권능] 합성·분해'],['3일차','12/9 12:00 ~ 12/10 11:00','[클레온 결정], [근원의 열매], [성장의 열매], [성소의 숨결] 사용'],['4일차','12/10 12:00 ~ 12/11 11:00','길드 연구 지원 / 길드 주화 획득 / [여명의 뿔피리] 몬스터 소환'],['5일차','12/11 12:00 ~ 12/12 11:00','[초월/무기 외형] 소환·합성·성장']]};
 let siegeNoticePending=false,siegeNoticeBusy=false,siegeNoticeMemory=new Set(),siegeNoticeRendered='';
 const siegeNoticeData=()=>{const v=window.__sharedData?.siegeMissionNotice||siegeNoticeDefault;return {...v,rows:(v.rows||[]).map(row=>Array.isArray(row)?row:[row.day??'',row.period??'',row.mission??''])};};
@@ -4952,14 +4954,25 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
 (function(){
   const CURRENT_BUILD=document.querySelector('meta[name="class-build-id"]')?.content||'';
   let deployed=null, checking=false, lastCheck=0, lastActivity=Date.now(), reloading=false;
+  const restoreKey='class-update-return-page';
+  let restore=null;try{restore=JSON.parse(sessionStorage.getItem(restoreKey)||'null');}catch{}
+  const restoreTimer=setInterval(()=>{
+    if(!restore){clearInterval(restoreTimer);return;}
+    if(restore.build!==CURRENT_BUILD||Date.now()-restore.at>300000){restore=null;try{sessionStorage.removeItem(restoreKey);}catch{}return;}
+    if(!visible(document.getElementById('app-container'))||typeof window.classRestoreUpdatePage!=='function'||!auth.currentUser)return;
+    const target=restore.page;const sameUser=restore.uid===auth.currentUser.uid;restore=null;try{sessionStorage.removeItem(restoreKey);}catch{}
+    if(sameUser&&[...document.querySelectorAll('#class-pages .class-page')].some(el=>el.dataset.page===target))window.classRestoreUpdatePage(target);
+  },250);
   const visible=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
   for(const event of ['pointerdown','keydown','input','submit','change'])document.addEventListener(event,()=>{lastActivity=Date.now();},true);
+  document.addEventListener('input',e=>{if(e.target.matches('input,textarea'))e.target.dataset.classUpdateEdited='1';},true);
   function safe(){
     if(document.visibilityState!=='visible'||Date.now()-lastActivity<20000)return false;
-    if(!visible(document.querySelector('#class-home.active'))||!visible(document.getElementById('app-container')))return false;
+    if(!visible(document.querySelector('#class-pages .class-page.active'))||!visible(document.getElementById('app-container')))return false;
     if(document.querySelector('dialog[open]')||[...document.querySelectorAll('div[id$="-modal"],div[role="dialog"]')].some(visible))return false;
     if(document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return false;
-    if(document.querySelector('#class-holdem-root iframe'))return false;
+    if(document.querySelector('#class-holdem-root iframe')||visible(document.getElementById('cq-game'))||visible(document.getElementById('class-reward-root'))||visible(document.getElementById('admin-notice-edit-box')))return false;
+    if([...document.querySelectorAll('#class-pages .class-page.active input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=hidden]):not([type=search]),#class-pages .class-page.active textarea')].some(el=>visible(el)&&el.value!==el.defaultValue&&el.dataset.classUpdateEdited==='1'))return false;
     try{if(typeof bossEditDirty!=='undefined'&&bossEditDirty||typeof bossEditSaving!=='undefined'&&bossEditSaving||typeof pendingSaves!=='undefined'&&pendingSaves.size)return false;}catch{return false;}
     return true;
   }
@@ -4968,6 +4981,7 @@ window.addEventListener('pageshow',()=>{window.classInvalidateBossTimer();update
     const url=new URL(location.href);
     if(url.searchParams.get('class_update')===deployed)return;
     reloading=true;
+    try{sessionStorage.setItem(restoreKey,JSON.stringify({build:deployed,page:document.querySelector('#class-pages .class-page.active')?.dataset.page||'home',uid:auth.currentUser?.uid,at:Date.now()}));}catch{}
     url.searchParams.set('class_update',deployed);
     location.replace(url.toString());
   }

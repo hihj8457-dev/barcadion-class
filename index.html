@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261213_V290_WATCH_JOIN">
+    <meta name="class-build-id" content="CLASS_BUILD_20261213_V292_FINAL_ARCHIVE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -3557,20 +3557,43 @@ function renderClassRanking(){
         }
         function classArchiveBackupRef(week){return store.doc('guildPrivate/archiveBackup_'+week);}
                                                                                              
-        async function classStoreArchivedWeeks(tx,archiveRef,all){
+        async function classStoreArchivedWeeks(tx,archiveRef,all,finalWeek=null,finalBackup=null){
           const split=classArchiveTwoWeekSplit(all);
-          const weeks=[...new Set(split.overflow.map(a=>a.weekKey))];
+          const weeks=[...new Set([...split.overflow.map(a=>a.weekKey),...(finalWeek&&finalBackup?.exists?[finalWeek]:[])])];
           const refs=weeks.map(classArchiveBackupRef);
-          const existing=await Promise.all(refs.map(r=>tx.get(r)));
+          const existing=await Promise.all(refs.map((r,i)=>weeks[i]===finalWeek&&finalBackup?Promise.resolve(finalBackup):tx.get(r)));
           for(let i=0;i<weeks.length;i++){
-            const entries=split.overflow.filter(a=>a.weekKey===weeks[i]);
+            const entries=(weeks[i]===finalWeek?all:split.overflow).filter(a=>a.weekKey===weeks[i]);
             const prior=existing[i].exists?(existing[i].data().weeklyArchives||[]):[];
             const identity=a=>String(a.archivedAt||'')+'|'+String(a.weekKey||'')+'|'+String(a.type||'boss');
-            const merged=new Map(prior.map(a=>[identity(a),a]));
+            const merged=new Map(prior.filter(a=>weeks[i]!==finalWeek||a.weekKey!==finalWeek||!["boss","war","siege"].includes(classFinalArchiveType(a))).map(a=>[identity(a),a]));
             entries.forEach(a=>merged.set(identity(a),a));
             tx.set(refs[i],{weekKey:weeks[i],weeklyArchives:[...merged.values()],serverOnly:true,backupAt:new Date().toISOString()});
           }
           tx.set(archiveRef,{weeklyArchives:split.keep});
+        }
+        function classFinalArchiveType(a){return a.type==='war'?'war':a.type==='siege'?'siege':(!a.type||a.type==='boss')?'boss':'other';}
+        function classFinalArchiveAmount(a,key){
+          return classFinalArchiveType(a)==='boss'?Math.floor(Math.max(0,Number(a.scores?.[key])||0))*Math.max(0,Number(a.diamonds?.unit)||0):Math.max(0,Number((a.entries||[]).find(e=>e.key===key)?.amount)||0);
+        }
+        function classPreserveFinalArchiveMetadata(fresh,previous){
+          const prior=previous.filter(a=>classFinalArchiveType(a)===classFinalArchiveType(fresh)).sort((a,b)=>String(b.archivedAt||'').localeCompare(String(a.archivedAt||'')));
+          if(prior[0]?.label)fresh.label=prior[0].label;
+          const completed={},audit={},seen=new Set();
+          for(const a of prior){
+            for(const [key,entry] of Object.entries(a.distributionAudit||{})){
+              if(!Object.prototype.hasOwnProperty.call(audit,key)||String(entry?.at||'')>String(audit[key]?.at||''))audit[key]=entry;
+            }
+            for(const [key,paid] of Object.entries(a.distributionCompleted||{})){
+              if(seen.has(key))continue;
+              seen.add(key);
+              if(paid===true&&classFinalArchiveAmount(a,key)!==classFinalArchiveAmount(fresh,key))throw new Error('이미 분배 확인된 금액이 변경되었습니다. 기존 분배 확인 상태를 확인한 후 다시 마감하세요.');
+              completed[key]=paid===true;
+            }
+          }
+          fresh.distributionCompleted=completed;
+          if(Object.keys(audit).length)fresh.distributionAudit=audit;
+          return fresh;
         }
         async function classArchiveCurrentWeek(closeWeek=false,serverOnly=false){
           if(!cloudManager()||!cloudReady)throw new Error('운영진 이상 권한으로 로그인해야 합니다.');
@@ -3580,7 +3603,7 @@ function renderClassRanking(){
           const week=currentWeekKey();
           const sharedRef=store.doc('guildData/main');
           const archiveRef=store.doc('guildPrivate/archives');
-          const missedRef=serverOnly?classArchiveBackupRef(week):null;
+          const missedRef=(serverOnly||closeWeek)?classArchiveBackupRef(week):null;
           const memberIds=[...profileDocs.keys()];
           return store.runTransaction(async tx=>{
             if(currentWeekKey()!==week)throw new Error('주차가 변경되어 이전 주차 보관을 중단했습니다.');
@@ -3588,11 +3611,11 @@ function renderClassRanking(){
             const shared=sharedSnap.exists?sharedSnap.data():{};
             const gate=shared.registrationGate||{};
             const gated=gate.weekKey===week && (gate.closed===true || gate.closedUntil?.toMillis?.()>Date.now());
-            if(gated&&!serverOnly)return {alreadyClosed:true,added:[]};
+            if(gated)return {alreadyClosed:true,added:[]};
             if(serverOnly&&missedSnap?.exists)return {alreadyClosed:false,added:[],alreadySaved:true};
             const archives=clone(archiveSnap.exists?(archiveSnap.data().weeklyArchives||[]):[]);
                                                                           
-            const needed=['boss','war','siege'].filter(type=>serverOnly
+            const needed=['boss','war','siege'].filter(type=>closeWeek?true:serverOnly
               ? !archives.some(a=>a.weekKey===week&&a.archiveMode==='auto'&&
                 (a.type==='war'?'war':a.type==='siege'?'siege':'boss')===type)
               : !hasArchivedCategory(archives,week,type));
@@ -3614,7 +3637,7 @@ function renderClassRanking(){
               const oldDB=db;
               try{
                 db=work;
-                if(needed.includes('boss'))archiveWeek(week,'auto');
+                if(needed.includes('boss'))archiveWeek(week,closeWeek?'manual':'auto');
                 for(const type of needed.filter(t=>t!=='boss'))work.weeklyArchives.push(createParticipationArchiveSnapshot(type,week));
               }finally{db=oldDB;}
               if(work.weeklyArchives.length!==needed.length)throw new Error('주차 보관 스냅샷 일부 생성 실패');
@@ -3623,8 +3646,15 @@ function renderClassRanking(){
                 const all=[...previous,...work.weeklyArchives];
                 tx.set(missedRef,{weekKey:week,weeklyArchives:all,serverOnly:true,missedAutoArchive:true,backupAt:new Date().toISOString()});
               }else{
+                if(closeWeek){
+                  const current=archives.filter(a=>a.weekKey===week&&needed.includes(classFinalArchiveType(a)));
+                  const backup=missedSnap?.exists?(missedSnap.data().weeklyArchives||[]).filter(a=>a.weekKey===week):[];
+                  const previous=[...current,...backup.filter(a=>!current.some(b=>classFinalArchiveType(b)===classFinalArchiveType(a)))];
+                  for(const fresh of work.weeklyArchives){fresh.archiveMode='manual';classPreserveFinalArchiveMetadata(fresh,previous);}
+                  for(let i=archives.length-1;i>=0;i--)if(archives[i].weekKey===week&&needed.includes(classFinalArchiveType(archives[i])))archives.splice(i,1);
+                }
                 archives.push(...work.weeklyArchives);
-                await classStoreArchivedWeeks(tx,archiveRef,archives);
+                await classStoreArchivedWeeks(tx,archiveRef,archives,closeWeek?week:null,closeWeek?missedSnap:null);
               }
             }
             if(closeWeek){

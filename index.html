@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261216_V314_BOSS_PENDING">
+    <meta name="class-build-id" content="CLASS_BUILD_20261216_V315_MAINTENANCE_SLOTS">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -2739,7 +2739,14 @@ function renderClassRanking(){
         const classBossCutoff=CLASS_BOSS_PATCH.cutoff;
         const classBossOld=new Set(CLASS_BOSS_PATCH.legacy);
         const classBossNew=new Set(CLASS_BOSS_PATCH.bosses.map(b=>b.name));
-        function classBossValidAt(b,t){return classBossOld.has(b.name)?t<classBossCutoff:classBossNew.has(b.name)?t>=classBossCutoff:true;}
+        // The retired bosses stopped at maintenance START, not at the new roster activation.
+        const classBossLegacyEnd=Date.parse('2026-12-16T09:00:00+09:00');
+        function classBossValidAt(b,t){return classBossOld.has(b.name)?t<classBossLegacyEnd:classBossNew.has(b.name)?t>=classBossCutoff:true;}
+        function classBossInvalidTransitionRecord(key){
+            const m=/^slot_(2026-12-16)_(.+)_([0-2]\d:[0-5]\d)$/.exec(key);
+            if(!m||!classBossOld.has(m[2]))return false;
+            return Date.parse(m[1]+'T'+m[3]+':00+09:00')>=classBossLegacyEnd;
+        }
         function classBossCheckLabel(name){return CLASS_BOSS_PATCH.bosses.find(b=>b.name===name)?.display || name;}
         function classBossActive(b,t=Date.now()){return classBossValidAt(b,t);}
         function classBossWindows(b){return bossMaintenanceWindows().filter(w=>!classBossNew.has(b.name)||w.end>classBossCutoff);}
@@ -3525,7 +3532,7 @@ function renderClassRanking(){
             const next = new Date(kstDateFromKey(weekKey,12).getTime()+7*86400000);
             const end = localDateKey(next);
             for (const [user, entries] of Object.entries(db.bossRecords)) {
-                const selected = Object.fromEntries(Object.entries(entries || {}).filter(([key]) => key.startsWith('slot_') && key.slice(5,15)>=start && key.slice(5,15)<end));
+                const selected = Object.fromEntries(Object.entries(entries || {}).filter(([key]) => key.startsWith('slot_') && key.slice(5,15)>=start && key.slice(5,15)<end && !classBossInvalidTransitionRecord(key)));
                 if (Object.keys(selected).length) records[user] = selected;
             }
             db.weeklyArchives.push({weekKey, archiveMode:mode, memberOrder:'name-ko', label:weekLabel(weekKey), archivedAt:new Date().toISOString(), scores, dailyScores:weeklyDailyScores(weekKey), records, staffSnapshot:(db.users||[]).filter(u=>(u.uid||u.isGuest)&&classStaffEligible(u)).map(u=>({name:u.id,power:Number(u.power)||0})), diamonds:diamondCalculation(weekKey,scores)});
@@ -4061,7 +4068,7 @@ const closed=classWeekClosed(), canStart=closed;
             let found=false;
             const start=kstDateFromKey(a.weekKey,12);
             if(!Number.isNaN(start.getTime()))for(const [key,checked] of Object.entries(entries)) {
-                if(checked!==true || !key.startsWith('slot_'))continue;
+                if(checked!==true || !key.startsWith('slot_') || classBossInvalidTransitionRecord(key))continue;
                 const date=key.slice(5,15);
                 const d=kstDateFromKey(date,12);
                 const offset=Math.round((d-start)/86400000);

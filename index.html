@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261216_V311_BGM_DEFAULT_OFF">
+    <meta name="class-build-id" content="CLASS_BUILD_20261216_V314_BOSS_PENDING">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -603,6 +603,7 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
 #weekly-archive-list .class-archive-actions button:disabled{opacity:.45}
 </style>
 <style id="class-v253-coin-image">#class-quiz-root #cq-coins{flex-shrink:0;text-align:center}#cq-coin-slots{display:flex;gap:3px;justify-content:center;align-items:center}#class-quiz-root .cq-coin-icon{display:block;width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 1px 1px #80521b45)}#class-quiz-root .cq-coin-icon.empty{opacity:.23;filter:grayscale(1)}#class-quiz-root #cq-recharge{letter-spacing:0;white-space:nowrap}@media(max-width:480px){#class-quiz-root .cq-coin-icon{width:21px;height:21px}#cq-coin-slots{gap:2px}#class-quiz-root #cq-coins{padding:7px 6px}#class-quiz-root #cq-recharge{font-size:10px!important}}</style>
+<style id="class-v313-boss-labels">#boss-reg-modal .boss-reg-name{min-width:160px;white-space:normal;overflow-wrap:anywhere} @media(max-width:600px){#boss-reg-modal .boss-reg-name{min-width:0;width:116px;flex:0 0 116px;line-height:1.4}}</style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen"><div id="class-v131-save-indicator" role="status" aria-live="polite"></div>
 
@@ -2191,7 +2192,7 @@ const subscriptions={
         function renderAdminBossList() {
             let html = '';
             db.bossListDef.forEach((boss, index) => {
-                const score = Number(db.bossScores[boss.name] || 1);
+                const score = Number(db.bossScores[boss.name] ?? 1);
                 const days = ['월','화','수','목','금','토','일'];
                 const checkedDays = boss.days || [];
                 html += `<div data-boss-order-index="${index}" class="bg-slate-900/60 p-3 rounded-xl border border-slate-700 space-y-2">
@@ -2253,6 +2254,8 @@ const subscriptions={
                     alert(`${i+1}번째 보스의 이름, 배점, 요일, 시간 또는 주기를 확인하세요.`); return;
                 }
                 if (updated.some(b => b.name === name)) { alert(`보스 이름이 중복됩니다: ${name}`); return; }
+                if(classBossOld.has(previous[sourceIndex].name)){updated.push(previous[sourceIndex]);continue;}
+                if(classBossNew.has(previous[sourceIndex].name)&&name!==previous[sourceIndex].name)return alert('신규 보스의 식별 이름은 변경할 수 없습니다.');
                 const def = { name, days };
                 if (fixedTime) def.fixedTime = fixedTime;
                 if (cycleHours > 0) def.cycleHours = cycleHours;
@@ -2300,6 +2303,7 @@ const subscriptions={
         }
         function deleteBossDefinition(index) {
             const name = db.bossListDef[index].name;
+            if(classBossOld.has(name)||classBossNew.has(name))return alert('전환 기록 보호를 위해 삭제할 수 없습니다.');
             if (!confirm(`보스 "${name}"을 삭제할까요?`)) return;
             db.bossListDef.splice(index,1); delete db.bossScores[name]; if (db.bossSpawnAnchors) delete db.bossSpawnAnchors[name]; if(db.bossSpawnEvents)delete db.bossSpawnEvents[name]; saveDB(); renderAdminBossList(); renderBossPreview();
         }
@@ -2730,6 +2734,15 @@ function renderClassRanking(){
 
                                                                             
                                                                                        
+
+        const CLASS_BOSS_PATCH = {"cutoff":1797393600000,"legacy":["40보스","50보스","60보스","70보스","75보스","80보스","85보스","90보스","99보스","라세리엔","툴칸","발락","아스녹시엘","카시엘"],"bosses":[{"name":"뒤틀린 레마넌트","cycleHours":8,"days":["월","화","수","목","금","토","일"],"score":5,"display":"Lv.65 뒤틀린 레마넌트","image":"./images/boss-40.webp","alias":"65보스"},{"name":"뒤틀린 베나토리아","cycleHours":8,"days":["월","화","수","목","금","토","일"],"score":5,"display":"Lv.70 뒤틀린 베나토리아","image":"./images/boss-50.webp","alias":"70보스"},{"name":"뒤틀린 샤렌나","cycleHours":10,"days":["월","화","수","목","금","토","일"],"score":7,"display":"Lv.75 뒤틀린 샤렌나","image":"./images/boss-60.webp","alias":"75보스"},{"name":"뒤틀린 칼리브락스","cycleHours":12,"days":["월","화","수","목","금","토","일"],"score":10,"display":"Lv.80 뒤틀린 칼리브락스","image":"./images/boss-70.webp","alias":"80보스"},{"name":"뒤틀린 아르칸다르","cycleHours":12,"days":["월","화","수","목","금","토","일"],"score":15,"display":"Lv.85 뒤틀린 아르칸다르","image":"./images/boss-75.webp","alias":"85보스"},{"name":"뒤틀린 벨카르","cycleHours":15,"days":["월","화","수","목","금","토","일"],"score":20,"display":"Lv.90 뒤틀린 벨카르","image":"./images/boss-80.webp","alias":"90보스"},{"name":"사바토","fixedTime":"21:00","days":["금"],"score":20,"display":"Lv.90 사바토","image":"./images/boss-85.webp","legacy":null},{"name":"말록","fixedTime":"21:00","days":["토"],"score":25,"display":"Lv.95 말록","image":"./images/boss-90.webp","legacy":null},{"name":"샤를레","fixedTime":"21:00","days":["일"],"score":30,"display":"Lv.99 샤를레","image":"./images/boss-99.webp","legacy":null},{"name":"라벤나","fixedTime":"21:00","days":["수"],"score":40,"display":"Lv.100 라벤나","image":"./images/boss-ravenna.webp","legacy":null},{"name":"바솔로뮤","fixedTime":"21:00","days":["목"],"score":50,"display":"Lv.105 바솔로뮤","image":"./images/boss-bartholomew.webp","legacy":null},{"name":"타론","fixedTime":"21:00","days":["월"],"score":60,"display":"Lv.110 타론","image":"./images/boss-taron.webp","legacy":null},{"name":"라세리엔(신규)","fixedTime":"20:30","days":["월","화","수","목","금","토","일"],"score":5,"display":"Lv.75 라세리엔","image":"./images/boss-laserien.webp","legacy":"라세리엔"},{"name":"툴칸(신규)","fixedTime":"22:00","days":["수"],"score":10,"display":"Lv.85 툴칸","image":"./images/boss-tulkan.webp","legacy":"툴칸"},{"name":"발락헤이즈","fixedTime":"22:00","days":["일"],"score":30,"display":"Lv.100 발락헤이즈","image":"./images/boss-balak.webp","legacy":"발락"},{"name":"제누스","fixedTime":"22:00","days":["금"],"score":null,"display":"Lv.115 제누스","image":"./images/boss-jenus.webp","legacy":null},{"name":"아스녹시엘(신규)","fixedTime":"22:00","days":["목"],"score":null,"display":"Lv.100 아스녹시엘","image":"./images/boss-asnokxiel.webp","legacy":null},{"name":"카시엘(신규)","fixedTime":"22:00","days":["토"],"score":null,"display":"Lv.110 카시엘","image":"./images/boss-kasiel.webp","legacy":null}]};
+        const classBossCutoff=CLASS_BOSS_PATCH.cutoff;
+        const classBossOld=new Set(CLASS_BOSS_PATCH.legacy);
+        const classBossNew=new Set(CLASS_BOSS_PATCH.bosses.map(b=>b.name));
+        function classBossValidAt(b,t){return classBossOld.has(b.name)?t<classBossCutoff:classBossNew.has(b.name)?t>=classBossCutoff:true;}
+        function classBossCheckLabel(name){return CLASS_BOSS_PATCH.bosses.find(b=>b.name===name)?.display || name;}
+        function classBossActive(b,t=Date.now()){return classBossValidAt(b,t);}
+        function classBossWindows(b){return bossMaintenanceWindows().filter(w=>!classBossNew.has(b.name)||w.end>classBossCutoff);}
         function bossMaintenanceWindows() {
             return (db.bossMaintenance || []).filter(w => Number(w.end) > Number(w.start))
                 .map(w => ({...w, start:Number(w.start), end:Number(w.end)}))
@@ -2737,7 +2750,7 @@ function renderClassRanking(){
         }
         function periodicBossEvents(boss) {
             const events = (db.bossSpawnEvents || {})[boss.name] || [];
-            return events.filter(e => Number.isFinite(Number(e.time)))
+            return events.filter(e => Number.isFinite(Number(e.time)) && classBossValidAt(boss,Number(e.time)))
                 .map(e => ({time:Number(e.time), type:e.type || 'cut', spawnTime:Number(e.spawnTime), suppressedSpawnTime:Number(e.suppressedSpawnTime), source:e.source || '', messageId:e.messageId || ''})).sort((a,b)=>a.time-b.time);
         }
         function bossPeriodicTimes(boss, fromMs, toMs, anchorOverride = null) {
@@ -2751,14 +2764,14 @@ function renderClassRanking(){
                 const [h,m]=fixed.split(':').map(Number);
                 anchor=kstDateFromKey(localDateKey(fromMs)).getTime()+(h*60+m)*60000;
             }
-            const windows=bossMaintenanceWindows();
+            const windows=classBossWindows(boss);
             const events=periodicBossEvents(boss);
                                                                                         
                                                                                       
             const changes=[...events.filter(e=>e.type!=='maintenance_cut').map(e=>({time:e.time,type:e.type,spawnTime:e.spawnTime})),...windows.map(w=>({time:w.end,type:'reset',start:w.start}))]
                 .sort((a,b)=>a.time-b.time || (a.type==='reset'?-1:1));
             const out=[];
-            const add=(time)=>{if(time>=fromMs && time<toMs && validDays.includes(dayNames[kstCalendarDate(time).getUTCDay()]) && !windows.some(w=>time>=w.start && time<w.end))out.push(time);};
+            const add=(time)=>{if(classBossValidAt(boss,time) && time>=fromMs && time<toMs && validDays.includes(dayNames[kstCalendarDate(time).getUTCDay()]) && !windows.some(w=>time>=w.start && time<w.end))out.push(time);};
             let segmentStart=fromMs;
             let currentAnchor=anchor>0?anchor:null;
             const generate=(until)=>{
@@ -2803,7 +2816,8 @@ function renderClassRanking(){
             return null;
         }
         function classBossSlotConfirmedAt(boss,slotTime,now=Date.now()) {
-            if(!Number.isFinite(slotTime)||!Number.isFinite(now)||slotTime>now)return false;
+            if(!Number.isFinite(slotTime)||!Number.isFinite(now)||slotTime>now||!classBossValidAt(boss,slotTime))return false;
+            if(classBossOld.has(boss.name) && Object.values(db.bossRecords||{}).some(r=>r[`slot_${localDateKey(slotTime)}_${boss.name}_${classDateTimeLocal(slotTime).slice(-5)}`]===true))return true;
             if(classRestoredBossTimes(boss).some(t=>t<=now&&Math.floor(t/60000)===Math.floor(slotTime/60000)))return true;
                                                           
                                                         
@@ -2823,11 +2837,12 @@ function renderClassRanking(){
             const dayStart=kstDateFromKey(localDateKey(dayDate));
             const dayEnd=new Date(dayStart.getTime()+86400000);
             const dayShort=['일','월','화','수','목','금','토'][kstCalendarDate(dayStart).getUTCDay()];
-            if (!(boss.days||[]).includes(dayShort))return [];
+            const validDay=(boss.days||[]).includes(dayShort);
+            if (!validDay&&!classBossOld.has(boss.name))return [];
             let times=[];
             if(Number(boss.cycleHours)>0){
                 times=bossPeriodicTimes(boss,dayStart.getTime(),dayEnd.getTime());
-            }else if(boss.fixedTime){
+            }else if(boss.fixedTime&&validDay){
                 const [h,m]=boss.fixedTime.split(':').map(Number);
                 if(Number.isFinite(h)&&Number.isFinite(m)){
                     times=[dayStart.getTime()+(h*60+m)*60000];
@@ -2856,9 +2871,17 @@ function renderClassRanking(){
             }
                                                                   
                                            
+            if(classBossOld.has(boss.name)){
+                const prefix=`slot_${localDateKey(dayStart)}_${boss.name}_`;
+                for(const records of Object.values(db.bossRecords||{}))for(const [key,checked] of Object.entries(records||{})){
+                    if(checked!==true||!key.startsWith(prefix))continue;
+                    const label=key.slice(prefix.length);if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(label))continue;
+                    const [h,m]=label.split(':').map(Number);times.push(dayStart.getTime()+(h*60+m)*60000);
+                }
+            }
             times.push(...classRestoredBossTimes(boss).filter(t=>t>=dayStart.getTime()&&t<dayEnd.getTime()&&t<=Date.now()));
             const uniqueMinutes = new Map();
-            for (const time of times.sort((a,b)=>a-b)) {
+            for (const time of times.filter(t=>classBossValidAt(boss,t)).sort((a,b)=>a-b)) {
                 const minute = Math.floor(time / 60000);
                 if (!uniqueMinutes.has(minute)) uniqueMinutes.set(minute, time);
             }
@@ -2959,6 +2982,7 @@ function renderClassRanking(){
             const value=document.getElementById('boss-schedule-new').value;
             if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return alert('복구할 시간을 입력하세요.');
             const time=new Date(localDateKey(chosen.day)+'T'+value+':00+09:00').getTime();
+            if(!classBossValidAt(chosen.boss,time))return alert('보스 적용 기간이 아닙니다.');
             if(!classRestoreWeekValid(time))return alert('현재 기록 주차의 지나간 시간만 복구할 수 있습니다.');
             if(!(chosen.boss.days||[]).includes(['일','월','화','수','목','금','토'][kstCalendarDate(chosen.day).getUTCDay()]))return alert('보스 출현 요일이 아닙니다.');
             if(bossMaintenanceWindows().some(w=>time>=w.start&&time<w.end))return alert('점검 중 시간은 복구할 수 없습니다.');
@@ -3000,8 +3024,8 @@ function renderClassRanking(){
                         if (checked) {dayScore+=score;totalScore+=score;}
                         rows.push({bossName:boss.name,time:slot.time,label:slot.label,key,legacyKey,checked,unlocked,score,html:`<label class="flex items-center gap-2 bg-slate-900/80 p-2 rounded-lg border border-slate-700/60 cursor-pointer hover:border-amber-500/50 transition"><input type="checkbox" data-user="${escapeAttribute(targetUser)}" data-key="${escapeAttribute(key)}" data-slot-time="${slot.time}" data-boss-name="${escapeAttribute(boss.name)}" ${unlocked?'':'disabled title="컷 확인 후 등록 가능"'} data-legacy="${escapeAttribute(legacyKey)}" ${checked?'checked':''} onchange="onBossCheckChange(this)" class="w-4 h-4 accent-amber-500"><span class="text-xs text-white font-medium">${escapeHtml(boss.name)}</span><span class="text-xs text-sky-300">${slot.label}</span><span class="text-[10px] text-amber-400 ml-auto">+${score}점</span></label>`});
                     });
-                    if (!occurrences.length && !boss.fixedTime && (boss.days||[]).includes(dayKey) && !(Number((db.bossSpawnAnchors||{})[boss.name])>0)) {
-                        rows.push({bossName:boss.name,time:Infinity,html:`<div class="text-xs text-slate-500 p-2">${escapeHtml(boss.name)} · 출현 기준 시간 미설정 (스케줄 관리에서 설정)</div>`});
+                    if (classBossActive(boss,date.getTime()) && !occurrences.length && !boss.fixedTime && (boss.days||[]).includes(dayKey) && !(Number((db.bossSpawnAnchors||{})[boss.name])>0)) {
+                        rows.push({bossName:boss.name,time:Infinity,html:`<div class="text-xs text-slate-500 p-2">${escapeHtml(classBossCheckLabel(boss.name))} · 출현 기준 시간 미설정 (스케줄 관리에서 설정)</div>`});
                     }
                 });
                 const grouped = new Map();
@@ -3014,7 +3038,7 @@ function renderClassRanking(){
                     const valid = slots.filter(slot => slot.label);
                     if (!valid.length) return `<div class="boss-reg-group boss-reg-unset">${slots.map(slot => slot.html).join('')}</div>`;
                     valid.sort((a,b)=>a.time-b.time);
-                    return `<div class="boss-reg-group"><div class="boss-reg-name">${escapeHtml(name)}</div><div class="boss-reg-slots">${valid.map(slot => `<label class="boss-reg-slot"><span>${slot.label}</span><input type="checkbox" data-user="${escapeAttribute(targetUser)}" data-key="${escapeAttribute(slot.key)}" data-legacy="${escapeAttribute(slot.legacyKey)}" ${slot.checked?'checked':''} ${slot.unlocked?'':'disabled title="컷 확인 후 등록 가능"'} data-boss-name="${escapeAttribute(name)}" data-slot-time="${slot.time}" onchange="onBossCheckChange(this)" aria-label="${escapeAttribute(name)} ${slot.label} 참여" /></label>`).join('')}</div><span class="boss-reg-points">+${valid[0].score}점/회</span></div>`;
+                    return `<div class="boss-reg-group"><div class="boss-reg-name">${escapeHtml(classBossCheckLabel(name))}</div><div class="boss-reg-slots">${valid.map(slot => `<label class="boss-reg-slot"><span>${slot.label}</span><input type="checkbox" data-user="${escapeAttribute(targetUser)}" data-key="${escapeAttribute(slot.key)}" data-legacy="${escapeAttribute(slot.legacyKey)}" ${slot.checked?'checked':''} ${slot.unlocked?'':'disabled title="컷 확인 후 등록 가능"'} data-boss-name="${escapeAttribute(name)}" data-slot-time="${slot.time}" onchange="onBossCheckChange(this)" aria-label="${escapeAttribute(name)} ${slot.label} 참여" /></label>`).join('')}</div><span class="boss-reg-points">${['제누스','아스녹시엘(신규)','카시엘(신규)'].includes(name)&&valid[0].score===0?'배점 미정':'+'+valid[0].score+'점/회'}</span></div>`;
                 }).join('');
                 containerHtml += `<div class="bg-slate-900/60 border border-slate-700 rounded-xl overflow-hidden"><div onclick="toggleAccordionDay(this)" class="flex justify-between items-center p-3.5 bg-slate-800/80 cursor-pointer"><span class="font-bold text-sm text-white">${dayFull} <span class="text-slate-400 text-xs">(${dayStamp})</span></span><span class="text-xs font-bold text-amber-400">${dayScore}점 / ${dayMaxScore}점</span></div><div class="accordion-body p-3 border-t border-slate-700/50">${groupedHtml||'<span class="text-slate-500 text-xs">출현 일정 없음</span>'}</div></div>`;
             }
@@ -3143,11 +3167,11 @@ function renderClassRanking(){
                                                                                     
         function periodicBossStatus(boss, nowMs) {
             const cycleMs = Number(boss.cycleHours) * 3600000;
-            if (!(cycleMs > 0)) return null;
+            if (!(cycleMs > 0) || !classBossValidAt(boss,nowMs)) return null;
             const events = periodicBossEvents(boss).filter(e => e.time <= nowMs && (e.type === 'cut' || e.type === 'manual' || (e.type === 'maintenance_cut' && e.source === 'discord_botam')));
             const lastEvent = events.length ? events[events.length - 1] : null;
             const lastCut = lastEvent ? lastEvent.time : 0;
-            const windows = bossMaintenanceWindows();
+            const windows = classBossWindows(boss);
             const lastReset = windows.filter(w => w.end <= nowMs).at(-1);
             const resetTime = lastReset ? lastReset.end : 0;
             const activeAnchor = Math.max(lastCut, resetTime);
@@ -3193,7 +3217,7 @@ function renderClassRanking(){
         periodicBossStatus = function(boss, nowMs) {
             const status = classPeriodicBossStatusWithoutMaintenance(boss, nowMs);
             if (!(Number(boss.cycleHours) > 0)) return status;
-            for (const window of bossMaintenanceWindows()) {
+            for (const window of classBossWindows(boss)) {
                 if (window.end <= nowMs) continue;
                                                   
                 if (nowMs >= window.start) return {time: window.end, spawned: false};
@@ -3209,6 +3233,7 @@ function renderClassRanking(){
         };
 
         function bossNextTime(boss, nowMs) {
+            if(!classBossActive(boss,nowMs))return null;
             if (Number(boss.cycleHours) > 0) {
                 const status = periodicBossStatus(boss, nowMs);
                 return status ? status.time : null;
@@ -3257,7 +3282,7 @@ function renderClassRanking(){
                 .filter(item => item.next !== null)
                 .sort((a, b) => (a.next ?? Infinity) - (b.next ?? Infinity));
             list.innerHTML = sorted.map(({boss, next}) => {
-                const name = escapeHtml(boss.name);
+                const name = escapeHtml(boss.name.replace(/\(신규\)$/,""));
                 const nameArg = encodeURIComponent(boss.name);
                 const score = Number(db.bossScores[boss.name] ?? 0);
                 const rule = Number(boss.cycleHours) > 0 ? `${Number(boss.cycleHours)}시간 주기` : `고정 ${escapeHtml(boss.fixedTime || '미설정')}`;
@@ -4451,6 +4476,7 @@ const kstWeek=calendarWeekKey();
         }
         function closeBossScoreEditModal() { document.getElementById('boss-score-edit-modal').classList.add('hidden'); renderBossPreview(); }
         function updateBossScore(bossName) {
+            if(classBossOld.has(bossName))return alert('기존 배점은 기록 보존을 위해 변경할 수 없습니다.');
             const val = parseInt(document.getElementById(`score-input-${bossName}`).value) || 0;
             db.bossScores[bossName] = val;
             saveDB();
@@ -4540,12 +4566,19 @@ const routeDecemberTulkan={6:'2',13:'3',20:'1',27:'2'};
 const routeDecemberBalak={5:'1',12:'3',19:'2',26:'1'};
 const routeDecemberZones=[['2026-11-29','2026-12-06','12시: 2,3서버 · 3시: 1서버'],['2026-12-06','2026-12-13','12시: 1,3서버 · 3시: 2서버'],['2026-12-13','2026-12-20','12시: 1,2서버 · 3시: 3서버'],['2026-12-20','2026-12-27','12시: 2,3서버 · 3시: 1서버']].map(([a,b,zone])=>({from:Date.parse(a+'T22:00:00+09:00'),until:Date.parse(b+'T22:00:00+09:00'),zone}));
 function routeBaseZone(epoch){if(epoch>=routeDecemberZones[0].from)return routeDecemberZones.find(z=>epoch>=z.from&&epoch<z.until)?.zone||'';return classLegacyRoutingAt(epoch).zone?.zone||'';}
-function routeRecord(day){
+function routeRecordLegacy(day){
  const key=routeKey(day),saved=routeMap()[key];if(saved&&typeof saved==='object')return saved;
  if(key.startsWith('2026-12-')){const n=Number(key.slice(-2)),laser=routeDecemberLaser[n-1]||'',tulkan=routeDecemberTulkan[n]||'',balak=routeDecemberBalak[n]||'';return {known:n<=25||!!(tulkan||balak),bosses:[laser?'라세리엔':'',tulkan?'툴칸':'',balak?'발락헤이즈':''].filter(Boolean),laser,tulkan,balak,zone:routeBaseZone(day-9*3600000),zoneTime:'00:00'};}
  const r=classLegacyRoutingAt(day-9*3600000);
  const server=(name,base,step)=>{const offset=(day-base)/routeDayMs/step;return r.known&&Number.isInteger(offset)?String(((offset+2)%3+3)%3+1):'';};
  return {known:r.known,bosses:r.today,laser:server('라세리엔',Date.UTC(2026,10,23),1),tulkan:server('툴칸',Date.UTC(2026,10,22),7),zone:routeBaseZone(day-9*3600000),zoneTime:'00:00'};
+}
+function routeRecord(day){
+ const v=routeRecordLegacy(day); if(routeKey(day)<'2026-12-16')return v;
+ const dow=new Date(day).getUTCDay(),saved=routeMap()[routeKey(day)]||{};
+ const scheduled=['라세리엔',...(dow===3?['툴칸']:[]),...(dow===0?['발락헤이즈']:[]),...(dow===5?['제누스']:[])];
+ const bosses=saved.bossScheduleV312===true?scheduled.filter(n=>(saved.bosses||[]).includes(n)):scheduled;
+ return {...v,known:true,bosses,laser:v.laser||'',tulkan:dow===3?(saved.tulkan||''):'',balak:dow===0?(saved.balak||''):'',jenus:dow===5?(saved.jenus||''):''};
 }
 const routeWeekMs=7*routeDayMs;
 const routeWeeklyMap=()=>window.__sharedData?.routingWeeklyZones||{};
@@ -4567,12 +4600,12 @@ function classRoutingAt(epoch){
  const candidates=new Set(keys.map(k=>Date.parse(k+'T00:00:00Z')).filter(d=>d>day));
  for(let d=Math.max(day+routeDayMs,CLASS_ROTATION_START);d<CLASS_ROTATION_END;d+=routeDayMs)candidates.add(d);
  let nextBossDay=Infinity,nextBoss=[];for(const d of [...candidates].sort((a,b)=>a-b)){const r=routeRecord(d);if(r.bosses?.length){nextBossDay=d;nextBoss=r.bosses;break;}}
- return {day,known:!!(v.known||routeMap()[routeKey(day)]),today:v.bosses||[],nextBossDay,nextBoss,laser:v.laser||'',tulkan:v.tulkan||'',balak:v.balak||''};
+ return {day,known:!!(v.known||routeMap()[routeKey(day)]),today:v.bosses||[],nextBossDay,nextBoss,laser:v.laser||'',tulkan:v.tulkan||'',balak:v.balak||'',jenus:v.jenus||''};
 }
 window.classRoutingAt=classRoutingAt;
 function routeHomeBosses(day){
  const v=routeRecord(day),legacy=routeKey(day)<'2026-12-01'&&!routeMap()[routeKey(day)];
- return (v.bosses||[]).filter(n=>{const x=n==='라세리엔'?v.laser:n==='툴칸'?v.tulkan:v.balak;return legacy||String(x)==='3'||x==='이벤트쟁';});
+ return (v.bosses||[]).filter(n=>{const x=n==='라세리엔'?v.laser:n==='툴칸'?v.tulkan:n==='제누스'?v.jenus:v.balak;return legacy||String(x)==='3'||x==='이벤트쟁';});
 }
 function routeHomeZone(epoch){
  const raw=String(routeZoneAt(epoch)||'').trim();if(!raw)return '';
@@ -4601,7 +4634,7 @@ function renderClassRouting(force=false,epoch=Date.now()){
  if(!cloudReady||!sharedDataLoaded){el.textContent='배정 시간표를 불러오는 중입니다.';routeRenderSignature='';return;}
  const sig=JSON.stringify([Math.floor(epoch/60000),routeMap(),routeWeeklyMap()]);if(!force&&sig===routeRenderSignature)return;routeRenderSignature=sig;
  const r=classRoutingAt(epoch),z=routeHomeZone(epoch),bounds=routeZoneBounds(epoch),today=routeHomeBosses(r.day),next=routeHomeNext(r.day);
- const routeLabel=(n,v)=>{const x=n==='라세리엔'?v.laser:n==='툴칸'?v.tulkan:v.balak;return n+(x==='이벤트쟁'?' (이벤트쟁)':'');};
+ const routeLabel=(n,v)=>{const x=n==='라세리엔'?v.laser:n==='툴칸'?v.tulkan:n==='제누스'?v.jenus:v.balak;return n+(x==='이벤트쟁'?' (이벤트쟁)':'');};
  const bossText=!r.known?'미등록':today.length?today.map(n=>`<span class="class-routing-boss-name">${escapeHtml(routeLabel(n,r))}</span>`).join(' · '):'루팅 보스 없음';
  const nextBoss=next.bosses.length?`${classRoutingDateLabel(next.day)} ${next.bosses.map(n=>escapeHtml(routeLabel(n,routeRecord(next.day)))).join(' · ')}`:'미등록';
  const period=z&&bounds.from!==undefined?routeTimeLabel(bounds.from)+(bounds.until!==undefined?' ~ '+routeTimeLabel(bounds.until-60000):''):'';
@@ -4611,8 +4644,8 @@ function renderClassRouting(force=false,epoch=Date.now()){
 let routeMonth=0,routeSelected=0,routeBusy=false;
 const routeAllowed=()=>cloudReady&&sharedDataLoaded&&cloudManager()&&isCurrentAdmin();
 function routePick(day){
- routeSelected=day;const v=routeRecord(day);$('route-date').textContent=routeKey(day);$('route-laser').value=v.laser||'';$('route-tulkan').value=v.tulkan||'';$('route-balak').value=v.balak||'';
- for(const n of ['라세리엔','툴칸','발락헤이즈'])$('route-boss-'+n).checked=(v.bosses||[]).includes(n);
+ routeSelected=day;const v=routeRecord(day);$('route-date').textContent=routeKey(day);$('route-laser').value=v.laser||'';$('route-tulkan').value=v.tulkan||'';$('route-balak').value=v.balak||'';$('route-jenus').value=v.jenus||'';
+ for(const [n,field,dow] of [['라세리엔','laser',null],['툴칸','tulkan',3],['발락헤이즈','balak',0],['제누스','jenus',5]]){const allowed=routeKey(day)<'2026-12-16'?n!=='제누스':dow===null||new Date(day).getUTCDay()===dow;$('route-boss-'+n).checked=(v.bosses||[]).includes(n);$('route-boss-'+n).disabled=!allowed;$('route-'+field).disabled=!allowed;}
  $('route-status').textContent=routeMap()[routeKey(day)]?'저장된 일정':v.known?'기본 배정표 (저장 시 수동 일정으로 변경)':'미등록';
  routeDraw();
 }
@@ -4622,14 +4655,14 @@ function routeDraw(){
  for(let i=0;i<d.getUTCDay();i++)grid.append(document.createElement('div'));
  for(let i=1;i<=new Date(Date.UTC(y,m+1,0)).getUTCDate();i++){
   const day=Date.UTC(y,m,i),v=routeRecord(day),btn=document.createElement('button');btn.type='button';btn.className='route-cell'+(day===routeSelected?' selected':'')+(day===classRoutingDayStart(Date.now())?' today':'');
-  const title=document.createElement('strong');title.textContent=i;btn.append(title);const b=document.createElement('small');b.textContent=(v.bosses||[]).map(n=>{const x=n==='라세리엔'?v.laser:n==='툴칸'?v.tulkan:v.balak;return n+(x?'('+x+')':'');}).join(' · ')||((v.known||routeMap()[routeKey(day)])?'루팅 없음':'미등록');btn.append(b);btn.onclick=()=>{if(!routeBusy)routePick(day);};grid.append(btn);
+  const title=document.createElement('strong');title.textContent=i;btn.append(title);const b=document.createElement('small');b.textContent=(v.bosses||[]).map(n=>{const x=n==='라세리엔'?v.laser:n==='툴칸'?v.tulkan:n==='제누스'?v.jenus:v.balak;return n+(x?'('+x+')':'');}).join(' · ')||((v.known||routeMap()[routeKey(day)])?'루팅 없음':'미등록');btn.append(b);btn.onclick=()=>{if(!routeBusy)routePick(day);};grid.append(btn);
  }
 }
 window.classOpenRouting=()=>{if(!routeAllowed())return alert('운영진 이상 권한 또는 데이터 로딩 상태를 확인하세요.');const day=classRoutingDayStart(Date.now()),d=new Date(day);routeMonth=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1);$('class-route-dialog').showModal();classRouteTab('boss');routePick(day);};
 window.classRouteMove=n=>{if(!routeAllowed()||routeBusy)return;const d=new Date(routeMonth);routeMonth=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1);routePick(routeMonth);if(routeTab==='zone')routeWeekDraw();};
 window.classRouteSave=async()=>{
  if(!routeAllowed()||routeBusy)return;const day=routeSelected,key=routeKey(day),uid=cloudUser.uid;
- const previous=routeMap()[key]||{};const value={zoneOverride:false,...previous,known:true,bosses:['라세리엔','툴칸','발락헤이즈'].filter(n=>$('route-boss-'+n).checked),laser:$('route-laser').value,tulkan:$('route-tulkan').value,balak:$('route-balak').value};
+ const previous=routeMap()[key]||{};const value={zoneOverride:false,...previous,known:true,bossScheduleV312:true,bosses:['라세리엔','툴칸','발락헤이즈','제누스'].filter(n=>$('route-boss-'+n).checked),laser:$('route-laser').value,tulkan:$('route-tulkan').value,balak:$('route-balak').value,jenus:$('route-jenus').value};
  routeBusy=true;$('route-save').disabled=true;$('route-status').textContent='저장 중...';
  try{await store.doc('guildData/main').update(new firebase.firestore.FieldPath('routingCalendar',key),value);if(cloudUser?.uid===uid&&routeAllowed()){window.__sharedData.routingCalendar={...routeMap(),[key]:value};renderClassRouting(true);routePick(day);$('route-status').textContent='저장 완료';}}
  catch(e){$('route-status').textContent='저장 실패: '+(e.message||e);}
@@ -4642,8 +4675,8 @@ window.classRouteTab=tab=>{if(routeBusy)return;routeTab=tab;$('route-boss-panel'
 function routeWeekDraw(){const body=$('route-week-rows');body.replaceChildren();for(const day of routeMonthWeeks()){const tr=document.createElement('tr'),pair=routeWeekServer(day),key=routeKey(day);const select=(dir,field)=>`<select aria-label="${key} ${dir}시 방향 서버" data-week="${key}" data-direction="${field}"><option value="">미등록</option><option value="2">2서버</option><option value="3">3서버</option></select>`;tr.innerHTML=`<td>${classRoutingDateLabel(day)} ~ ${classRoutingDateLabel(day+routeWeekMs)}<small>22:00 ~ 21:59</small></td><td>${select(12,'at12')}</td><td>${select(3,'at3')}</td>`;tr.querySelector('[data-direction="at12"]').value=pair.at12;tr.querySelector('[data-direction="at3"]').value=pair.at3;body.append(tr);}$('route-week-status').textContent='';}
 window.classRouteWeekSave=async()=>{if(!routeAllowed()||routeBusy)return;const uid=cloudUser.uid,patch={},args=[];for(const row of $('route-week-rows').querySelectorAll('tr')){const a=row.querySelector('[data-direction="at12"]'),b=row.querySelector('[data-direction="at3"]'),key=a.dataset.week,day=Date.parse(key+'T00:00:00Z'),old=routeWeekServer(day),value={at12:routeZoneServer(a.value),at3:routeZoneServer(b.value)};if(value.at12===old.at12&&value.at3===old.at3&&typeof routeWeeklyMap()[key]==='object')continue;if(value.at12===old.at12&&value.at3===old.at3&&!Object.prototype.hasOwnProperty.call(routeWeeklyMap(),key)&&!value.at12&&!value.at3)continue;patch[key]=value;args.push(new firebase.firestore.FieldPath('routingWeeklyZones',key),value);}if(!args.length){$('route-week-status').textContent='변경된 일정 없음';return;}routeBusy=true;$('route-week-save').disabled=true;try{await store.doc('guildData/main').update(...args);if(cloudUser?.uid===uid&&routeAllowed()){window.__sharedData.routingWeeklyZones={...routeWeeklyMap(),...patch};renderClassRouting(true);routeWeekDraw();$('route-week-status').textContent='저장 완료';}}catch(e){$('route-week-status').textContent='저장 실패: '+(e.message||e);}finally{routeBusy=false;$('route-week-save').disabled=false;}};
 
-const classBossDisplay={'40보스': 'Lv.40 레마넌트', '50보스': 'Lv.50 베나토리아', '60보스': 'Lv.60 샤렌나', '70보스': 'Lv.70 칼리브락스', '75보스': 'Lv.75 아르칸다르', '80보스': 'Lv.80 벨카르', '85보스': 'Lv.85 샤바토', '90보스': 'Lv.90 말록', '99보스': 'Lv.99 샤를레', '라세리엔': 'Lv.70 라세리엔', '툴칸': 'Lv.85 툴칸', '발락': 'Lv.100 발락헤이즈', '아스녹시엘': 'Lv.100 아스녹시엘', '카시엘': 'Lv.110 카시엘'};
-const classBossImages={'40보스': './images/boss-40.webp', '50보스': './images/boss-50.webp', '60보스': './images/boss-60.webp', '70보스': './images/boss-70.webp', '75보스': './images/boss-75.webp', '80보스': './images/boss-80.webp', '85보스': './images/boss-85.webp', '90보스': './images/boss-90.webp', '99보스': './images/boss-99.webp', '라세리엔': './images/boss-laserien.webp', '툴칸': './images/boss-tulkan.webp', '발락': './images/boss-balak.webp', '아스녹시엘': './images/boss-asnokxiel.webp', '카시엘': './images/boss-kasiel.webp'};
+const classBossDisplay={'40보스': 'Lv.40 레마넌트', '50보스': 'Lv.50 베나토리아', '60보스': 'Lv.60 샤렌나', '70보스': 'Lv.70 칼리브락스', '75보스': 'Lv.75 아르칸다르', '80보스': 'Lv.80 벨카르', '85보스': 'Lv.85 샤바토', '90보스': 'Lv.90 말록', '99보스': 'Lv.99 샤를레', '라세리엔': 'Lv.70 라세리엔', '툴칸': 'Lv.85 툴칸', '발락': 'Lv.100 발락헤이즈', '아스녹시엘': 'Lv.100 아스녹시엘', '카시엘': 'Lv.110 카시엘',"뒤틀린 레마넌트":"Lv.65 뒤틀린 레마넌트","뒤틀린 베나토리아":"Lv.70 뒤틀린 베나토리아","뒤틀린 샤렌나":"Lv.75 뒤틀린 샤렌나","뒤틀린 칼리브락스":"Lv.80 뒤틀린 칼리브락스","뒤틀린 아르칸다르":"Lv.85 뒤틀린 아르칸다르","뒤틀린 벨카르":"Lv.90 뒤틀린 벨카르","사바토":"Lv.90 사바토","말록":"Lv.95 말록","샤를레":"Lv.99 샤를레","라벤나":"Lv.100 라벤나","바솔로뮤":"Lv.105 바솔로뮤","타론":"Lv.110 타론","라세리엔(신규)":"Lv.75 라세리엔","툴칸(신규)":"Lv.85 툴칸","발락헤이즈":"Lv.100 발락헤이즈","제누스":"Lv.115 제누스","아스녹시엘(신규)":"Lv.100 아스녹시엘","카시엘(신규)":"Lv.110 카시엘"};
+const classBossImages={'40보스': './images/boss-40.webp', '50보스': './images/boss-50.webp', '60보스': './images/boss-60.webp', '70보스': './images/boss-70.webp', '75보스': './images/boss-75.webp', '80보스': './images/boss-80.webp', '85보스': './images/boss-85.webp', '90보스': './images/boss-90.webp', '99보스': './images/boss-99.webp', '라세리엔': './images/boss-laserien.webp', '툴칸': './images/boss-tulkan.webp', '발락': './images/boss-balak.webp', '아스녹시엘': './images/boss-asnokxiel.webp', '카시엘': './images/boss-kasiel.webp',"뒤틀린 레마넌트":"./images/boss-40.webp","뒤틀린 베나토리아":"./images/boss-50.webp","뒤틀린 샤렌나":"./images/boss-60.webp","뒤틀린 칼리브락스":"./images/boss-70.webp","뒤틀린 아르칸다르":"./images/boss-75.webp","뒤틀린 벨카르":"./images/boss-80.webp","사바토":"./images/boss-85.webp","말록":"./images/boss-90.webp","샤를레":"./images/boss-99.webp","라벤나":"./images/boss-ravenna.webp","바솔로뮤":"./images/boss-bartholomew.webp","타론":"./images/boss-taron.webp","라세리엔(신규)":"./images/boss-laserien.webp","툴칸(신규)":"./images/boss-tulkan.webp","발락헤이즈":"./images/boss-balak.webp","제누스":"./images/boss-jenus.webp","아스녹시엘(신규)":"./images/boss-asnokxiel.webp","카시엘(신규)":"./images/boss-kasiel.webp"};
 function formatClassDigitalCountdown(ms){
  const sec=Math.max(0,Math.ceil(ms/1000));
  const hh=String(Math.floor(sec/3600)).padStart(2,'0');
@@ -4666,8 +4699,6 @@ function updateClassBossTimer(){
  if(!classBossTimerLast||now-classBossTimerLast>30000){
   const byName=new Map();
   const defs=(db.bossListDef||[]).slice();
-  if(!defs.some(b=>b.name==='아스녹시엘'))defs.push({name:'아스녹시엘',fixedTime:'21:00',days:['월']});
-  if(!defs.some(b=>b.name==='카시엘'))defs.push({name:'카시엘',fixedTime:'22:00',days:['금']});
   defs.forEach(b=>{
    try{
     let next=bossNextTime(b,now);
@@ -7275,8 +7306,8 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
      }else if(/^\d{2}:\d{2}$/.test(boss.fixedTime||'')){
        const [h,m]=boss.fixedTime.split(':').map(Number);times=[from+(h*60+m)*60000];
      }
-     const unique=new Map();for(const t of times.sort((a,b)=>a-b))if(!unique.has(Math.floor(t/60000)))unique.set(Math.floor(t/60000),t);
-     return [...unique.values()].map(t=>({t,i,boss,periodic,name:boss.name.replace(/^(\d+)보스$/,'$1'),score:Number(db.bossScores?.[boss.name]??1),open:periodic&&bossMaintenanceWindows().some(w=>Math.floor(w.end/60000)===Math.floor(t/60000))}));
+     const unique=new Map();for(const t of times.filter(t=>classBossValidAt(boss,t)).sort((a,b)=>a-b))if(!unique.has(Math.floor(t/60000)))unique.set(Math.floor(t/60000),t);
+     return [...unique.values()].map(t=>({t,i,boss,periodic,name:boss.name.replace(/^(\d+)보스$/,'$1').replace(/\(신규\)$/,''),score:Number(db.bossScores?.[boss.name]??1),open:periodic&&(classBossNew.has(boss.name)&&t===classBossCutoff||bossMaintenanceWindows().some(w=>Math.floor(w.end/60000)===Math.floor(t/60000)))}));
    }).sort((a,b)=>a.t-b.t||a.i-b.i);
  }
  function autoDay(){
@@ -7298,7 +7329,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
      const resets=windows.filter(w=>w.end>=from&&w.end<to);
      const firstReset=resets[0];
      const initial=entries.find(r=>!firstReset||r.t<firstReset.start);
-     const add=(t,open)=>{if(t<from||t>=to||windows.some(w=>t>=w.start&&t<w.end))return;out.push({t,i,boss,periodic:true,name:boss.name.replace(/^(\d+)보스$/,'$1'),score:Number(db.bossScores?.[boss.name]??1),open});};
+     const add=(t,open)=>{if(!classBossValidAt(boss,t)||t<from||t>=to||windows.some(w=>t>=w.start&&t<w.end))return;out.push({t,i,boss,periodic:true,name:boss.name.replace(/^(\d+)보스$/,'$1').replace(/\(신규\)$/,''),score:Number(db.bossScores?.[boss.name]??1),open});};
      const generate=(t,end,open)=>{for(let n=0;n<1000&&t<end&&t<to;n++,t+=cycle)add(t,open&&n===0);};
      if(initial)generate(initial.t,firstReset?firstReset.start:to,initial.open);
      for(let j=0;j<resets.length;j++)generate(resets[j].end,resets[j+1]?.start??to,true);
@@ -7313,7 +7344,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
    const note=document.createElement('div');note.style.cssText='font-size:12px;margin-bottom:6px';note.textContent='출력용 시간만 변경됩니다. 실제 보스 타이머는 그대로 유지됩니다.';target.append(note);
    for(const r of baseRows){const l=document.createElement('label');l.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;font-size:12px';l.append(document.createTextNode(r.name+' · 기본 '+hhmm(r.t)));const input=document.createElement('input');input.type='time';input.value=timeNotes[shown+'|'+r.key]||hhmm(r.t);input.onchange=()=>{if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(input.value)){input.value=hhmm(r.t);delete timeNotes[shown+'|'+r.key];}else if(input.value===hhmm(r.t))delete timeNotes[shown+'|'+r.key];else timeNotes[shown+'|'+r.key]=input.value;applyTimes();draw();};l.append(input);target.append(l);}
  }
- function getRoute(k,name){const r=window.classRoutingAt?.(start(k));return name==='라세리엔'?r?.laser||'':name==='툴칸'?r?.tulkan||'':(name==='발락'||name==='발락헤이즈')?r?.balak||'':'';}
+ function getRoute(k,name){name=name.replace(/\(신규\)$/,"" );const r=window.classRoutingAt?.(start(k));return name==='라세리엔'?r?.laser||'':name==='툴칸'?r?.tulkan||'':(name==='발락'||name==='발락헤이즈')?r?.balak||'':name==='제누스'?r?.jenus||'':'';}
  function draw(){
    const c=$('class-daily-canvas'),w=271,cols=[0,85,184,270],count=Math.max(20,rows.length),ys=[45];
    const heights=[22,24,24,24,24,22,22,22,22,22,22,22,24,22,22];
@@ -7363,7 +7394,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
 <style id="class-route-style">
 #class-route-dialog{width:min(850px,96vw);max-height:92dvh;overflow:auto;background:#fff;color:#222;border:1px solid #d5d5d5;border-radius:14px;padding:18px;margin:auto;box-shadow:0 12px 50px #0004}#class-route-dialog::backdrop{background:#0009}#class-route-dialog button{cursor:pointer}#class-route-dialog .route-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}#class-route-dialog .route-action{background:#252525;color:white;border-radius:7px;padding:8px 14px;font-weight:700}#class-route-dialog .route-action:disabled{opacity:.5}#route-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.route-weekday{text-align:center;font-size:12px;color:#666}.route-cell{border:1px solid #ddd;border-radius:6px;background:#fafafa;text-align:left;padding:6px;min-height:78px;min-width:0;color:#222;overflow:hidden}.route-cell strong,.route-cell small{display:block;overflow-wrap:anywhere}.route-cell small{font-size:11px;line-height:1.35;margin-top:3px}.route-cell.selected{border:2px solid #333;background:#eee}.route-cell.today strong{color:#956b36}#class-route-dialog .route-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#class-route-dialog select,#class-route-dialog input[type=text]{display:block;width:100%;border:1px solid #ccc;background:white;color:#222;border-radius:7px;padding:8px;margin-top:4px}#class-route-dialog .route-checks{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:8px 0}#class-route-dialog input[type=checkbox]{accent-color:#333}#route-status{font-size:12px;color:#555;margin-top:8px}@media(max-width:560px){#class-route-dialog{padding:10px}.route-cell{padding:3px;min-height:68px}.route-cell small{font-size:9px}#route-grid{gap:2px}}
 </style>
-<dialog id="class-route-dialog" aria-label="루팅 및 폭젠 관리"><div class="route-bar"><strong style="font-size:19px">루팅&amp;폭젠</strong><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="route-bar"><button type="button" class="route-action" onclick="classRouteMove(-1)">‹</button><strong id="route-month"></strong><button type="button" class="route-action" onclick="classRouteMove(1)">›</button></div><div class="route-tabs"><button id="route-tab-boss" type="button" onclick="classRouteTab('boss')">보스 루팅</button><button id="route-tab-zone" type="button" onclick="classRouteTab('zone')">폭젠 자리</button></div><div id="route-boss-panel"><div id="route-grid"></div><hr style="margin:14px 0;border-color:#ddd"><strong id="route-date"></strong><div class="route-checks"><label><input type="checkbox" id="route-boss-라세리엔"> 라세리엔</label><label><input type="checkbox" id="route-boss-툴칸"> 툴칸</label><label><input type="checkbox" id="route-boss-발락헤이즈"> 발락헤이즈</label></div><div class="route-fields"><label>라세리엔 서버<select id="route-laser" onchange="document.getElementById('route-boss-라세리엔').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>툴칸 서버<select id="route-tulkan" onchange="document.getElementById('route-boss-툴칸').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>발락헤이즈 서버<select id="route-balak" onchange="document.getElementById('route-boss-발락헤이즈').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label></div><button id="route-save" type="button" class="route-action" style="width:100%" onclick="classRouteSave()">저장</button><div id="route-status" role="status"></div></div><div id="route-week-panel" hidden><p style="font-size:13px;margin:8px 0">매주 일요일 22:00 ~ 다음 일요일 21:59 (한국시간)</p><table class="route-week-table"><thead><tr><th>적용 기간</th><th>12시 방향</th><th>3시 방향</th></tr></thead><tbody id="route-week-rows"></tbody></table><div class="route-bar" style="margin-top:14px"><button type="button" id="route-week-save" class="route-action" onclick="classRouteWeekSave()">저장</button></div><div id="route-week-status" role="status"></div></div></dialog><style>.route-tabs{display:flex;gap:8px;margin-bottom:12px}.route-tabs button{flex:1;border:1px solid #ccc;border-radius:7px;padding:9px;background:#fff;color:#222}.route-tabs button[aria-pressed=true]{background:#252525;color:#fff}.route-week-table{width:100%;border-collapse:collapse;font-size:13px;color:#222}.route-week-table th,.route-week-table td{padding:8px 5px;border-bottom:1px solid #ddd;text-align:left}.route-week-table small{display:block;color:#666}.route-week-table select{min-width:70px}#route-week-status{font-size:12px;color:#555}</style>
+<dialog id="class-route-dialog" aria-label="루팅 및 폭젠 관리"><div class="route-bar"><strong style="font-size:19px">루팅&amp;폭젠</strong><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="route-bar"><button type="button" class="route-action" onclick="classRouteMove(-1)">‹</button><strong id="route-month"></strong><button type="button" class="route-action" onclick="classRouteMove(1)">›</button></div><div class="route-tabs"><button id="route-tab-boss" type="button" onclick="classRouteTab('boss')">보스 루팅</button><button id="route-tab-zone" type="button" onclick="classRouteTab('zone')">폭젠 자리</button></div><div id="route-boss-panel"><div id="route-grid"></div><hr style="margin:14px 0;border-color:#ddd"><strong id="route-date"></strong><div class="route-checks"><label><input type="checkbox" id="route-boss-라세리엔"> 라세리엔</label><label><input type="checkbox" id="route-boss-툴칸"> 툴칸</label><label><input type="checkbox" id="route-boss-발락헤이즈"> 발락헤이즈</label><label><input type="checkbox" id="route-boss-제누스"> 제누스</label></div><div class="route-fields"><label>라세리엔 서버<select id="route-laser" onchange="document.getElementById('route-boss-라세리엔').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>툴칸 서버<select id="route-tulkan" onchange="document.getElementById('route-boss-툴칸').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>발락헤이즈 서버<select id="route-balak" onchange="document.getElementById('route-boss-발락헤이즈').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>제누스 서버<select id="route-jenus" onchange="document.getElementById('route-boss-제누스').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label></div><button id="route-save" type="button" class="route-action" style="width:100%" onclick="classRouteSave()">저장</button><div id="route-status" role="status"></div></div><div id="route-week-panel" hidden><p style="font-size:13px;margin:8px 0">매주 일요일 22:00 ~ 다음 일요일 21:59 (한국시간)</p><table class="route-week-table"><thead><tr><th>적용 기간</th><th>12시 방향</th><th>3시 방향</th></tr></thead><tbody id="route-week-rows"></tbody></table><div class="route-bar" style="margin-top:14px"><button type="button" id="route-week-save" class="route-action" onclick="classRouteWeekSave()">저장</button></div><div id="route-week-status" role="status"></div></div></dialog><style>.route-tabs{display:flex;gap:8px;margin-bottom:12px}.route-tabs button{flex:1;border:1px solid #ccc;border-radius:7px;padding:9px;background:#fff;color:#222}.route-tabs button[aria-pressed=true]{background:#252525;color:#fff}.route-week-table{width:100%;border-collapse:collapse;font-size:13px;color:#222}.route-week-table th,.route-week-table td{padding:8px 5px;border-bottom:1px solid #ddd;text-align:left}.route-week-table small{display:block;color:#666}.route-week-table select{min-width:70px}#route-week-status{font-size:12px;color:#555}</style>
 
 <style>
 #siege-notice-dialog,#siege-notice-editor{width:min(900px,96vw);max-height:90dvh;overflow:auto;margin:auto;padding:22px;border:1px solid #d6c8b8;border-radius:15px;background:#fffaf5;color:#35291f;box-shadow:0 12px 50px #0005}#siege-notice-dialog::backdrop,#siege-notice-editor::backdrop{background:#0009}.siege-notice-heading{font-size:20px;font-weight:800;margin-bottom:15px}.siege-notice-scroll{overflow-x:auto}.siege-notice-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}.siege-notice-table th{background:#b8443b;color:white;font-weight:750}.siege-notice-table th,.siege-notice-table td{border:1px solid #ded8d0;padding:8px 7px;text-align:center}.siege-notice-table td:first-child{white-space:nowrap}.siege-notice-table td:nth-child(2){white-space:nowrap}.siege-notice-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.siege-notice-actions button,#siege-notice-editor td button{border:1px solid #b6b1a9;background:#fff;color:#333;padding:8px 12px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}.siege-notice-actions button.siege-primary{background:#292929;color:white;border-color:#292929}#siege-notice-editor input:not([type=checkbox]),#siege-notice-editor textarea{display:block;width:100%;min-width:65px;background:white;color:#222;border:1px solid #c9c4be;border-radius:6px;padding:7px;font-size:13px}#siege-notice-editor label{display:block;margin:9px 0;font-size:13px}#siege-notice-editor input[type=checkbox]{accent-color:#292929}#siege-editor-status{font-size:12px;margin-top:8px}#siege-notice-admin-button[hidden]{display:none!important}@media(max-width:600px){#siege-notice-dialog,#siege-notice-editor{padding:12px}.siege-notice-table{font-size:11px}.siege-notice-table th,.siege-notice-table td{padding:6px 4px}.siege-notice-table td:nth-child(2){white-space:normal;min-width:92px}#siege-notice-editor .siege-notice-table{min-width:550px}}
@@ -7476,7 +7507,7 @@ function showRewardPopup(item){const dialog=$('class-reward-popup');if(dialog.op
  function sync(){const ok=allowed();trigger.hidden=!ok;trigger.style.display=ok?'inline-flex':'none';if(!ok&&!modal.hidden)close();}
  window.classMemberBossViewSync=sync;
  function members(){const prior=select.value,q=search.value.trim().toLocaleLowerCase();select.replaceChildren(new Option('회원 선택',''));for(const [uid,p] of [...profileDocs.entries()].filter(([uid,p])=>uid!==ADMIN_UID&&p.approved===true&&String(p.nickname||'').toLocaleLowerCase().includes(q)).sort((a,b)=>String(a[1].nickname||'').localeCompare(String(b[1].nickname||''),'ko'))){select.add(new Option(p.nickname||uid,uid));}if([...select.options].some(o=>o.value===prior))select.value=prior;else{request++;body.replaceChildren();info.textContent='회원을 선택하세요.';}}
- async function load(){if(!allowed()||modal.hidden)return close();const uid=select.value,member=profileDocs.get(uid),ticket=++request,week=currentWeekKey();body.replaceChildren();if(!uid||member?.approved!==true||uid===ADMIN_UID){info.textContent='회원을 선택하세요.';return;}info.textContent='서버 기록 조회 중…';try{const snap=await store.doc('bossRecords/'+uid).get({source:'server'});if(ticket!==request||modal.hidden||!allowed())return;if(week!==currentWeekKey()){info.textContent='주차가 변경되었습니다. 다시 조회하세요.';return;}const entries=snap.exists?snap.data().entries||{}:{};const monday=kstDateFromKey(week,12);let total=0,count=0;const seen=new Set();const sections=[];for(let offset=0;offset<7;offset++){const date=new Date(monday.getTime()+offset*86400000),stamp=localDateKey(date);let points=0;const groups=[];for(const boss of db.bossListDef){const slots=getSharedBossOccurrences(boss,date);if(!slots.length)continue;const score=Number(db.bossScores[boss.name]??1);const labels=slots.map(slot=>{const key=`slot_${stamp}_${boss.name}_${slot.label}`;seen.add(key);const checked=entries[key]===true;if(checked){count++;points+=score;}return `<label><span>${escapeHtml(slot.label)}</span><input type="checkbox" disabled ${checked?'checked':''} aria-label="${escapeAttribute(boss.name+' '+slot.label)}"></label>`;});groups.push(`<div class="mbv-group"><span class="mbv-name">${escapeHtml(boss.name)}</span><div class="mbv-slots">${labels.join('')}</div><span class="mbv-points">+${score}점/회</span></div>`);}total+=points;sections.push(`<details ${stamp===localDateKey(new Date())?'open':''}><summary>${daysOfWeek[offset]} (${stamp}) · ${points}점</summary>${groups.join('')||'<div class="mbv-group">출현 일정 없음</div>'}</details>`);}const end=localDateKey(new Date(monday.getTime()+7*86400000));const unmatched=Object.keys(entries).filter(k=>entries[k]===true&&k.startsWith('slot_')&&k.slice(5,15)>=week&&k.slice(5,15)<end&&!seen.has(k));if(unmatched.length)sections.push(`<details open><summary>현재 일정과 일치하지 않는 저장 기록 (${unmatched.length}개)</summary>${unmatched.sort().map(k=>`<div class="mbv-group"><input type="checkbox" checked disabled><span>${escapeHtml(k.slice(5).replaceAll('_',' '))}</span></div>`).join('')}</details>`);body.innerHTML=sections.join('');info.textContent=(member.nickname||'회원')+' · '+weekLabel(week)+' · 일정 기준 '+count+'회 / '+total.toLocaleString()+'점'+(unmatched.length?' · 별도 저장 기록 '+unmatched.length+'개':'');}catch(e){if(ticket===request&&!modal.hidden&&allowed())info.textContent='조회 실패: '+errorText(e);}}
+ async function load(){if(!allowed()||modal.hidden)return close();const uid=select.value,member=profileDocs.get(uid),ticket=++request,week=currentWeekKey();body.replaceChildren();if(!uid||member?.approved!==true||uid===ADMIN_UID){info.textContent='회원을 선택하세요.';return;}info.textContent='서버 기록 조회 중…';try{const snap=await store.doc('bossRecords/'+uid).get({source:'server'});if(ticket!==request||modal.hidden||!allowed())return;if(week!==currentWeekKey()){info.textContent='주차가 변경되었습니다. 다시 조회하세요.';return;}const entries=snap.exists?snap.data().entries||{}:{};const monday=kstDateFromKey(week,12);let total=0,count=0;const seen=new Set();const sections=[];for(let offset=0;offset<7;offset++){const date=new Date(monday.getTime()+offset*86400000),stamp=localDateKey(date);let points=0;const groups=[];for(const boss of db.bossListDef){const slots=getSharedBossOccurrences(boss,date);if(!slots.length)continue;const score=Number(db.bossScores[boss.name]??1);const labels=slots.map(slot=>{const key=`slot_${stamp}_${boss.name}_${slot.label}`;seen.add(key);const checked=entries[key]===true;if(checked){count++;points+=score;}return `<label><span>${escapeHtml(slot.label)}</span><input type="checkbox" disabled ${checked?'checked':''} aria-label="${escapeAttribute(boss.name+' '+slot.label)}"></label>`;});groups.push(`<div class="mbv-group"><span class="mbv-name">${escapeHtml(classBossCheckLabel(boss.name))}</span><div class="mbv-slots">${labels.join('')}</div><span class="mbv-points">${['제누스','아스녹시엘(신규)','카시엘(신규)'].includes(boss.name)&&score===0?'배점 미정':'+'+score+'점/회'}</span></div>`);}total+=points;sections.push(`<details ${stamp===localDateKey(new Date())?'open':''}><summary>${daysOfWeek[offset]} (${stamp}) · ${points}점</summary>${groups.join('')||'<div class="mbv-group">출현 일정 없음</div>'}</details>`);}const end=localDateKey(new Date(monday.getTime()+7*86400000));const unmatched=Object.keys(entries).filter(k=>entries[k]===true&&k.startsWith('slot_')&&k.slice(5,15)>=week&&k.slice(5,15)<end&&!seen.has(k));if(unmatched.length)sections.push(`<details open><summary>현재 일정과 일치하지 않는 저장 기록 (${unmatched.length}개)</summary>${unmatched.sort().map(k=>`<div class="mbv-group"><input type="checkbox" checked disabled><span>${escapeHtml(k.slice(5).replaceAll('_',' '))}</span></div>`).join('')}</details>`);body.innerHTML=sections.join('');info.textContent=(member.nickname||'회원')+' · '+weekLabel(week)+' · 일정 기준 '+count+'회 / '+total.toLocaleString()+'점'+(unmatched.length?' · 별도 저장 기록 '+unmatched.length+'개':'');}catch(e){if(ticket===request&&!modal.hidden&&allowed())info.textContent='조회 실패: '+errorText(e);}}
  trigger.addEventListener('click',()=>{if(!allowed())return;modal.hidden=false;search.value='';members();info.textContent='회원을 선택하세요.';search.focus();});
  search.addEventListener('input',members);select.addEventListener('change',load);$('mbv-refresh').addEventListener('click',load);$('mbv-close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});auth.onAuthStateChanged(()=>{close();sync();});sync();
 })();

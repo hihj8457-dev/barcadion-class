@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261216_V315_MAINTENANCE_SLOTS">
+    <meta name="class-build-id" content="CLASS_BUILD_20261218_V316_DAILY_BOSS_LABELS">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -7295,6 +7295,11 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
  const start=k=>kstDateFromKey(k).getTime();
  const shift=(k,n)=>dayKey(start(k)+n*dayMs);
  const hhmm=t=>new Date(t).toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'});
+ // Display-only aliases; keep the original boss name for scores, routes, and slot keys.
+ function dailyBossLabel(boss){
+   const name=boss.name;
+   return CLASS_BOSS_PATCH.bosses.find(b=>b.name===name)?.alias || name.replace(/^(\d+)보스$/,'$1').replace(/\(신규\)$/,'');
+ }
  function dayRows(k){
    const from=start(k),to=from+dayMs,day=['일','월','화','수','목','금','토'][kstCalendarDate(from).getUTCDay()];
    return (db.bossListDef||[]).flatMap((boss,i)=>{
@@ -7314,7 +7319,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
        const [h,m]=boss.fixedTime.split(':').map(Number);times=[from+(h*60+m)*60000];
      }
      const unique=new Map();for(const t of times.filter(t=>classBossValidAt(boss,t)).sort((a,b)=>a-b))if(!unique.has(Math.floor(t/60000)))unique.set(Math.floor(t/60000),t);
-     return [...unique.values()].map(t=>({t,i,boss,periodic,name:boss.name.replace(/^(\d+)보스$/,'$1').replace(/\(신규\)$/,''),score:Number(db.bossScores?.[boss.name]??1),open:periodic&&(classBossNew.has(boss.name)&&t===classBossCutoff||bossMaintenanceWindows().some(w=>Math.floor(w.end/60000)===Math.floor(t/60000)))}));
+     return [...unique.values()].map(t=>({t,i,boss,periodic,name:dailyBossLabel(boss),score:Number(db.bossScores?.[boss.name]??1),open:periodic&&(classBossNew.has(boss.name)&&t===classBossCutoff||bossMaintenanceWindows().some(w=>Math.floor(w.end/60000)===Math.floor(t/60000)))}));
    }).sort((a,b)=>a.t-b.t||a.i-b.i);
  }
  function autoDay(){
@@ -7336,7 +7341,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
      const resets=windows.filter(w=>w.end>=from&&w.end<to);
      const firstReset=resets[0];
      const initial=entries.find(r=>!firstReset||r.t<firstReset.start);
-     const add=(t,open)=>{if(!classBossValidAt(boss,t)||t<from||t>=to||windows.some(w=>t>=w.start&&t<w.end))return;out.push({t,i,boss,periodic:true,name:boss.name.replace(/^(\d+)보스$/,'$1').replace(/\(신규\)$/,''),score:Number(db.bossScores?.[boss.name]??1),open});};
+     const add=(t,open)=>{if(!classBossValidAt(boss,t)||t<from||t>=to||windows.some(w=>t>=w.start&&t<w.end))return;out.push({t,i,boss,periodic:true,name:dailyBossLabel(boss),score:Number(db.bossScores?.[boss.name]??1),open});};
      const generate=(t,end,open)=>{for(let n=0;n<1000&&t<end&&t<to;n++,t+=cycle)add(t,open&&n===0);};
      if(initial)generate(initial.t,firstReset?firstReset.start:to,initial.open);
      for(let j=0;j<resets.length;j++)generate(resets[j].end,resets[j+1]?.start??to,true);

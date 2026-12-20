@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261218_V316_DAILY_BOSS_LABELS">
+    <meta name="class-build-id" content="CLASS_BUILD_20261221_V317_BOSS_UID_FIX">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1431,6 +1431,39 @@ const subscriptions={
           }
         }
         window.classSyncCloudSections=syncCloudSections;
+        // V317: inactive profiles must never shadow approved members' records.
+        function classBossApprovedProfiles(profiles){
+          return [...profiles].filter(([uid,p])=>p&&p.approved!==false);
+        }
+        function classAssertUniqueMemberNames(users){
+          const seen=new Set(),duplicates=new Set();
+          for(const u of users){
+            const name=String(u.id||'');
+            if(!name)throw Error('닉네임이 없는 회원이 있습니다.');
+            if(seen.has(name))duplicates.add(name);
+            seen.add(name);
+          }
+          if(duplicates.size)throw Error('동일 닉네임의 활성 회원이 중복되어 분배를 중단했습니다: '+[...duplicates].join(', ')+' · 회원 관리에서 확인하세요.');
+        }
+        function classBossRecordsByName(profiles,records,ownUid=null){
+          const groups=new Map();
+          for(const [uid,p] of classBossApprovedProfiles(profiles)){
+            const name=p.nickname||uid;
+            if(!groups.has(name))groups.set(name,[]);
+            groups.get(name).push(uid);
+          }
+          const pairs=[];
+          for(const [name,ids] of groups){
+            const uid=ids.length===1?ids[0]:ids.includes(ownUid)?ownUid:null;
+            if(uid&&records.has(uid))pairs.push([name,clone(records.get(uid)||{})]);
+          }
+          return Object.fromEntries(pairs);
+        }
+        async function classAssertNicknameAvailable(nickname,exceptUid){
+          const result=await store.collection('users').where('nickname','==',nickname).get({source:'server'});
+          if(result.docs.some(d=>d.id!==exceptUid&&d.data().approved!==false))
+            throw Error('이미 승인된 회원이 사용하는 닉네임입니다: '+nickname);
+        }
         function buildCloudView() {
           if (!cloudUser || !profileDocs.has(cloudUser.uid) || profileDocs.get(cloudUser.uid)?.approved===false || !sharedDataLoaded) return;
           const own = profileDocs.get(cloudUser.uid);
@@ -1441,8 +1474,7 @@ const subscriptions={
           ['settings','notice','tiers','bossScores','bossListDef','bossSpawnAnchors','bossSpawnEvents','bossMaintenance','bossSlotOverrides','bossSlotAutoAnchors','guildDiamondsByWeek','participationSystem','activeWeekKey'].forEach(k=>{
             if(shared[k]!==undefined) next[k]=clone(shared[k]);
           });
-          next.bossRecords={};
-          recordDocs.forEach((rec,uid)=>{const nick=profileDocs.get(uid)?.nickname; if(nick) next.bossRecords[nick]=clone(rec);});
+          next.bossRecords=classBossRecordsByName(profileDocs,recordDocs,cloudUser.uid);
           next.items=[...itemDocs].map(([id,d])=>{
             const applicants=[...applicationDocs].filter(([key,v])=>key.startsWith(id+'::') && v===true).map(([key])=>profileDocs.get(key.split('::')[1])?.nickname).filter(Boolean);
             return {...clone(d),id,applicants,applicant:applicants[0]||null};
@@ -1633,13 +1665,13 @@ const subscriptions={
               tx.set(ref,delta,{merge:true});
             }));}
           const oldRec=before.bossRecords||{},newRec=after.bossRecords||{};
-          for(const name of new Set([...Object.keys(oldRec),...Object.keys(newRec)])){
-            if(stable(oldRec[name]||{})===stable(newRec[name]||{}))continue;
-            const uid=after.users.find(u=>u.id===name)?.uid || before.users.find(u=>u.id===name)?.uid;
-            if(!uid)continue;
+          for(const [uid,u] of newUsers){
+            const prior=prevUsers.get(uid);
+            const oldEntries=prior?(oldRec[prior.id]||{}):{}, newEntries=newRec[u.id]||{};
+            if(stable(oldEntries)===stable(newEntries))continue;
+            if(after.users.filter(x=>x.id===u.id).length>1||(prior&&before.users.filter(x=>x.id===prior.id).length>1))
+              throw Error('중복 닉네임의 보스 기록을 변경할 수 없습니다. 회원 관리에서 확인하세요: '+u.id);
             if(uid!==cloudUser.uid && !cloudManager())throw new Error('다른 길드원의 보스 기록은 변경할 수 없습니다.');
-             
-            const oldEntries=oldRec[name]||{}, newEntries=newRec[name]||{};
             const changed=Object.keys(newEntries).filter(key=>stable(oldEntries[key])!==stable(newEntries[key]));
             const removed=Object.keys(oldEntries).filter(key=>!Object.prototype.hasOwnProperty.call(newEntries,key));
             if(changed.length || removed.length){if(!classRegistrationAllowed())throw new Error('등록이 마감되었습니다.'); ops.push(()=>queueBossWrite(uid, async()=>{
@@ -1929,13 +1961,18 @@ const subscriptions={
         }
         function closeMyProfileModal() { document.getElementById('my-profile-modal').classList.add('hidden'); if(isArcadeGuest())return; if(typeof window.classSyncCloudSections==='function')window.classSyncCloudSections(); }
         async function saveMyProfile() {
-            const u=db.users.find(x=>x.uid===cloudUser?.uid); if(!u)return;
+            let u=db.users.find(x=>x.uid===cloudUser?.uid); if(!u)return;
             const nickname=document.getElementById('my-profile-id').value.trim();
             const power=Number(document.getElementById('my-profile-power').value);
             const cls=document.getElementById('my-profile-class').value;
             if(!nickname||nickname.length>30||!Number.isSafeInteger(power)||power<0)return alert('닉네임과 전투력을 확인하세요.');
             if(db.users.some(x=>x.uid!==u.uid&&x.id===nickname))return alert('중복된 닉네임입니다.');
             const old=u.id;
+            if(old!==nickname){
+              try{await classAssertNicknameAvailable(nickname,u.uid);}catch(e){return alert('닉네임 변경 불가: '+errorText(e));}
+              if(!cloudReady||cloudUser?.uid!==u.uid||!db.users.some(x=>x.uid===u.uid&&x.id===old))return alert('회원 정보가 변경되었습니다. 다시 시도하세요.');
+              u=db.users.find(x=>x.uid===cloudUser.uid);
+            }
             if(old!==nickname){
               if(db.bossRecords[old]){db.bossRecords[nickname]=db.bossRecords[old];delete db.bossRecords[old];}
               db.items.forEach(i=>{i.applicants=(i.applicants||[]).map(n=>n===old?nickname:n);});
@@ -3437,7 +3474,7 @@ function renderClassRanking(){
             if(!label.trim())return alert('이름을 입력하세요.');
             a.label=label.trim().slice(0,100);saveDB();renderWeeklyArchives();
         }
-        function weeklyDailyScores(weekKey) {
+        function weeklyDailyScores(weekKey, recordsOverride = db.bossRecords) {
             const monday=kstDateFromKey(weekKey,12);
             const result={};
             if(isNaN(monday.getTime()))return result;
@@ -3451,7 +3488,7 @@ function renderClassRanking(){
                         if(!classBossSlotConfirmedAt(boss,slot.time))return;
                         const key=`slot_${dateKey}_${boss.name}_${slot.label}`;
                         const oldKey=`${short}_${boss.name}_${index}`;
-                        for(const [user,records] of Object.entries(db.bossRecords||{})){
+                        for(const [user,records] of Object.entries(recordsOverride||{})){
                             const checked=records?.[key]===true;                                          
                             if(checked){if(!result[user])result[user]=[0,0,0,0,0,0,0];result[user][offset]+=Number(db.bossScores[boss.name]||0);}
                         }
@@ -3491,11 +3528,8 @@ function renderClassRanking(){
                !optionalCloudLoaded.has('records') || window.classAllBossRecordsReady!==true){
                 display.textContent='계산 중';return;
             }
-            const allRecords={};
-            recordDocs.forEach((entries,uid)=>{
-                const p=profileDocs.get(uid);
-                if(p && p.approved!==false && p.nickname)allRecords[p.nickname]=entries||{};
-            });
+            try{classAssertUniqueMemberNames(db.users);}catch(e){display.textContent='중복 닉네임 확인 필요';return;}
+            const allRecords=classBossRecordsByName(profileDocs,recordDocs,cloudUser?.uid);
             const currentNick=profileDocs.get(cloudUser?.uid)?.nickname;
             if(!currentNick){display.textContent='계산 불가';return;}
             if(bossEditUser===currentNick && bossEditDraft)allRecords[currentNick]=bossEditDraft;
@@ -3520,22 +3554,34 @@ function renderClassRanking(){
             return {total,truncated:Math.floor(total/100)*100,expense,reserve,points,unit,
                 bossPool,warPool,bossDistributed,warDistributed,distributed:bossDistributed+warDistributed+expense};
         }
-        function archiveWeek(weekKey, mode='manual') {
+        function archiveWeek(weekKey, mode='manual', uidRecords=null) {
                                                                              
                                                                                       
             if (!weekKey || !/^\d{4}-\d{2}-\d{2}$/.test(weekKey)) return false;
             db.weeklyArchives = db.weeklyArchives || [];
             if (mode==='auto' && db.weeklyArchives.some(a=>!a.type && a.weekKey===weekKey && a.archiveMode==='auto')) return false;
-            const scores = Object.fromEntries(Object.entries(weeklyScores(weekKey)).sort((a,b)=>a[0].localeCompare(b[0],'ko')));
-            const records = {};
+            classAssertUniqueMemberNames(db.users||[]);
+            const registered=(db.users||[]).filter(u=>u.uid);
+            // Calculate with UID keys; use the unique nickname only for the existing archive display format.
+            const byUid=Object.fromEntries(registered.map(u=>[u.uid,clone((uidRecords||recordDocs).get(u.uid)||{})]));
+            const uidScores=weeklyScores(weekKey,byUid);
+            const uidDaily=weeklyDailyScores(weekKey,byUid);
+            const scores=Object.fromEntries((db.users||[]).map(u=>[u.id,u.uid?(uidScores[u.uid]||0):0]).sort((a,b)=>a[0].localeCompare(b[0],'ko')));
+            const dailyScores=Object.fromEntries((db.users||[]).map(u=>[u.id,u.uid?(uidDaily[u.uid]||[0,0,0,0,0,0,0]):[0,0,0,0,0,0,0]]));
+            const bossMemberUids=Object.fromEntries(registered.map(u=>[u.id,u.uid]));
+            const records = Object.create(null);
             const start = weekKey;
             const next = new Date(kstDateFromKey(weekKey,12).getTime()+7*86400000);
             const end = localDateKey(next);
-            for (const [user, entries] of Object.entries(db.bossRecords)) {
+            for (const {id:user,uid} of registered) {
+                const entries=byUid[uid];
                 const selected = Object.fromEntries(Object.entries(entries || {}).filter(([key]) => key.startsWith('slot_') && key.slice(5,15)>=start && key.slice(5,15)<end && !classBossInvalidTransitionRecord(key)));
                 if (Object.keys(selected).length) records[user] = selected;
             }
-            db.weeklyArchives.push({weekKey, archiveMode:mode, memberOrder:'name-ko', label:weekLabel(weekKey), archivedAt:new Date().toISOString(), scores, dailyScores:weeklyDailyScores(weekKey), records, staffSnapshot:(db.users||[]).filter(u=>(u.uid||u.isGuest)&&classStaffEligible(u)).map(u=>({name:u.id,power:Number(u.power)||0})), diamonds:diamondCalculation(weekKey,scores)});
+            for(const [name,score] of Object.entries(scores)){
+                if(dailyScores[name].reduce((n,v)=>n+v,0)!==score)throw Error('보스 주간/일별 점수 불일치: '+name);
+            }
+            db.weeklyArchives.push({weekKey, archiveMode:mode, memberOrder:'name-ko', label:weekLabel(weekKey), archivedAt:new Date().toISOString(), scores, dailyScores, records:Object.fromEntries(Object.entries(records)), bossMemberUids, staffSnapshot:(db.users||[]).filter(u=>(u.uid||u.isGuest)&&classStaffEligible(u)).map(u=>({name:u.id,power:Number(u.power)||0})), diamonds:diamondCalculation(weekKey,scores)});
             db.weeklyArchives.sort((a,b)=>b.weekKey.localeCompare(a.weekKey));
             return true;
         }
@@ -3638,7 +3684,7 @@ function renderClassRanking(){
           const sharedRef=store.doc('guildData/main');
           const archiveRef=store.doc('guildPrivate/archives');
           const missedRef=(serverOnly||closeWeek)?classArchiveBackupRef(week):null;
-          const memberIds=[...profileDocs.keys()];
+          const memberIds=(await store.collection('users').get({source:'server'})).docs.map(d=>d.id);
           return store.runTransaction(async tx=>{
             if(currentWeekKey()!==week)throw new Error('주차가 변경되어 이전 주차 보관을 중단했습니다.');
             const [sharedSnap,archiveSnap,missedSnap]=await Promise.all([tx.get(sharedRef),tx.get(archiveRef),missedRef?tx.get(missedRef):Promise.resolve(null)]);
@@ -3660,18 +3706,21 @@ function renderClassRanking(){
                 if(shared[k]!==undefined)work[k]=clone(shared[k]);
               });
               work.activeWeekKey=week;work.weeklyArchives=[];
+              const memberSnaps=await Promise.all(memberIds.map(uid=>tx.get(store.doc('users/'+uid))));
+              const liveProfiles=new Map(memberSnaps.filter(s=>s.exists).map(s=>[s.id,s.data()]));
+              const approved=classBossApprovedProfiles(liveProfiles);
+              work.users=approved.map(([uid,p])=>localProfile(p.nickname||uid,uid,p)).concat(work.users.filter(u=>u.isGuest));
+              classAssertUniqueMemberNames(work.users);
+              let uidRecords=null;
               if(needed.includes('boss')){
-                const snaps=await Promise.all(memberIds.map(uid=>tx.get(store.doc('bossRecords/'+uid))));
-                work.bossRecords={};
-                for(let i=0;i<memberIds.length;i++){
-                  const nick=profileDocs.get(memberIds[i])?.nickname;
-                  if(nick)work.bossRecords[nick]=snaps[i].exists?(snaps[i].data().entries||{}):{};
-                }
+                const snaps=await Promise.all(approved.map(([uid])=>tx.get(store.doc('bossRecords/'+uid))));
+                uidRecords=new Map(snaps.map((snap,i)=>[approved[i][0],snap.exists?(snap.data().entries||{}):{}]));
+                work.bossRecords=classBossRecordsByName(liveProfiles,uidRecords);
               }
               const oldDB=db;
               try{
                 db=work;
-                if(needed.includes('boss'))archiveWeek(week,closeWeek?'manual':'auto');
+                if(needed.includes('boss'))archiveWeek(week,closeWeek?'manual':'auto',uidRecords);
                 for(const type of needed.filter(t=>t!=='boss'))work.weeklyArchives.push(createParticipationArchiveSnapshot(type,week));
               }finally{db=oldDB;}
               if(work.weeklyArchives.length!==needed.length)throw new Error('주차 보관 스냅샷 일부 생성 실패');
@@ -3888,7 +3937,8 @@ const closed=classWeekClosed(), canStart=closed;
             if (!isCurrentAdmin()) return;
             if (!confirm('현재 주차 기록을 보관하시겠습니까? 이번 주 기록은 삭제되지 않으며 보관 시점의 스냅샷이 저장됩니다.')) return;
             if(!readyForRollover())return alert('보관용 전체 데이터가 아직 로딩 중입니다. 잠시 후 다시 시도해 주세요.');
-            archiveWeek(currentWeekKey(),'manual'); saveDB(); renderWeeklyArchives();
+            if(bossRecordScope!=='all'||window.classAllBossRecordsReady!==true)return alert('전체 보스 기록을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.');
+            try{archiveWeek(currentWeekKey(),'manual'); saveDB(); renderWeeklyArchives();}catch(e){alert('보관 중단: '+errorText(e));}
         }
         function archiveClassParticipation(type) {
             if (!isCurrentAdmin() || !cloudReady) return alert('관리자 권한과 서버 연결을 확인하세요.');
@@ -4106,7 +4156,7 @@ const closed=classWeekClosed(), canStart=closed;
             function part(r,a,key,amount){if(r&&amount>0)r.parts.push({id:classArchiveIdentity(a),key,amount,paid:a.distributionCompleted?.[key]===true});}
             const [b,w,s]=chosen;
             if(b)for(const [name,score] of Object.entries(b.scores||{})){
-                const r=row(name);if(!r)continue;r.boss=Math.max(0,Number(score)||0);part(r,b,name,Math.floor(r.boss)*Math.max(0,Number(b.diamonds?.unit)||0));
+                const r=row(name,b.bossMemberUids?.[name]);if(!r)continue;r.boss=Math.max(0,Number(score)||0);part(r,b,name,Math.floor(r.boss)*Math.max(0,Number(b.diamonds?.unit)||0));
             }
             for(const a of [w,s].filter(Boolean)){
                 const seen=new Set();for(const e of a.entries||[]){
@@ -4246,8 +4296,7 @@ const kstWeek=calendarWeekKey();
                     renderMembers();
                     renderWeeklyArchives();
                     if(typeof window.classRefreshHome==='function')window.classRefreshHome();
-                    if(document.getElementById('class-war-system'))renderWar();
-                    if(document.getElementById('class-siege-system'))renderSiege();
+                    if(typeof window.classV45Refresh==='function')window.classV45Refresh();
                     classRenderWeekControls();
                     const reg=document.getElementById('boss-reg-modal');
                     if(reg&&!reg.classList.contains('hidden'))loadUserBossRecords(true);
@@ -4305,7 +4354,7 @@ const kstWeek=calendarWeekKey();
             if (!isCurrentAdmin() || !cloudUser) return alert('운영진 이상만 연결할 수 있습니다.');
             const guest = guestDocs.get(guestId);
             if (!guest) return alert('비가입 길드원 정보를 찾을 수 없습니다. 새로고침 후 다시 시도하세요.');
-            const candidates = [...profileDocs].filter(([uid,p]) => p.nickname === guest.nickname);
+            const candidates = classBossApprovedProfiles(profileDocs).filter(([uid,p]) => p.nickname === guest.nickname);
             if (candidates.length !== 1) {
                 return alert(candidates.length ? '같은 닉네임의 가입 계정이 여러 개입니다. 중복 계정을 먼저 확인하세요.' : '동일한 게임 닉네임으로 가입된 회원이 아직 없습니다.');
             }
@@ -7007,9 +7056,11 @@ async function classV144Decide(uid,approved){
  const d=profileDocs.get(uid);if(!d||d.role==='web_admin'||d.approved!==false||d.approvalDecidedAt)return alert('처리할 승인 대기 계정이 없습니다.');
  if(!confirm((d.nickname||uid)+' 님의 가입 신청을 '+(approved?'승인':'거절')+'할까요?'))return;
  try{
+  if(approved)await classAssertNicknameAvailable(d.nickname||uid,uid);
   await store.runTransaction(async tx=>{
    const ref=store.doc('users/'+uid),snap=await tx.get(ref);
    if(!snap.exists||snap.data().approved!==false||snap.data().approvalDecidedAt||snap.data().role==='web_admin')throw new Error('신청 상태가 변경되었습니다.');
+   if(approved&&snap.data().nickname!==d.nickname)throw Error('가입 닉네임이 변경되었습니다. 다시 확인하세요.');
    tx.update(ref,{approved:!!approved,approvalDecidedAt:firebase.firestore.FieldValue.serverTimestamp(),approvalDecidedBy:cloudUser.uid});
   });
                                                      

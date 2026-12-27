@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261227_V326_ICON_EDGE_FIX">
+    <meta name="class-build-id" content="CLASS_BUILD_20261227_V327_FULL_ITEM_HOVER">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1132,7 +1132,20 @@ function classCatalogMatch(item){
  return matches.length===1?{r:matches[0],tail:legacy[3].trim()}:null;
 }
 function classCatalogSearchItem(item,q){const m=classCatalogMatch(item);return String(item.name||'').toLowerCase().includes(q)||!!(m&&classCatalogNorm([m.r.name,m.r.type,m.r.setName||'',m.r.setSkill?.name||'',...classCatalogPowerQueryAliases(m.r),...m.r.stats].join(' ')).includes(classCatalogNorm(q)));}
-function classCatalogNameMarkup(item){const m=classCatalogMatch(item);if(!m)return escapeDistributionText(item.category==='스킬북'?itemDisplayName(item.name).replace(/^스킬북\s*[-–—]?\s*/, ''):itemDisplayName(item.name));return `<span class="class-catalog-trigger" style="color:${itemRarityColor(item)} !important;-webkit-text-fill-color:${itemRarityColor(item)} !important" data-catalog-id="${escapeDistributionText(m.r.id)}" tabindex="0" role="button" aria-label="${escapeDistributionText(m.r.name)} 상세 정보">${escapeDistributionText(m.r.name)}</span>${m.tail?' '+escapeDistributionText(m.tail):''}`;}
+function classCatalogNameMarkup(item,showGrade=false){
+ const m=classCatalogMatch(item);
+ const fallback=item.category==='스킬북'?itemDisplayName(item.name).replace(/^스킬북\s*[-–—]?\s*/, ''):itemDisplayName(item.name);
+ const displayName=escapeDistributionText(m?m.r.name:fallback);
+ const memo=m&&m.tail?' '+escapeDistributionText(m.tail):'';
+ const colorStyle=`color:${itemRarityColor(item)} !important;-webkit-text-fill-color:${itemRarityColor(item)} !important`;
+ const rarityClass=itemRarityClass(item);
+ const grade=item.grade||itemRarity(item.name);
+ const gradeMarkup=showGrade&&grade?`<span class="class-item-grade text-xs font-bold ${rarityClass}" style="${colorStyle}">[${escapeDistributionText(grade)}]</span> `:'';
+ const nameMarkup=showGrade?`<span class="class-item-name font-bold ${rarityClass}" style="${colorStyle}">${displayName}${memo}</span>`:m?`<span style="${colorStyle}">${displayName}</span>${memo}`:displayName;
+ const content=gradeMarkup+nameMarkup;
+ if(!m)return showGrade?`<span class="class-item-label">${content}</span>`:content;
+ return `<span class="class-catalog-trigger${showGrade?' class-item-label':''}" data-catalog-id="${escapeDistributionText(m.r.id)}" tabindex="0" role="button" aria-label="${escapeDistributionText(m.r.name)} 상세 정보">${content}</span>`;
+}
 function classCatalogFormName(id){const input=document.getElementById(id);const f=classCatalogForms.get(id);const category=document.getElementById(id==='new-item-name'?'new-item-cat':'class-v150-category')?.value;const name=category==='스킬북'?input.value.trim().replace(/^스킬북\s*[-–—]?\s*/, ''):input.value.trim();const memo=f?.memo.value.trim();return name+(memo?' '+memo:'');}
 function classCatalogSyncGrade(id,force=false){
  const f=classCatalogForms.get(id);if(!f||!classCatalogItems.length)return null;
@@ -1313,6 +1326,11 @@ document.addEventListener('DOMContentLoaded',classCatalogStart,{once:true});
 #class-catalog-tooltip .class-catalog-icon-frame img,.class-catalog-result .class-catalog-icon-frame img{display:block;position:absolute;left:0;top:0;border:0!important;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;object-fit:fill!important}
 #class-catalog-tooltip .class-icon-crop-indoh img,.class-catalog-result .class-icon-crop-indoh img{width:104.35%!important;height:103.90%!important}
 #class-catalog-tooltip .class-icon-crop-precision img,.class-catalog-result .class-icon-crop-precision img{width:109.10%!important;height:100%!important}
+</style>
+<style id="class-v327-full-item-hover">
+/* A single focus/hover region for grade, canonical name and attached memo, not the price or action buttons. */
+#item-market-list .class-item-label{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#item-market-list .class-item-label .class-item-grade{margin-right:5px;white-space:nowrap}
 </style>
 <script>        const DEFAULT_DB = {
             users: [],
@@ -2810,8 +2828,7 @@ function renderClassRanking(){
                             <div class="class-item-line">
                                 <div class="class-item-details">
                                     <span class="class-item-category text-amber-400 px-1.5 py-0.5 rounded text-xs">${escapeDistributionText(item.category)}</span>
-                                    ${item.grade || itemRarity(item.name) ? `<span class="class-item-grade text-xs font-bold ${itemRarityClass(item)}" style="color:${itemRarityColor(item)} !important;-webkit-text-fill-color:${itemRarityColor(item)} !important">[${escapeDistributionText(item.grade || itemRarity(item.name))}]</span>` : ''}
-                                    <span class="class-item-name font-bold ${itemRarityClass(item)}" style="color:${itemRarityColor(item)} !important;-webkit-text-fill-color:${itemRarityColor(item)} !important">${classCatalogNameMarkup(item)}</span>
+                                    ${classCatalogNameMarkup(item,true)}
                                     <span class="class-item-price">기준가: ${Number(item.price || 0).toLocaleString()} 다이아</span>
                                 </div>
                                 <span class="class-item-action">${adminBtn}${item.distributed ? '' : btnHtml}</span>

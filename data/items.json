@@ -7703,5 +7703,1045 @@
     "stats": [
       "최대 HP 9,079"
     ]
+  },
+  {
+    "id": "aux_001",
+    "name": "오르카일 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_001.webp",
+    "stats": [
+      "원거리 공격력 189",
+      "원거리 명중 82"
+    ],
+    "source": "20261227-01",
+    "row": 1
+  },
+  {
+    "id": "aux_002",
+    "name": "플라메른 화살통",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_002.webp",
+    "stats": [
+      "원거리 공격력 702",
+      "원거리 명중 225"
+    ],
+    "source": "20261227-01",
+    "row": 4
+  },
+  {
+    "id": "aux_003",
+    "name": "심판의 추적 화살통",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_003.webp",
+    "stats": [
+      "원거리 공격력 653",
+      "원거리 명중 212"
+    ],
+    "source": "20261227-01",
+    "row": 5,
+    "uniqueEffect": "원거리 공격력 30, 원거리 피해 감소 무시 7",
+    "isUnique": true
+  },
+  {
+    "id": "aux_004",
+    "name": "테네브렌 화살통",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_004.webp",
+    "stats": [
+      "원거리 공격력 603",
+      "원거리 명중 200"
+    ],
+    "source": "20261227-01",
+    "row": 6
+  },
+  {
+    "id": "aux_005",
+    "name": "공훈의 월계 화살통",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_005.webp",
+    "stats": [
+      "원거리 공격력 554",
+      "원거리 명중 187"
+    ],
+    "source": "20261227-01",
+    "row": 7
+  },
+  {
+    "id": "aux_006",
+    "name": "선봉의 휘장 화살통",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_006.webp",
+    "stats": [
+      "원거리 공격력 505",
+      "원거리 명중 174"
+    ],
+    "source": "20261227-01",
+    "row": 8
+  },
+  {
+    "id": "aux_007",
+    "name": "출정의 기치 화살통",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_007.webp",
+    "stats": [
+      "원거리 공격력 456",
+      "원거리 명중 161"
+    ],
+    "source": "20261227-02",
+    "row": 1
+  },
+  {
+    "id": "aux_008",
+    "name": "아를레켄 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_008.webp",
+    "stats": [
+      "원거리 공격력 410",
+      "원거리 명중 133"
+    ],
+    "source": "20261227-04",
+    "row": 4
+  },
+  {
+    "id": "aux_009",
+    "name": "서약의 맹공 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_009.webp",
+    "stats": [
+      "원거리 공격력 400",
+      "원거리 명중 131"
+    ],
+    "source": "20261227-04",
+    "row": 5,
+    "uniqueName": "관통의 화살비",
+    "uniqueEffect": "공격 적중 시 10% 확률로 7초 동안 대상의 원거리 피해 감소 -10 (쿨타임 30초)",
+    "isUnique": true
+  },
+  {
+    "id": "aux_010",
+    "name": "맹세의 울림 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_010.webp",
+    "stats": [
+      "원거리 공격력 379",
+      "원거리 명중 131"
+    ],
+    "source": "20261227-04",
+    "row": 6,
+    "uniqueName": "추적의 메아리",
+    "uniqueEffect": "공격 적중 시 10% 확률로 7초 동안 대상의 원거리 회피 -40 (쿨타임 30초)",
+    "isUnique": true
+  },
+  {
+    "id": "aux_011",
+    "name": "맹금 찬탈자 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_011.webp",
+    "stats": [
+      "원거리 공격력 358",
+      "원거리 명중 126"
+    ],
+    "source": "20261227-04",
+    "row": 7
+  },
+  {
+    "id": "aux_012",
+    "name": "불굴의 진군 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_012.webp",
+    "stats": [
+      "원거리 공격력 337",
+      "원거리 명중 120"
+    ],
+    "source": "20261227-04",
+    "row": 8
+  },
+  {
+    "id": "aux_013",
+    "name": "신념의 수호 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_013.webp",
+    "stats": [
+      "원거리 공격력 316",
+      "원거리 명중 115"
+    ],
+    "source": "20261227-05",
+    "row": 1
+  },
+  {
+    "id": "aux_014",
+    "name": "결의의 방벽 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_014.webp",
+    "stats": [
+      "원거리 공격력 295",
+      "원거리 명중 110"
+    ],
+    "source": "20261227-05",
+    "row": 2
+  },
+  {
+    "id": "aux_015",
+    "name": "의지의 표식 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_015.webp",
+    "stats": [
+      "원거리 공격력 274",
+      "원거리 명중 104"
+    ],
+    "source": "20261227-05",
+    "row": 3
+  },
+  {
+    "id": "aux_016",
+    "name": "각오의 증명 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_016.webp",
+    "stats": [
+      "원거리 공격력 252",
+      "원거리 명중 99"
+    ],
+    "source": "20261227-05",
+    "row": 4
+  },
+  {
+    "id": "aux_017",
+    "name": "단련의 결실 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_017.webp",
+    "stats": [
+      "원거리 공격력 231",
+      "원거리 명중 93"
+    ],
+    "source": "20261227-05",
+    "row": 5
+  },
+  {
+    "id": "aux_018",
+    "name": "여명의 결단 화살통",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "화살통",
+    "icon": "assets/items/aux_018.webp",
+    "stats": [
+      "원거리 공격력 211",
+      "원거리 명중 88"
+    ],
+    "source": "20261227-05",
+    "row": 6
+  },
+  {
+    "id": "aux_019",
+    "name": "오르카일 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_019.webp",
+    "stats": [
+      "근거리 공격력 199",
+      "근거리 명중 82"
+    ],
+    "source": "20261227-01",
+    "row": 2
+  },
+  {
+    "id": "aux_020",
+    "name": "플라메른 견갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_020.webp",
+    "stats": [
+      "근거리 공격력 737",
+      "근거리 명중 225"
+    ],
+    "source": "20261227-02",
+    "row": 2
+  },
+  {
+    "id": "aux_021",
+    "name": "심판의 집행 견갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_021.webp",
+    "stats": [
+      "근거리 공격력 685",
+      "근거리 명중 212"
+    ],
+    "source": "20261227-02",
+    "row": 3,
+    "uniqueEffect": "근거리 공격력 30, 근거리 피해 감소 무시 7",
+    "isUnique": true
+  },
+  {
+    "id": "aux_022",
+    "name": "테네브렌 견갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_022.webp",
+    "stats": [
+      "근거리 공격력 634",
+      "근거리 명중 200"
+    ],
+    "source": "20261227-02",
+    "row": 4
+  },
+  {
+    "id": "aux_023",
+    "name": "공훈의 월계 견갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_023.webp",
+    "stats": [
+      "근거리 공격력 582",
+      "근거리 명중 187"
+    ],
+    "source": "20261227-02",
+    "row": 5
+  },
+  {
+    "id": "aux_024",
+    "name": "선봉의 휘장 견갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_024.webp",
+    "stats": [
+      "근거리 공격력 531",
+      "근거리 명중 174"
+    ],
+    "source": "20261227-02",
+    "row": 6
+  },
+  {
+    "id": "aux_025",
+    "name": "출정의 기치 견갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_025.webp",
+    "stats": [
+      "근거리 공격력 479",
+      "근거리 명중 161"
+    ],
+    "source": "20261227-02",
+    "row": 7
+  },
+  {
+    "id": "aux_026",
+    "name": "아를레켄 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_026.webp",
+    "stats": [
+      "근거리 공격력 431",
+      "근거리 명중 133"
+    ],
+    "source": "20261227-05",
+    "row": 7
+  },
+  {
+    "id": "aux_027",
+    "name": "서약의 인장 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_027.webp",
+    "stats": [
+      "근거리 공격력 420",
+      "근거리 명중 131"
+    ],
+    "source": "20261227-05",
+    "row": 8,
+    "uniqueName": "파쇄의 인장",
+    "uniqueEffect": "공격 적중 시 10% 확률로 7초 동안 대상의 근거리 피해 감소 -10 (쿨타임 30초)",
+    "isUnique": true
+  },
+  {
+    "id": "aux_028",
+    "name": "맹세의 그늘 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_028.webp",
+    "stats": [
+      "근거리 공격력 398",
+      "근거리 명중 131"
+    ],
+    "source": "20261227-06",
+    "row": 2,
+    "uniqueName": "그늘의 족쇄",
+    "uniqueEffect": "공격 적중 시 10% 확률로 7초 동안 대상의 근거리 회피 -40 (쿨타임 30초)",
+    "isUnique": true
+  },
+  {
+    "id": "aux_029",
+    "name": "잔혹하고 신성한 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_029.webp",
+    "stats": [
+      "근거리 공격력 376",
+      "근거리 명중 126"
+    ],
+    "source": "20261227-06",
+    "row": 3
+  },
+  {
+    "id": "aux_030",
+    "name": "불굴의 진군 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_030.webp",
+    "stats": [
+      "근거리 공격력 353",
+      "근거리 명중 120"
+    ],
+    "source": "20261227-06",
+    "row": 4
+  },
+  {
+    "id": "aux_031",
+    "name": "신념의 수호 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_031.webp",
+    "stats": [
+      "근거리 공격력 332",
+      "근거리 명중 115"
+    ],
+    "source": "20261227-06",
+    "row": 5
+  },
+  {
+    "id": "aux_032",
+    "name": "결의의 방벽 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_032.webp",
+    "stats": [
+      "근거리 공격력 310",
+      "근거리 명중 110"
+    ],
+    "source": "20261227-06",
+    "row": 6
+  },
+  {
+    "id": "aux_033",
+    "name": "의지의 표식 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_033.webp",
+    "stats": [
+      "근거리 공격력 287",
+      "근거리 명중 104"
+    ],
+    "source": "20261227-06",
+    "row": 7
+  },
+  {
+    "id": "aux_034",
+    "name": "각오의 증명 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_034.webp",
+    "stats": [
+      "근거리 공격력 265",
+      "근거리 명중 99"
+    ],
+    "source": "20261227-06",
+    "row": 8
+  },
+  {
+    "id": "aux_035",
+    "name": "단련의 결실 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_035.webp",
+    "stats": [
+      "근거리 공격력 243",
+      "근거리 명중 93"
+    ],
+    "source": "20261227-07",
+    "row": 1
+  },
+  {
+    "id": "aux_036",
+    "name": "여명의 결단 견갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "견갑",
+    "icon": "assets/items/aux_036.webp",
+    "stats": [
+      "근거리 공격력 221",
+      "근거리 명중 88"
+    ],
+    "source": "20261227-07",
+    "row": 2
+  },
+  {
+    "id": "aux_037",
+    "name": "오르카일 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_037.webp",
+    "stats": [
+      "마법 공격력 199",
+      "마법 명중 82"
+    ],
+    "source": "20261227-01",
+    "row": 3
+  },
+  {
+    "id": "aux_038",
+    "name": "플라메른 마도서",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_038.webp",
+    "stats": [
+      "마법 공격력 738",
+      "마법 명중 225"
+    ],
+    "source": "20261227-02",
+    "row": 8
+  },
+  {
+    "id": "aux_039",
+    "name": "심판의 진실 마도서",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_039.webp",
+    "stats": [
+      "마법 공격력 686",
+      "마법 명중 212"
+    ],
+    "source": "20261227-03",
+    "row": 1,
+    "uniqueEffect": "마법 공격력 30, 마법 피해 감소 무시 7",
+    "isUnique": true
+  },
+  {
+    "id": "aux_040",
+    "name": "테네브렌 마도서",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_040.webp",
+    "stats": [
+      "마법 공격력 635",
+      "마법 명중 200"
+    ],
+    "source": "20261227-03",
+    "row": 2
+  },
+  {
+    "id": "aux_041",
+    "name": "공훈의 월계 마도서",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_041.webp",
+    "stats": [
+      "마법 공격력 583",
+      "마법 명중 187"
+    ],
+    "source": "20261227-03",
+    "row": 3
+  },
+  {
+    "id": "aux_042",
+    "name": "선봉의 휘장 마도서",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_042.webp",
+    "stats": [
+      "마법 공격력 531",
+      "마법 명중 174"
+    ],
+    "source": "20261227-03",
+    "row": 4
+  },
+  {
+    "id": "aux_043",
+    "name": "출정의 기치 마도서",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_043.webp",
+    "stats": [
+      "마법 공격력 480",
+      "마법 명중 161"
+    ],
+    "source": "20261227-03",
+    "row": 5
+  },
+  {
+    "id": "aux_044",
+    "name": "아를레켄 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_044.webp",
+    "stats": [
+      "마법 공격력 432",
+      "마법 명중 133"
+    ],
+    "source": "20261227-07",
+    "row": 3
+  },
+  {
+    "id": "aux_045",
+    "name": "서약의 서리 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_045.webp",
+    "stats": [
+      "마법 공격력 420",
+      "마법 명중 131"
+    ],
+    "source": "20261227-07",
+    "row": 4,
+    "uniqueName": "서리 균열",
+    "uniqueEffect": "공격 적중 시 10% 확률로 7초 동안 대상의 마법 피해 감소 -10 (쿨타임 30초)",
+    "isUnique": true
+  },
+  {
+    "id": "aux_046",
+    "name": "맹세의 봉인 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_046.webp",
+    "stats": [
+      "마법 공격력 398",
+      "마법 명중 131"
+    ],
+    "source": "20261227-07",
+    "row": 5,
+    "uniqueName": "결박의 문장",
+    "uniqueEffect": "공격 적중 시 10% 확률로 7초 동안 대상의 마법 회피 -40 (쿨타임 30초)",
+    "isUnique": true
+  },
+  {
+    "id": "aux_047",
+    "name": "심연과 타락의 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_047.webp",
+    "stats": [
+      "마법 공격력 376",
+      "마법 명중 126"
+    ],
+    "source": "20261227-07",
+    "row": 6
+  },
+  {
+    "id": "aux_048",
+    "name": "불굴의 진군 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_048.webp",
+    "stats": [
+      "마법 공격력 354",
+      "마법 명중 120"
+    ],
+    "source": "20261227-07",
+    "row": 7
+  },
+  {
+    "id": "aux_049",
+    "name": "신념의 수호 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_049.webp",
+    "stats": [
+      "마법 공격력 332",
+      "마법 명중 115"
+    ],
+    "source": "20261227-07",
+    "row": 8
+  },
+  {
+    "id": "aux_050",
+    "name": "결의의 방벽 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_050.webp",
+    "stats": [
+      "마법 공격력 310",
+      "마법 명중 110"
+    ],
+    "source": "20261227-08",
+    "row": 1
+  },
+  {
+    "id": "aux_051",
+    "name": "의지의 표식 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_051.webp",
+    "stats": [
+      "마법 공격력 288",
+      "마법 명중 104"
+    ],
+    "source": "20261227-08",
+    "row": 2
+  },
+  {
+    "id": "aux_052",
+    "name": "각오의 증명 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_052.webp",
+    "stats": [
+      "마법 공격력 266",
+      "마법 명중 99"
+    ],
+    "source": "20261227-08",
+    "row": 3
+  },
+  {
+    "id": "aux_053",
+    "name": "단련의 결실 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_053.webp",
+    "stats": [
+      "마법 공격력 243",
+      "마법 명중 93"
+    ],
+    "source": "20261227-08",
+    "row": 4
+  },
+  {
+    "id": "aux_054",
+    "name": "여명의 결단 마도서",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "마도서",
+    "icon": "assets/items/aux_054.webp",
+    "stats": [
+      "마법 공격력 221",
+      "마법 명중 88"
+    ],
+    "source": "20261227-08",
+    "row": 5
+  },
+  {
+    "id": "aux_055",
+    "name": "오르카일 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_055.webp",
+    "stats": [
+      "근거리 공격력 204",
+      "근거리 명중 82"
+    ],
+    "source": "20261227-10",
+    "row": 1
+  },
+  {
+    "id": "aux_056",
+    "name": "플라메른 완갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_056.webp",
+    "stats": [
+      "근거리 공격력 756",
+      "근거리 명중 225"
+    ],
+    "source": "20261227-03",
+    "row": 6
+  },
+  {
+    "id": "aux_057",
+    "name": "심판의 응보 완갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_057.webp",
+    "stats": [
+      "근거리 공격력 703",
+      "근거리 명중 212"
+    ],
+    "source": "20261227-03",
+    "row": 7,
+    "uniqueEffect": "근거리 공격력 30, 근거리 피해 감소 무시 7",
+    "isUnique": true
+  },
+  {
+    "id": "aux_058",
+    "name": "테네브렌 완갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_058.webp",
+    "stats": [
+      "근거리 공격력 650",
+      "근거리 명중 200"
+    ],
+    "source": "20261227-03",
+    "row": 8
+  },
+  {
+    "id": "aux_059",
+    "name": "공훈의 월계 완갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_059.webp",
+    "stats": [
+      "근거리 공격력 597",
+      "근거리 명중 187"
+    ],
+    "source": "20261227-04",
+    "row": 1
+  },
+  {
+    "id": "aux_060",
+    "name": "선봉의 휘장 완갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_060.webp",
+    "stats": [
+      "근거리 공격력 545",
+      "근거리 명중 174"
+    ],
+    "source": "20261227-04",
+    "row": 2
+  },
+  {
+    "id": "aux_061",
+    "name": "출정의 기치 완갑",
+    "grade": "전설",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_061.webp",
+    "stats": [
+      "근거리 공격력 491",
+      "근거리 명중 161"
+    ],
+    "source": "20261227-04",
+    "row": 3
+  },
+  {
+    "id": "aux_062",
+    "name": "아를레켄 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_062.webp",
+    "stats": [
+      "근거리 공격력 442",
+      "근거리 명중 133"
+    ],
+    "source": "20261227-08",
+    "row": 6
+  },
+  {
+    "id": "aux_063",
+    "name": "서약의 잔광 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_063.webp",
+    "stats": [
+      "근거리 공격력 431",
+      "근거리 명중 131"
+    ],
+    "source": "20261227-08",
+    "row": 7,
+    "uniqueName": "절명의 잔광",
+    "uniqueEffect": "공격 적중 시 10% 확률로 7초 동안 대상의 근거리 피해 감소 -10 (쿨타임 30초)",
+    "isUnique": true
+  },
+  {
+    "id": "aux_064",
+    "name": "맹세의 각인 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_064.webp",
+    "stats": [
+      "근거리 공격력 408",
+      "근거리 명중 131"
+    ],
+    "source": "20261227-08",
+    "row": 8,
+    "uniqueName": "사냥의 낙인",
+    "uniqueEffect": "공격 적중 시 10% 확률로 7초 동안 대상의 근거리 회피 -40 (쿨타임 30초)",
+    "isUnique": true
+  },
+  {
+    "id": "aux_065",
+    "name": "끝없이 되돌아온 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_065.webp",
+    "stats": [
+      "근거리 공격력 386",
+      "근거리 명중 126"
+    ],
+    "source": "20261227-09",
+    "row": 1
+  },
+  {
+    "id": "aux_066",
+    "name": "불굴의 진군 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_066.webp",
+    "stats": [
+      "근거리 공격력 363",
+      "근거리 명중 120"
+    ],
+    "source": "20261227-09",
+    "row": 2
+  },
+  {
+    "id": "aux_067",
+    "name": "신념의 수호 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_067.webp",
+    "stats": [
+      "근거리 공격력 340",
+      "근거리 명중 115"
+    ],
+    "source": "20261227-09",
+    "row": 3
+  },
+  {
+    "id": "aux_068",
+    "name": "결의의 방벽 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_068.webp",
+    "stats": [
+      "근거리 공격력 318",
+      "근거리 명중 110"
+    ],
+    "source": "20261227-09",
+    "row": 4
+  },
+  {
+    "id": "aux_069",
+    "name": "의지의 표식 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_069.webp",
+    "stats": [
+      "근거리 공격력 295",
+      "근거리 명중 104"
+    ],
+    "source": "20261227-09",
+    "row": 5
+  },
+  {
+    "id": "aux_070",
+    "name": "각오의 증명 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_070.webp",
+    "stats": [
+      "근거리 공격력 272",
+      "근거리 명중 99"
+    ],
+    "source": "20261227-09",
+    "row": 6
+  },
+  {
+    "id": "aux_071",
+    "name": "단련의 결실 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_071.webp",
+    "stats": [
+      "근거리 공격력 249",
+      "근거리 명중 93"
+    ],
+    "source": "20261227-09",
+    "row": 7
+  },
+  {
+    "id": "aux_072",
+    "name": "여명의 결단 완갑",
+    "grade": "영웅",
+    "category": "보조장비",
+    "type": "완갑",
+    "icon": "assets/items/aux_072.webp",
+    "stats": [
+      "근거리 공격력 227",
+      "근거리 명중 88"
+    ],
+    "source": "20261227-09",
+    "row": 8
   }
 ]

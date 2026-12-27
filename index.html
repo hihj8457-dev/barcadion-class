@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261221_V317_BOSS_UID_FIX">
+    <meta name="class-build-id" content="CLASS_BUILD_20261227_V318_AUX_EQUIPMENT">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1097,7 +1097,7 @@ function classCatalogMatch(item){
  const key=clean(raw);const exactSkill=pool.filter(r=>clean(r.skill||r.name)===key);if(exactSkill.length===1)return {r:exactSkill[0],tail:''};
  const memoMatch=raw.match(/^(.*?)\s*(\(.*)$/);if(memoMatch){const found=pool.filter(r=>clean(r.skill||r.name)===clean(memoMatch[1]));if(found.length===1)return {r:found[0],tail:memoMatch[2]};}
  }
- const legacy=raw.match(/^(?:영웅\s*)?(한손검|대검|쌍단검|카타나|석궁|활|지팡이|마법구|투구|상의|하의|장갑|신발|망토)\s*-?\s*(?:공격력|방어력|공|방|명중|이속)\s*(\d+(?:\.\d+)?%?)(?![\d.])\s*(.*)$/);
+ const legacy=raw.match(/^(?:영웅\s*)?(한손검|대검|쌍단검|카타나|석궁|활|지팡이|마법구|투구|상의|하의|장갑|신발|망토|화살통|견갑|마도서|완갑)\s*-?\s*(?:공격력|방어력|공|방|명중|이속)\s*(\d+(?:\.\d+)?%?)(?![\d.])\s*(.*)$/);
  if(!legacy||grade!=='영웅'&&!raw.startsWith('영웅'))return null;
  const matches=pool.filter(r=>r.type===legacy[1]&&classCatalogValue(r).replace('%','')===legacy[2].replace('%',''));
  return matches.length===1?{r:matches[0],tail:legacy[3].trim()}:null;
@@ -1110,7 +1110,7 @@ function classCatalogPrepareEdit(item){const f=classCatalogForms.get('class-v150
 function classCatalogMatches(q){
  const query=classCatalogNorm(q).replace(/[-–—]/g,'').replace(/^스킬북(?=.)/,'');if(!query)return [];
  const tokens=String(q||'').trim().split(/\s+/).filter(Boolean).map(classCatalogNorm).filter(t=>!/^[-–—]$/.test(t));
- const ranked=[];for(const r of classCatalogItems){const name=classCatalogNorm(r.name).replace(/[-–—]/g,'');const short=classCatalogNorm(r.skill||r.name).replace(/[-–—]/g,'');const hay=classCatalogNorm([r.name,r.type,r.grade,r.job||'',...r.stats,'공'+classCatalogValue(r),'방'+classCatalogValue(r),'이속'+classCatalogValue(r)].join(' ')).replace(/[-–—]/g,'');
+ const ranked=[];for(const r of classCatalogItems){const name=classCatalogNorm(r.name).replace(/[-–—]/g,'');const short=classCatalogNorm(r.skill||r.name).replace(/[-–—]/g,'');const hay=classCatalogNorm([r.name,r.type,r.grade,r.category,r.job||'',...r.stats,'공'+classCatalogValue(r),'방'+classCatalogValue(r),'이속'+classCatalogValue(r)].join(' ')).replace(/[-–—]/g,'');
  const rank=short===query||name===query?0:short.startsWith(query)?1:short.includes(query)||name.includes(query)?2:tokens.length&&tokens.every(t=>hay.includes(t))?3:99;if(rank<99)ranked.push({r,rank});}
  return ranked.sort((a,b)=>a.rank-b.rank).map(x=>x.r);
 }
@@ -1141,7 +1141,7 @@ function classCatalogStart(){
  document.addEventListener('focusin',e=>{const el=trigger(e);if(el&&el.matches(':focus-visible')&&active!==el)open(el);});
  document.addEventListener('focusout',e=>{const el=trigger(e);if(el&&el===active&&el.matches(':focus-visible'))close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&trigger(e)){e.preventDefault();open(trigger(e));}});window.addEventListener('scroll',close,true);window.addEventListener('resize',close);
- fetch('./data/items.json?v=204',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(rows=>{if(!Array.isArray(rows))throw Error('catalog format');classCatalogItems=rows.filter(r=>r.name&&Array.isArray(r.stats)&&r.icon);classCatalogByName=new Map(classCatalogItems.map(r=>[r.name,r]));for(const f of classCatalogForms.values()){if(f.input===document.activeElement&&f.input.value.trim())f.refresh();}if(typeof renderItems==='function'&&typeof db!=='undefined'&&Array.isArray(db.items))renderItems();}).catch(()=>{classCatalogLoadError=true;});
+ fetch('./data/items.json?v=318',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(rows=>{if(!Array.isArray(rows))throw Error('catalog format');classCatalogItems=rows.filter(r=>r.name&&Array.isArray(r.stats)&&r.icon);classCatalogByName=new Map(classCatalogItems.map(r=>[r.name,r]));for(const f of classCatalogForms.values()){if(f.input===document.activeElement&&f.input.value.trim())f.refresh();}if(typeof renderItems==='function'&&typeof db!=='undefined'&&Array.isArray(db.items))renderItems();}).catch(()=>{classCatalogLoadError=true;});
 }
 document.addEventListener('DOMContentLoaded',classCatalogStart,{once:true});
 </script>

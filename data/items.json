@@ -5209,7 +5209,15 @@
     "tooltip": "assets/skills/sorceress_01.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_01_icon.webp"
+    "icon": "assets/skills/sorceress_01_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 4% 확률로 100% 추가 피해"
+      ],
+      "cooldown": "1초"
+    }
   },
   {
     "id": "sorceress_02",
@@ -5221,7 +5229,17 @@
     "tooltip": "assets/skills/sorceress_02.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_02_icon.webp"
+    "icon": "assets/skills/sorceress_02_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "공격 적중 시 일정 시간 동안 자신의 능력치가 증가합니다.",
+      "details": [
+        "발동 시 10초 동안 자신의 능력치 증가",
+        "마법 공격력 60",
+        "마법 명중 40"
+      ],
+      "cooldown": "30초"
+    }
   },
   {
     "id": "sorceress_03",
@@ -5233,7 +5251,14 @@
     "tooltip": "assets/skills/sorceress_03.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_03_icon.webp"
+    "icon": "assets/skills/sorceress_03_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 속박 적중이 증가합니다.",
+      "details": [
+        "속박 적중 5%"
+      ]
+    }
   },
   {
     "id": "sorceress_04",
@@ -5245,7 +5270,15 @@
     "tooltip": "assets/skills/sorceress_04.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_04_icon.webp"
+    "icon": "assets/skills/sorceress_04_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 5% 확률로 130% 추가 피해"
+      ],
+      "cooldown": "1초"
+    }
   },
   {
     "id": "sorceress_05",
@@ -5257,7 +5290,15 @@
     "tooltip": "assets/skills/sorceress_05.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_05_icon.webp"
+    "icon": "assets/skills/sorceress_05_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 침묵 저항, 속박 대상 피해 증폭이 증가합니다.",
+      "details": [
+        "침묵 저항 8%",
+        "속박 대상 피해 증폭 4.5%"
+      ]
+    }
   },
   {
     "id": "sorceress_06",
@@ -5269,7 +5310,15 @@
     "tooltip": "assets/skills/sorceress_06.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_06_icon.webp"
+    "icon": "assets/skills/sorceress_06_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 마법 피해 증폭, PvE 피해 감소 무시가 증가합니다.",
+      "details": [
+        "마법 피해 증폭 0.8%",
+        "PvE 피해 감소 무시 40"
+      ]
+    }
   },
   {
     "id": "sorceress_07",
@@ -5281,7 +5330,16 @@
     "tooltip": "assets/skills/sorceress_07.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_07_icon.webp"
+    "icon": "assets/skills/sorceress_07_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 마법 공격력, 마법 피해 감소 무시, 마법 피해 증폭이 증가합니다.",
+      "details": [
+        "마법 공격력 40",
+        "마법 피해 감소 무시 5",
+        "마법 피해 증폭 3%"
+      ]
+    }
   },
   {
     "id": "sorceress_08",
@@ -5293,7 +5351,15 @@
     "tooltip": "assets/skills/sorceress_08.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_08_icon.webp"
+    "icon": "assets/skills/sorceress_08_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 관통 저항, 스킬 쿨타임 감소가 증가합니다.",
+      "details": [
+        "관통 저항 30",
+        "스킬 쿨타임 감소 1.5%"
+      ]
+    }
   },
   {
     "id": "sorceress_09",
@@ -5305,7 +5371,15 @@
     "tooltip": "assets/skills/sorceress_09.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_09_icon.webp"
+    "icon": "assets/skills/sorceress_09_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 PvP 피해 증폭 저항, 상태 이상 저항이 증가합니다.",
+      "details": [
+        "PvP 피해 증폭 저항 2%",
+        "상태 이상 저항 2%"
+      ]
+    }
   },
   {
     "id": "sorceress_10",
@@ -5317,7 +5391,16 @@
     "tooltip": "assets/skills/sorceress_10.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_10_icon.webp"
+    "icon": "assets/skills/sorceress_10_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 마법 공격력, 마법 치명타, 최대 HP가 증가합니다.",
+      "details": [
+        "마법 공격력 80",
+        "마법 치명타 180",
+        "최대 HP 300"
+      ]
+    }
   },
   {
     "id": "sorceress_11",
@@ -5329,7 +5412,15 @@
     "tooltip": "assets/skills/sorceress_11.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_11_icon.webp"
+    "icon": "assets/skills/sorceress_11_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 마법 피해 증폭, 공격 속도가 증가합니다.",
+      "details": [
+        "마법 피해 증폭 5%",
+        "공격 속도 5%"
+      ]
+    }
   },
   {
     "id": "sorceress_12",
@@ -5341,7 +5432,15 @@
     "tooltip": "assets/skills/sorceress_12.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_12_icon.webp"
+    "icon": "assets/skills/sorceress_12_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 공포 적중, 공포 대상 피해 증폭이 증가합니다.",
+      "details": [
+        "공포 적중 10%",
+        "공포 대상 피해 증폭 13%"
+      ]
+    }
   },
   {
     "id": "sorceress_13",
@@ -5353,7 +5452,15 @@
     "tooltip": "assets/skills/sorceress_13.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_13_icon.webp"
+    "icon": "assets/skills/sorceress_13_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 회피, 근거리 방어력이 증가합니다.",
+      "details": [
+        "회피 25",
+        "근거리 방어력 60"
+      ]
+    }
   },
   {
     "id": "assassin_01",
@@ -5365,7 +5472,16 @@
     "tooltip": "assets/skills/assassin_01.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_01_icon.webp"
+    "icon": "assets/skills/assassin_01_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "공격 적중 시 일정 시간 동안 자신의 능력치가 증가합니다.",
+      "details": [
+        "공격 적중 시 5초 동안 자신의 능력치 증가 (최대 5중첩)",
+        "근거리 명중 7",
+        "근거리 관통 20"
+      ]
+    }
   },
   {
     "id": "assassin_02",
@@ -5377,7 +5493,15 @@
     "tooltip": "assets/skills/assassin_02.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_02_icon.webp"
+    "icon": "assets/skills/assassin_02_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 5% 확률로 130% 추가 피해"
+      ],
+      "cooldown": "1초"
+    }
   },
   {
     "id": "assassin_03",
@@ -5389,7 +5513,15 @@
     "tooltip": "assets/skills/assassin_03.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_03_icon.webp"
+    "icon": "assets/skills/assassin_03_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 도발 저항, 속박 대상 피해 증폭이 증가합니다.",
+      "details": [
+        "도발 저항 8%",
+        "속박 대상 피해 증폭 6%"
+      ]
+    }
   },
   {
     "id": "assassin_04",
@@ -5401,7 +5533,15 @@
     "tooltip": "assets/skills/assassin_04.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_04_icon.webp"
+    "icon": "assets/skills/assassin_04_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 근거리 피해 증폭, PvP 피해 감소 무시가 증가합니다.",
+      "details": [
+        "근거리 피해 증폭 2%",
+        "PvP 피해 감소 무시 40"
+      ]
+    }
   },
   {
     "id": "assassin_05",
@@ -5413,7 +5553,15 @@
     "tooltip": "assets/skills/assassin_05.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_05_icon.webp"
+    "icon": "assets/skills/assassin_05_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 관통, 이동 속도가 증가합니다.",
+      "details": [
+        "관통 45",
+        "이동 속도 2%"
+      ]
+    }
   },
   {
     "id": "assassin_06",
@@ -5425,7 +5573,15 @@
     "tooltip": "assets/skills/assassin_06.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_06_icon.webp"
+    "icon": "assets/skills/assassin_06_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 PvP 피해 증폭 저항, 상태 이상 저항이 증가합니다.",
+      "details": [
+        "PvP 피해 증폭 저항 2%",
+        "상태 이상 저항 2%"
+      ]
+    }
   },
   {
     "id": "assassin_07",
@@ -5437,7 +5593,16 @@
     "tooltip": "assets/skills/assassin_07.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_07_icon.webp"
+    "icon": "assets/skills/assassin_07_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 근거리 공격력, 근거리 관통, 최대 HP가 증가합니다.",
+      "details": [
+        "근거리 공격력 80",
+        "근거리 관통 70",
+        "최대 HP 400"
+      ]
+    }
   },
   {
     "id": "assassin_08",
@@ -5449,7 +5614,15 @@
     "tooltip": "assets/skills/assassin_08.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_08_icon.webp"
+    "icon": "assets/skills/assassin_08_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 근거리 피해 증폭, 공격 속도가 증가합니다.",
+      "details": [
+        "근거리 피해 증폭 5%",
+        "공격 속도 5%"
+      ]
+    }
   },
   {
     "id": "assassin_09",
@@ -5461,7 +5634,15 @@
     "tooltip": "assets/skills/assassin_09.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_09_icon.webp"
+    "icon": "assets/skills/assassin_09_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 기절 적중, 기절 대상 피해 증폭이 증가합니다.",
+      "details": [
+        "기절 적중 10%",
+        "기절 대상 피해 증폭 13%"
+      ]
+    }
   },
   {
     "id": "assassin_10",
@@ -5473,7 +5654,15 @@
     "tooltip": "assets/skills/assassin_10.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_10_icon.webp"
+    "icon": "assets/skills/assassin_10_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 4% 확률로 100% 추가 피해"
+      ],
+      "cooldown": "1초"
+    }
   },
   {
     "id": "assassin_11",
@@ -5485,7 +5674,14 @@
     "tooltip": "assets/skills/assassin_11.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_11_icon.webp"
+    "icon": "assets/skills/assassin_11_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 속박 적중이 증가합니다.",
+      "details": [
+        "속박 적중 5%"
+      ]
+    }
   },
   {
     "id": "assassin_12",
@@ -5497,7 +5693,15 @@
     "tooltip": "assets/skills/assassin_12.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_12_icon.webp"
+    "icon": "assets/skills/assassin_12_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 근거리 공격력, 근거리 치명타가 증가합니다.",
+      "details": [
+        "근거리 공격력 40",
+        "근거리 치명타 120"
+      ]
+    }
   },
   {
     "id": "assassin_13",
@@ -5509,7 +5713,16 @@
     "tooltip": "assets/skills/assassin_13.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_13_icon.webp"
+    "icon": "assets/skills/assassin_13_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 근거리 공격력, 근거리 피해 감소 무시, 근거리 피해 증폭이 증가합니다.",
+      "details": [
+        "근거리 공격력 50",
+        "근거리 피해 감소 무시 7",
+        "근거리 피해 증폭 3%"
+      ]
+    }
   },
   {
     "id": "ranger_01",
@@ -5521,7 +5734,15 @@
     "tooltip": "assets/skills/ranger_01.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_01_icon.webp"
+    "icon": "assets/skills/ranger_01_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 원거리 공격력, 원거리 치명타가 증가합니다.",
+      "details": [
+        "원거리 공격력 30",
+        "원거리 치명타 90"
+      ]
+    }
   },
   {
     "id": "ranger_02",
@@ -5533,7 +5754,14 @@
     "tooltip": "assets/skills/ranger_02.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_02_icon.webp"
+    "icon": "assets/skills/ranger_02_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 침묵 적중이 증가합니다.",
+      "details": [
+        "침묵 적중 5%"
+      ]
+    }
   },
   {
     "id": "ranger_03",
@@ -5545,7 +5773,16 @@
     "tooltip": "assets/skills/ranger_03.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_03_icon.webp"
+    "icon": "assets/skills/ranger_03_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "공격 적중 시 일정 시간 동안 자신의 능력치가 증가합니다.",
+      "details": [
+        "공격 적중 시 5초 동안 자신의 능력치 증가 (최대 10중첩)",
+        "원거리 공격력 5",
+        "원거리 치명타 10"
+      ]
+    }
   },
   {
     "id": "ranger_04",
@@ -5557,7 +5794,15 @@
     "tooltip": "assets/skills/ranger_04.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_04_icon.webp"
+    "icon": "assets/skills/ranger_04_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 4% 확률로 100% 추가 피해"
+      ],
+      "cooldown": "1초"
+    }
   },
   {
     "id": "ranger_05",
@@ -5569,7 +5814,15 @@
     "tooltip": "assets/skills/ranger_05.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_05_icon.webp"
+    "icon": "assets/skills/ranger_05_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 속박 적중, 속박 대상 피해 증폭이 증가합니다.",
+      "details": [
+        "속박 적중 10%",
+        "속박 대상 피해 증폭 13%"
+      ]
+    }
   },
   {
     "id": "ranger_06",
@@ -5581,7 +5834,15 @@
     "tooltip": "assets/skills/ranger_06.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_06_icon.webp"
+    "icon": "assets/skills/ranger_06_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 원거리 피해 증폭, 공격 속도가 증가합니다.",
+      "details": [
+        "원거리 피해 증폭 5%",
+        "공격 속도 5%"
+      ]
+    }
   },
   {
     "id": "ranger_07",
@@ -5593,7 +5854,16 @@
     "tooltip": "assets/skills/ranger_07.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_07_icon.webp"
+    "icon": "assets/skills/ranger_07_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 원거리 공격력, 원거리 치명타, 최대 HP가 증가합니다.",
+      "details": [
+        "원거리 공격력 70",
+        "원거리 치명타 220",
+        "최대 HP 200"
+      ]
+    }
   },
   {
     "id": "ranger_08",
@@ -5605,7 +5875,15 @@
     "tooltip": "assets/skills/ranger_08.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_08_icon.webp"
+    "icon": "assets/skills/ranger_08_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 PvP 피해 증폭 저항, 상태 이상 저항이 증가합니다.",
+      "details": [
+        "PvP 피해 증폭 저항 2%",
+        "상태 이상 저항 2%"
+      ]
+    }
   },
   {
     "id": "ranger_09",
@@ -5617,7 +5895,15 @@
     "tooltip": "assets/skills/ranger_09.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_09_icon.webp"
+    "icon": "assets/skills/ranger_09_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 공격력, 시전 속도가 증가합니다.",
+      "details": [
+        "공격력 30",
+        "시전 속도 10%"
+      ]
+    }
   },
   {
     "id": "ranger_10",
@@ -5629,7 +5915,16 @@
     "tooltip": "assets/skills/ranger_10.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_10_icon.webp"
+    "icon": "assets/skills/ranger_10_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 원거리 공격력, 원거리 피해 감소 무시, 원거리 피해 증폭이 증가합니다.",
+      "details": [
+        "원거리 공격력 40",
+        "원거리 피해 감소 무시 5",
+        "원거리 피해 증폭 3%"
+      ]
+    }
   },
   {
     "id": "ranger_11",
@@ -5641,7 +5936,15 @@
     "tooltip": "assets/skills/ranger_11.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_11_icon.webp"
+    "icon": "assets/skills/ranger_11_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 일반 공격 피해 감소 무시, 원거리 피해 증폭이 증가합니다.",
+      "details": [
+        "일반 공격 피해 감소 무시 40",
+        "원거리 피해 증폭 0.8%"
+      ]
+    }
   },
   {
     "id": "ranger_12",
@@ -5653,7 +5956,15 @@
     "tooltip": "assets/skills/ranger_12.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_12_icon.webp"
+    "icon": "assets/skills/ranger_12_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 당겨짐 저항, 침묵 대상 피해 증폭이 증가합니다.",
+      "details": [
+        "당겨짐 저항 8%",
+        "침묵 대상 피해 증폭 4.5%"
+      ]
+    }
   },
   {
     "id": "ranger_13",
@@ -5665,7 +5976,15 @@
     "tooltip": "assets/skills/ranger_13.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_13_icon.webp"
+    "icon": "assets/skills/ranger_13_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 5% 확률로 130% 추가 피해"
+      ],
+      "cooldown": "1초"
+    }
   },
   {
     "id": "fighter_01",
@@ -5677,7 +5996,16 @@
     "tooltip": "assets/skills/fighter_01.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_01_icon.webp"
+    "icon": "assets/skills/fighter_01_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 피해 감소, 피해 증폭 저항, 관통 저항이 증가합니다.",
+      "details": [
+        "피해 감소 10",
+        "피해 증폭 저항 3%",
+        "관통 저항 80"
+      ]
+    }
   },
   {
     "id": "fighter_02",
@@ -5689,7 +6017,15 @@
     "tooltip": "assets/skills/fighter_02.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_02_icon.webp"
+    "icon": "assets/skills/fighter_02_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 방어력, 원거리 회피가 증가합니다.",
+      "details": [
+        "방어력 35",
+        "원거리 회피 45"
+      ]
+    }
   },
   {
     "id": "fighter_03",
@@ -5701,7 +6037,15 @@
     "tooltip": "assets/skills/fighter_03.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_03_icon.webp"
+    "icon": "assets/skills/fighter_03_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 4% 확률로 100% 추가 피해"
+      ],
+      "cooldown": "1초"
+    }
   },
   {
     "id": "fighter_04",
@@ -5713,7 +6057,15 @@
     "tooltip": "assets/skills/fighter_04.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_04_icon.webp"
+    "icon": "assets/skills/fighter_04_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 기절 적중, 기절 대상 피해 증폭이 증가합니다.",
+      "details": [
+        "기절 적중 10%",
+        "기절 대상 피해 증폭 13%"
+      ]
+    }
   },
   {
     "id": "fighter_05",
@@ -5725,7 +6077,15 @@
     "tooltip": "assets/skills/fighter_05.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_05_icon.webp"
+    "icon": "assets/skills/fighter_05_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 공격 속도, 피해 증폭 저항이 증가합니다.",
+      "details": [
+        "공격 속도 5%",
+        "피해 증폭 저항 5%"
+      ]
+    }
   },
   {
     "id": "fighter_06",
@@ -5737,7 +6097,16 @@
     "tooltip": "assets/skills/fighter_06.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_06_icon.webp"
+    "icon": "assets/skills/fighter_06_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 방어력, 근거리 공격력, 최대 HP가 증가합니다.",
+      "details": [
+        "방어력 100",
+        "근거리 공격력 50",
+        "최대 HP 500"
+      ]
+    }
   },
   {
     "id": "fighter_07",
@@ -5749,7 +6118,15 @@
     "tooltip": "assets/skills/fighter_07.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_07_icon.webp"
+    "icon": "assets/skills/fighter_07_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 PvP 피해 증폭 저항, 상태 이상 저항이 증가합니다.",
+      "details": [
+        "PvP 피해 증폭 저항 2%",
+        "상태 이상 저항 2%"
+      ]
+    }
   },
   {
     "id": "fighter_08",
@@ -5761,7 +6138,16 @@
     "tooltip": "assets/skills/fighter_08.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_08_icon.webp"
+    "icon": "assets/skills/fighter_08_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 방어력, 피해 감소, 피해 증폭 저항이 증가합니다.",
+      "details": [
+        "방어력 40",
+        "피해 감소 5",
+        "피해 증폭 저항 1.5%"
+      ]
+    }
   },
   {
     "id": "fighter_09",
@@ -5773,7 +6159,15 @@
     "tooltip": "assets/skills/fighter_09.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_09_icon.webp"
+    "icon": "assets/skills/fighter_09_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 근거리 피해 증폭, PvP 피해 감소 무시가 증가합니다.",
+      "details": [
+        "근거리 피해 증폭 1.5%",
+        "PvP 피해 감소 무시 40"
+      ]
+    }
   },
   {
     "id": "fighter_10",
@@ -5785,7 +6179,15 @@
     "tooltip": "assets/skills/fighter_10.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_10_icon.webp"
+    "icon": "assets/skills/fighter_10_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 침묵 저항, 도발 대상 피해 증폭이 증가합니다.",
+      "details": [
+        "침묵 저항 8%",
+        "도발 대상 피해 증폭 6%"
+      ]
+    }
   },
   {
     "id": "fighter_11",
@@ -5797,7 +6199,15 @@
     "tooltip": "assets/skills/fighter_11.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_11_icon.webp"
+    "icon": "assets/skills/fighter_11_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "자신의 HP가 일정 수치 이하가 되면 자신의 HP를 회복합니다.",
+      "details": [
+        "HP가 30% 이하일 때 자신의 최대 HP 20% 만큼 회복"
+      ],
+      "cooldown": "300초"
+    }
   },
   {
     "id": "fighter_12",
@@ -5809,7 +6219,14 @@
     "tooltip": "assets/skills/fighter_12.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_12_icon.webp"
+    "icon": "assets/skills/fighter_12_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 도발 적중이 증가합니다.",
+      "details": [
+        "도발 적중 5%"
+      ]
+    }
   },
   {
     "id": "fighter_13",
@@ -5821,7 +6238,17 @@
     "tooltip": "assets/skills/fighter_13.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_13_icon.webp"
+    "icon": "assets/skills/fighter_13_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "피격 시 일정 시간 동안 자신의 능력치가 증가합니다.",
+      "details": [
+        "발동 시 10초 동안 자신의 능력치 증가",
+        "방어력 70",
+        "회피 30"
+      ],
+      "cooldown": "30초"
+    }
   },
   {
     "id": "legend_001",
@@ -8754,7 +9181,15 @@
     "tooltip": "assets/skills/fighter_14.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_14_icon.webp"
+    "icon": "assets/skills/fighter_14_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 스킬 공격력, 스킬 피해 증폭이 증가합니다.",
+      "details": [
+        "스킬 공격력 75",
+        "스킬 피해 증폭 3%"
+      ]
+    }
   },
   {
     "id": "fighter_15",
@@ -8766,7 +9201,16 @@
     "tooltip": "assets/skills/fighter_15.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_15_icon.webp"
+    "icon": "assets/skills/fighter_15_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 대상과 주변 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 5% 확률로 대상과 주변 적에게 70% 추가 피해",
+        "적중 대상 수 : 5"
+      ],
+      "cooldown": "5초"
+    }
   },
   {
     "id": "fighter_16",
@@ -8778,7 +9222,15 @@
     "tooltip": "assets/skills/fighter_16.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_16_icon.webp"
+    "icon": "assets/skills/fighter_16_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "스킬 사용 시 일정 확률로 사용한 스킬의 쿨타임이 감소합니다. (액티브, 권능, 융합 스킬 적용)",
+      "details": [
+        "액티브, 권능, 융합 스킬 사용 시 15% 확률로 사용한 스킬의 쿨타임 30% 감소"
+      ],
+      "cooldown": "90초"
+    }
   },
   {
     "id": "fighter_17",
@@ -8790,7 +9242,16 @@
     "tooltip": "assets/skills/fighter_17.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/fighter_17_icon.webp"
+    "icon": "assets/skills/fighter_17_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 근거리 공격력, 원거리 방어력, 최대 HP가 증가합니다.",
+      "details": [
+        "근거리 공격력 30",
+        "원거리 방어력 50",
+        "최대 HP 500"
+      ]
+    }
   },
   {
     "id": "ranger_14",
@@ -8802,7 +9263,15 @@
     "tooltip": "assets/skills/ranger_14.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_14_icon.webp"
+    "icon": "assets/skills/ranger_14_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "스킬 사용 시 일정 확률로 사용한 스킬의 쿨타임이 감소합니다. (액티브, 권능, 융합 스킬 적용)",
+      "details": [
+        "액티브, 권능, 융합 스킬 사용 시 15% 확률로 사용한 스킬의 쿨타임 30% 감소"
+      ],
+      "cooldown": "90초"
+    }
   },
   {
     "id": "ranger_15",
@@ -8814,7 +9283,16 @@
     "tooltip": "assets/skills/ranger_15.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_15_icon.webp"
+    "icon": "assets/skills/ranger_15_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 원거리 공격력, 마법 방어력, 최대 HP가 증가합니다.",
+      "details": [
+        "원거리 공격력 45",
+        "마법 방어력 40",
+        "최대 HP 350"
+      ]
+    }
   },
   {
     "id": "ranger_16",
@@ -8826,7 +9304,16 @@
     "tooltip": "assets/skills/ranger_16.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_16_icon.webp"
+    "icon": "assets/skills/ranger_16_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 대상과 주변 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 5% 확률로 대상과 주변 적에게 70% 추가 피해",
+        "적중 대상 수 : 5"
+      ],
+      "cooldown": "5초"
+    }
   },
   {
     "id": "ranger_17",
@@ -8838,7 +9325,15 @@
     "tooltip": "assets/skills/ranger_17.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/ranger_17_icon.webp"
+    "icon": "assets/skills/ranger_17_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 스킬 공격력, 스킬 피해 증폭이 증가합니다.",
+      "details": [
+        "스킬 공격력 75",
+        "스킬 피해 증폭 3%"
+      ]
+    }
   },
   {
     "id": "sorceress_14",
@@ -8850,7 +9345,15 @@
     "tooltip": "assets/skills/sorceress_14.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_14_icon.webp"
+    "icon": "assets/skills/sorceress_14_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 스킬 공격력, 스킬 피해 증폭이 증가합니다.",
+      "details": [
+        "스킬 공격력 75",
+        "스킬 피해 증폭 3%"
+      ]
+    }
   },
   {
     "id": "sorceress_15",
@@ -8862,7 +9365,16 @@
     "tooltip": "assets/skills/sorceress_15.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_15_icon.webp"
+    "icon": "assets/skills/sorceress_15_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 대상과 주변 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 5% 확률로 대상과 주변 적에게 70% 추가 피해",
+        "적중 대상 수 : 5"
+      ],
+      "cooldown": "5초"
+    }
   },
   {
     "id": "sorceress_16",
@@ -8874,7 +9386,16 @@
     "tooltip": "assets/skills/sorceress_16.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_16_icon.webp"
+    "icon": "assets/skills/sorceress_16_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 마법 공격력, 근거리 방어력, 최대 HP가 증가합니다.",
+      "details": [
+        "마법 공격력 45",
+        "근거리 방어력 40",
+        "최대 HP 350"
+      ]
+    }
   },
   {
     "id": "sorceress_17",
@@ -8886,7 +9407,15 @@
     "tooltip": "assets/skills/sorceress_17.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/sorceress_17_icon.webp"
+    "icon": "assets/skills/sorceress_17_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "스킬 사용 시 일정 확률로 사용한 스킬의 쿨타임이 감소합니다. (액티브, 권능, 융합 스킬 적용)",
+      "details": [
+        "액티브, 권능, 융합 스킬 사용 시 15% 확률로 사용한 스킬의 쿨타임 30% 감소"
+      ],
+      "cooldown": "90초"
+    }
   },
   {
     "id": "assassin_14",
@@ -8898,7 +9427,15 @@
     "tooltip": "assets/skills/assassin_14.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_14_icon.webp"
+    "icon": "assets/skills/assassin_14_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 스킬 공격력, 스킬 피해 증폭이 증가합니다.",
+      "details": [
+        "스킬 공격력 75",
+        "스킬 피해 증폭 3%"
+      ]
+    }
   },
   {
     "id": "assassin_15",
@@ -8910,7 +9447,16 @@
     "tooltip": "assets/skills/assassin_15.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_15_icon.webp"
+    "icon": "assets/skills/assassin_15_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "일반 공격 적중 시 일정 확률로 대상과 주변 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 5% 확률로 대상과 주변 적에게 70% 추가 피해",
+        "적중 대상 수 : 5"
+      ],
+      "cooldown": "5초"
+    }
   },
   {
     "id": "assassin_16",
@@ -8922,7 +9468,15 @@
     "tooltip": "assets/skills/assassin_16.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_16_icon.webp"
+    "icon": "assets/skills/assassin_16_icon.webp",
+    "skillInfo": {
+      "kind": "발동",
+      "description": "스킬 사용 시 일정 확률로 사용한 스킬의 쿨타임이 감소합니다. (액티브, 권능, 융합 스킬 적용)",
+      "details": [
+        "액티브, 권능, 융합 스킬 사용 시 15% 확률로 사용한 스킬의 쿨타임 30% 감소"
+      ],
+      "cooldown": "90초"
+    }
   },
   {
     "id": "assassin_17",
@@ -8934,7 +9488,16 @@
     "tooltip": "assets/skills/assassin_17.webp",
     "category": "스킬북",
     "stats": [],
-    "icon": "assets/skills/assassin_17_icon.webp"
+    "icon": "assets/skills/assassin_17_icon.webp",
+    "skillInfo": {
+      "kind": "지속",
+      "description": "자신의 근거리 공격력, 원거리 방어력, 최대 HP가 증가합니다.",
+      "details": [
+        "근거리 공격력 45",
+        "원거리 방어력 40",
+        "최대 HP 350"
+      ]
+    }
   },
   {
     "id": "power_01_1",

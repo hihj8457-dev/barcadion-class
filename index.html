@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261227_V324_AUTO_ITEM_GRADE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261227_V325_SKILLBOOK_TOOLTIP">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1202,6 +1202,31 @@ function classCatalogRenderPowerTip(tip,r){
    tip.append(section);
  }
 }
+function classCatalogRenderSkillTip(tip,r){
+ const info=r.skillInfo;
+ const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=String(text);return el;};
+ const rarityColor=({'영웅':'#ef5953','전설':'#f2c65a','희귀':'#60a5fa','고급':'#75d478'})[r.grade]||'#e6ded1';
+ const head=make('div','class-catalog-tip-head'),names=make('div');
+ const gradeRow=make('div','class-skill-grade-row'),grade=make('small','',r.grade),name=make('strong','',r.name);
+ for(const node of [grade,name]){node.style.setProperty('color',rarityColor,'important');node.style.setProperty('-webkit-text-fill-color',rarityColor,'important');}
+ gradeRow.append(grade);if(info.kind)gradeRow.append(make('span','class-skill-kind',info.kind));
+ names.append(gradeRow,name);
+ const icon=make('img');icon.src='./'+r.icon+(/^(fighter|ranger|sorceress|assassin)_1[4-7]$/.test(r.id)?'?v=320':'?v=199');icon.alt=r.name;
+ head.append(names,icon);
+ const body=make('div','class-skill-body');
+ body.append(make('div','class-skill-heading','스킬 효과'),make('div','class-skill-description',info.description));
+ const details=make('div','class-skill-details');
+ const nested=info.kind==='발동'&&info.details[0]?.includes('능력치 증가');
+ for(const [i,value] of info.details.entries()){
+   const line=make('div','class-skill-detail'+(nested&&i>0?' class-skill-subdetail':''));
+   if(!(nested&&i>0))line.append(make('span','class-skill-bullet','•'));
+   line.append(make('span','class-skill-detail-text',value));details.append(line);
+ }
+ body.append(details);
+ if(info.cooldown)body.append(make('div','class-skill-cooldown','쿨타임 '+info.cooldown));
+ const foot=make('div','class-catalog-tip-foot',r.job||'');
+ tip.append(head,body,foot);
+}
 function classCatalogStart(){
  classCatalogInitForm('new-item-name','new-item-grade','new-item-cat','new-item-price');classCatalogInitForm('class-v150-name','class-v150-grade','class-v150-category','class-v150-price');
  const tip=document.createElement('div');tip.id='class-catalog-tooltip';tip.hidden=true;tip.setAttribute('role','tooltip');document.body.append(tip);let active=null,powerActive=false,powerCloseTimer=null;
@@ -1209,8 +1234,9 @@ function classCatalogStart(){
  const close=()=>{cancelPowerClose();tip.hidden=true;active=null;powerActive=false;};
  tip.addEventListener('pointerenter',cancelPowerClose);
  tip.addEventListener('pointerleave',e=>{if(powerActive&&e.pointerType==='mouse'&&(!active||!active.contains(e.relatedTarget)))close();});
- const open=(el)=>{const r=classCatalogItems.find(i=>i.id===el.dataset.catalogId);if(!r)return;cancelPowerClose();active=el;powerActive=r.type==='편린';tip.replaceChildren();tip.classList.toggle('class-power-tip',powerActive);tip.classList.toggle('class-skill-image-tip',!!r.tooltip);tip.classList.toggle('class-legend-tip',r.grade==='전설'&&!r.tooltip);if(powerActive){
- classCatalogRenderPowerTip(tip,r);tip.hidden=false;tip.scrollTop=0;tip.style.left='0px';tip.style.top='0px';
+ const open=(el)=>{const r=classCatalogItems.find(i=>i.id===el.dataset.catalogId);if(!r)return;cancelPowerClose();active=el;const isPower=r.type==='편린',skillText=r.type==='스킬북'&&!!r.skillInfo;powerActive=isPower||skillText;
+ tip.replaceChildren();tip.classList.toggle('class-power-tip',isPower);tip.classList.toggle('class-skill-text-tip',skillText);tip.classList.toggle('class-skill-image-tip',!!r.tooltip&&!skillText);tip.classList.toggle('class-legend-tip',r.grade==='전설'&&(!r.tooltip||skillText));tip.classList.toggle('class-skill-rare-tip',skillText&&r.grade==='희귀');tip.classList.toggle('class-skill-advanced-tip',skillText&&r.grade==='고급');if(powerActive){
+ if(skillText)classCatalogRenderSkillTip(tip,r);else classCatalogRenderPowerTip(tip,r);tip.hidden=false;tip.scrollTop=0;tip.style.left='0px';tip.style.top='0px';
  const a=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(a.left,innerWidth-w-8))+'px';tip.style.top=Math.max(8,Math.min(innerHeight-h-8,a.bottom+h+10<=innerHeight?a.bottom+8:a.top-h-8))+'px';return;
  }if(r.tooltip){const pic=document.createElement('img');pic.src='./'+r.tooltip+(/^(fighter|ranger|sorceress|assassin)_1[4-7]$/.test(r.id)?'?v=320':'?v=199');pic.alt=r.job+' '+r.name;tip.append(pic);const position=()=>{if(active!==el)return;const a=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(a.left,innerWidth-w-8))+'px';tip.style.top=Math.max(8,a.bottom+h+10<=innerHeight?a.bottom+8:a.top-h-8)+'px';};tip.hidden=false;position();pic.addEventListener('load',position,{once:true});return;}const head=document.createElement('div');head.className='class-catalog-tip-head';const text=document.createElement('div');const grade=document.createElement('small');grade.textContent=r.grade;const name=document.createElement('strong');name.textContent=r.name;const rarityColor=r.grade==='전설'?'#f2c65a':r.grade==='영웅'?'#ef5953':itemRarityColor(r);grade.style.setProperty('color',rarityColor,'important');grade.style.setProperty('-webkit-text-fill-color',rarityColor,'important');name.style.setProperty('color',rarityColor,'important');name.style.setProperty('-webkit-text-fill-color',rarityColor,'important');text.append(grade,name);const icon=document.createElement('img');icon.src='./'+r.icon;icon.alt=r.name;head.append(text,icon);const stats=document.createElement('div');stats.className='class-catalog-tip-stats';r.stats.forEach((s,i)=>{const line=document.createElement('div');line.textContent=(i===0?'✦  ':'　 ')+s;stats.append(line);});const foot=document.createElement('div');foot.className='class-catalog-tip-foot';const job=r.job||({'활':'레인저','석궁':'레인저','한손검':'파이터','대검':'파이터','지팡이':'소서리스','마법구':'소서리스','카타나':'어쌔신','쌍단검':'어쌔신'})[r.type];foot.textContent=(job?job+' · ':'')+r.type;tip.append(head,stats);if(r.uniqueEffect){const unique=document.createElement('div');unique.className='class-catalog-tip-unique';const title=document.createElement('div');title.className='class-catalog-unique-title';const mark=document.createElement('span');mark.className='class-catalog-unique-mark';mark.textContent='⬟';title.append(mark,document.createTextNode('유니크 옵션'));unique.append(title);if(r.uniqueName){const label=document.createElement('div');label.className='class-catalog-unique-name';label.textContent=r.uniqueName;unique.append(label);}const effect=document.createElement('div');effect.className='class-catalog-unique-effect';effect.textContent=r.uniqueEffect;unique.append(effect);tip.append(unique);}tip.append(foot);tip.hidden=false;tip.style.left='0px';tip.style.top='0px';const a=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(a.left,innerWidth-w-8))+'px';tip.style.top=Math.max(8,a.bottom+h+10<=innerHeight?a.bottom+8:a.top-h-8)+'px';};
  const trigger=e=>e.target instanceof Element?e.target.closest('.class-catalog-trigger'):null;
@@ -1220,7 +1246,7 @@ function classCatalogStart(){
  document.addEventListener('focusin',e=>{const el=trigger(e);if(el&&el.matches(':focus-visible')&&active!==el)open(el);});
  document.addEventListener('focusout',e=>{const el=trigger(e);if(el&&el===active&&el.matches(':focus-visible'))close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&trigger(e)){e.preventDefault();open(trigger(e));}});window.addEventListener('scroll',e=>{if(!(powerActive&&(e.target===tip||(e.target instanceof Element&&tip.contains(e.target)))))close();},true);window.addEventListener('resize',close);
- fetch('./data/items.json?v=322',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(rows=>{if(!Array.isArray(rows))throw Error('catalog format');classCatalogItems=rows.filter(r=>r.name&&Array.isArray(r.stats)&&r.icon);classCatalogByName=new Map(classCatalogItems.map(r=>[r.name,r]));for(const [id,f] of classCatalogForms.entries()){if(f.input.value.trim()){classCatalogSyncGrade(id);if(f.input===document.activeElement)f.refresh();}}if(typeof renderItems==='function'&&typeof db!=='undefined'&&Array.isArray(db.items)){renderItems();if(document.getElementById('class-v323-admin-item-list-wrap')?.open&&typeof renderAdminItemList==='function')renderAdminItemList();}}).catch(()=>{classCatalogLoadError=true;});
+ fetch('./data/items.json?v=325',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(rows=>{if(!Array.isArray(rows))throw Error('catalog format');classCatalogItems=rows.filter(r=>r.name&&Array.isArray(r.stats)&&r.icon);classCatalogByName=new Map(classCatalogItems.map(r=>[r.name,r]));for(const [id,f] of classCatalogForms.entries()){if(f.input.value.trim()){classCatalogSyncGrade(id);if(f.input===document.activeElement)f.refresh();}}if(typeof renderItems==='function'&&typeof db!=='undefined'&&Array.isArray(db.items)){renderItems();if(document.getElementById('class-v323-admin-item-list-wrap')?.open&&typeof renderAdminItemList==='function')renderAdminItemList();}}).catch(()=>{classCatalogLoadError=true;});
 }
 document.addEventListener('DOMContentLoaded',classCatalogStart,{once:true});
 </script>
@@ -1251,6 +1277,28 @@ document.addEventListener('DOMContentLoaded',classCatalogStart,{once:true});
 </style>
 <style id="class-v193-catalog-style">
 .class-catalog-search{display:grid;gap:6px;margin-top:6px}.class-catalog-status{font-size:11px;color:#73543b!important;line-height:1.4}.class-catalog-results{max-height:230px;overflow:auto;border:1px solid #d6c6b8;border-radius:8px;background:#fff}.class-catalog-result{display:flex;width:100%;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid #eee3da;text-align:left;background:#fff!important;color:#b83232!important;font-size:12px;font-weight:700}.class-catalog-result:hover{background:#f8eee5!important}.class-catalog-result img{width:32px;height:35px;object-fit:contain;flex:none}.class-catalog-result span{flex:1}.class-catalog-result small{font-size:11px;color:#675c54;font-weight:500}.class-catalog-memo{width:100%;box-sizing:border-box;background:#fff!important;color:#292929!important;border:1px solid #d6c6b8!important;border-radius:8px;padding:8px;font-size:12px}.class-catalog-trigger{cursor:help;outline-offset:3px;touch-action:manipulation;text-decoration:none!important}.class-catalog-trigger:hover,.class-catalog-trigger:active{text-decoration:none!important}#class-catalog-tooltip{position:fixed;z-index:30000;width:min(320px,calc(100vw - 16px));box-sizing:border-box;color:#e6ded1!important;background:radial-gradient(ellipse at 75% 10%,#572322 0%,#211515 37%,#151313 75%);border:1px solid #986256;border-radius:5px;box-shadow:0 0 0 2px #2f2020,0 8px 25px #0009;pointer-events:none;font:14px/1.65 Pretendard,'Malgun Gothic',sans-serif;padding:14px;overflow:hidden}#class-catalog-tooltip *{-webkit-text-fill-color:initial!important}#class-catalog-tooltip .class-catalog-tip-head{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #795147}#class-catalog-tooltip .class-catalog-tip-head>div{flex:1;min-width:0}#class-catalog-tooltip small,#class-catalog-tooltip strong{display:block;color:#ef5953!important}#class-catalog-tooltip small{font-size:13px;margin-bottom:4px}#class-catalog-tooltip strong{font-size:18px;line-height:1.35}#class-catalog-tooltip img{width:64px;height:70px;object-fit:contain;border:1px solid #936359;flex:none}#class-catalog-tooltip .class-catalog-tip-stats{padding:12px 0;color:#e6ded1!important;font-size:14px}#class-catalog-tooltip .class-catalog-tip-foot{padding-top:10px;border-top:1px solid #795147;color:#c7b9a9!important;font-size:13px}
+</style>
+<style id="class-v325-skill-tip-style">
+#class-catalog-tooltip.class-skill-text-tip{max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;scrollbar-width:thin;overflow-wrap:anywhere;text-align:left}
+#class-catalog-tooltip.class-skill-text-tip .class-catalog-tip-head{min-height:78px;box-sizing:content-box;text-align:left}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-grade-row{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-grade-row small{font-size:13px;font-weight:700;margin:0}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-kind{font-size:12px;color:#c7b9a9!important;font-weight:400}
+#class-catalog-tooltip.class-skill-text-tip .class-catalog-tip-head strong{font-size:18px;text-align:left}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-body{padding:10px 0 8px;text-align:left}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-heading{font-size:13px;font-weight:700;color:#e2c78b!important;margin:0 0 5px;text-align:left}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-description{font-size:12px;line-height:1.55;color:#e6ded1!important;margin:0 0 8px;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-details{font-size:13px;line-height:1.5;color:#e6ded1!important;text-align:left}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-detail{display:flex;gap:4px;align-items:baseline;margin:2px 0;text-align:left}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-bullet{flex:none;width:7px;color:#e6ded1!important}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-detail-text{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere;color:#e6ded1!important}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-subdetail{padding-left:11px}
+#class-catalog-tooltip.class-skill-text-tip .class-skill-cooldown{font-size:12px;color:#e2c78b!important;margin-top:8px;text-align:left}
+#class-catalog-tooltip.class-skill-text-tip .class-catalog-tip-foot{text-align:left}
+#class-catalog-tooltip.class-skill-rare-tip{background:radial-gradient(ellipse at 75% 10%,#233e66 0%,#192533 37%,#15191e 75%);border-color:#52789d;box-shadow:0 0 0 2px #233342,0 8px 25px #0009}
+#class-catalog-tooltip.class-skill-rare-tip .class-catalog-tip-head,#class-catalog-tooltip.class-skill-rare-tip .class-catalog-tip-foot,#class-catalog-tooltip.class-skill-rare-tip .class-catalog-tip-head img{border-color:#52789d}
+#class-catalog-tooltip.class-skill-advanced-tip{background:radial-gradient(ellipse at 75% 10%,#294e32 0%,#1b2b20 37%,#151b17 75%);border-color:#547c55;box-shadow:0 0 0 2px #263829,0 8px 25px #0009}
+#class-catalog-tooltip.class-skill-advanced-tip .class-catalog-tip-head,#class-catalog-tooltip.class-skill-advanced-tip .class-catalog-tip-foot,#class-catalog-tooltip.class-skill-advanced-tip .class-catalog-tip-head img{border-color:#547c55}
 </style>
 <script>        const DEFAULT_DB = {
             users: [],

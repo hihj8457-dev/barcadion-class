@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261227_V325_SKILLBOOK_TOOLTIP">
+    <meta name="class-build-id" content="CLASS_BUILD_20261227_V326_ICON_EDGE_FIX">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1182,15 +1182,20 @@ function classCatalogInitForm(id,gradeId,categoryId,priceId){
  if(!classCatalogItems.length){status.textContent='아이템 DB 불러오는 중 · 직접 입력 가능';return;}
  const category=categorySelect?.value||'장비';const matches=classCatalogMatches(q,category);const wrong=classCatalogWrongCategory(q,category);
  status.textContent=linked?`아이템 DB 연결 완료 · 등급 자동 입력 (${linked.r.grade})`:matches.length?`검색 결과 ${matches.length}개 · 선택하여 연결`:wrong?`'${wrong}' 종류를 선택해 주세요.`:category==='기타'?'기타 아이템은 직접 입력':'선택한 종류에 검색 결과 없음 · 직접 입력 가능';results.hidden=!matches.length;
- for(const r of matches){const b=document.createElement('button');b.type='button';b.className='class-catalog-result';const img=document.createElement('img');img.src='./'+r.icon+(r.type==='편린'?'?v=322':r.tooltip?'?v=199':'');img.alt='';const label=document.createElement('span');label.textContent=r.name;label.style.setProperty('color',itemRarityColor(r),'important');label.style.setProperty('-webkit-text-fill-color',itemRarityColor(r),'important');const small=document.createElement('small');small.textContent=r.job||r.stats[0]||r.type;b.append(img,label,small);b.addEventListener('click',()=>{if(categorySelect?.value!==classCatalogCategory(r)){refresh();return;}input.value=r.name;classCatalogSyncGrade(id,true);status.textContent=`아이템 DB 연결 완료 · 등급 자동 입력 (${r.grade})`;results.hidden=true;const price=document.getElementById(priceId);if(!price.value&&typeof db!=='undefined'){const tiers=(db.tiers||[]).filter(t=>(r.type==='스킬북'?itemDisplayName(t.name).trim().replace(/^스킬북\s*[-–—]?\s*/, ''):itemDisplayName(t.name).trim())===r.name&&(!t.grade||t.grade===r.grade));if(tiers.length===1)price.value=Number(tiers[0].price)||0;} });results.append(b);}
+ for(const r of matches){const b=document.createElement('button');b.type='button';b.className='class-catalog-result';const img=document.createElement('img');img.src='./'+r.icon+(r.type==='편린'?'?v=322':r.tooltip?'?v=199':'');img.alt='';const label=document.createElement('span');label.textContent=r.name;label.style.setProperty('color',itemRarityColor(r),'important');label.style.setProperty('-webkit-text-fill-color',itemRarityColor(r),'important');const small=document.createElement('small');small.textContent=r.job||r.stats[0]||r.type;b.append(classCatalogFrameIcon(img,r),label,small);b.addEventListener('click',()=>{if(categorySelect?.value!==classCatalogCategory(r)){refresh();return;}input.value=r.name;classCatalogSyncGrade(id,true);status.textContent=`아이템 DB 연결 완료 · 등급 자동 입력 (${r.grade})`;results.hidden=true;const price=document.getElementById(priceId);if(!price.value&&typeof db!=='undefined'){const tiers=(db.tiers||[]).filter(t=>(r.type==='스킬북'?itemDisplayName(t.name).trim().replace(/^스킬북\s*[-–—]?\s*/, ''):itemDisplayName(t.name).trim())===r.name&&(!t.grade||t.grade===r.grade));if(tiers.length===1)price.value=Number(tiers[0].price)||0;} });results.append(b);}
  };
  classCatalogForms.get(id).refresh=refresh;categorySelect?.addEventListener('change',refresh);input.addEventListener('compositionend',refresh);input.addEventListener('input',refresh);input.addEventListener('focus',refresh);document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target)&&e.target!==input)results.hidden=true;});
+}
+function classCatalogFrameIcon(img,r){
+ const crop=({'assets/powers/power_01.webp':'class-icon-crop-indoh','assets/skills/ranger_11_icon.webp':'class-icon-crop-precision'})[r.icon];
+ if(!crop)return img;
+ const frame=document.createElement('span');frame.className='class-catalog-icon-frame '+crop;frame.append(img);return frame;
 }
 function classCatalogRenderPowerTip(tip,r){
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=String(text);return el;};
  const head=make('div','class-catalog-tip-head');const names=make('div');const grade=make('small','',r.grade);const name=make('strong','',r.name);
  const color=r.grade==='전설'?'#f2c65a':'#ef5953';for(const node of [grade,name]){node.style.setProperty('color',color,'important');node.style.setProperty('-webkit-text-fill-color',color,'important');}
- names.append(grade,name);const icon=make('img');icon.src='./'+r.icon+'?v=322';icon.alt=r.setName;head.append(names,icon);tip.append(head);
+ names.append(grade,name);const icon=make('img');icon.src='./'+r.icon+'?v=322';icon.alt=r.setName;head.append(names,classCatalogFrameIcon(icon,r));tip.append(head);
  const effects=make('div','class-catalog-power-effects');effects.append(make('div','class-catalog-power-heading','세트 효과'));for(const value of r.stats)effects.append(make('div','class-catalog-power-stat',value));tip.append(effects);
  if(r.setSkill){const skill=r.setSkill,section=make('section','class-catalog-power-skill');
    section.append(make('div','class-catalog-power-heading','권능 세트 스킬'));
@@ -1212,7 +1217,7 @@ function classCatalogRenderSkillTip(tip,r){
  gradeRow.append(grade);if(info.kind)gradeRow.append(make('span','class-skill-kind',info.kind));
  names.append(gradeRow,name);
  const icon=make('img');icon.src='./'+r.icon+(/^(fighter|ranger|sorceress|assassin)_1[4-7]$/.test(r.id)?'?v=320':'?v=199');icon.alt=r.name;
- head.append(names,icon);
+ head.append(names,classCatalogFrameIcon(icon,r));
  const body=make('div','class-skill-body');
  body.append(make('div','class-skill-heading','스킬 효과'),make('div','class-skill-description',info.description));
  const details=make('div','class-skill-details');
@@ -1299,6 +1304,15 @@ document.addEventListener('DOMContentLoaded',classCatalogStart,{once:true});
 #class-catalog-tooltip.class-skill-rare-tip .class-catalog-tip-head,#class-catalog-tooltip.class-skill-rare-tip .class-catalog-tip-foot,#class-catalog-tooltip.class-skill-rare-tip .class-catalog-tip-head img{border-color:#52789d}
 #class-catalog-tooltip.class-skill-advanced-tip{background:radial-gradient(ellipse at 75% 10%,#294e32 0%,#1b2b20 37%,#151b17 75%);border-color:#547c55;box-shadow:0 0 0 2px #263829,0 8px 25px #0009}
 #class-catalog-tooltip.class-skill-advanced-tip .class-catalog-tip-head,#class-catalog-tooltip.class-skill-advanced-tip .class-catalog-tip-foot,#class-catalog-tooltip.class-skill-advanced-tip .class-catalog-tip-head img{border-color:#547c55}
+</style>
+<style id="class-v326-icon-edge-style">
+/* Preserve the existing UI border and clip only the unwanted original image edges. */
+#class-catalog-tooltip .class-catalog-tip-head .class-catalog-icon-frame{display:block;position:relative;overflow:hidden;flex:none;box-sizing:border-box;width:64px;height:70px;border:1px solid #936359;padding:0;margin:0}
+.class-catalog-result .class-catalog-icon-frame{display:block;position:relative;overflow:hidden;flex:none!important;width:32px;height:35px;padding:0;margin:0}
+.class-catalog-result .class-icon-crop-precision{width:34px;height:34px}
+#class-catalog-tooltip .class-catalog-icon-frame img,.class-catalog-result .class-catalog-icon-frame img{display:block;position:absolute;left:0;top:0;border:0!important;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;object-fit:fill!important}
+#class-catalog-tooltip .class-icon-crop-indoh img,.class-catalog-result .class-icon-crop-indoh img{width:104.35%!important;height:103.90%!important}
+#class-catalog-tooltip .class-icon-crop-precision img,.class-catalog-result .class-icon-crop-precision img{width:109.10%!important;height:100%!important}
 </style>
 <script>        const DEFAULT_DB = {
             users: [],

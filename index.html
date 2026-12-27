@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261227_V323_ITEM_CATALOG_FILTER_LEGACY">
+    <meta name="class-build-id" content="CLASS_BUILD_20261227_V324_AUTO_ITEM_GRADE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1134,8 +1134,23 @@ function classCatalogMatch(item){
 function classCatalogSearchItem(item,q){const m=classCatalogMatch(item);return String(item.name||'').toLowerCase().includes(q)||!!(m&&classCatalogNorm([m.r.name,m.r.type,m.r.setName||'',m.r.setSkill?.name||'',...classCatalogPowerQueryAliases(m.r),...m.r.stats].join(' ')).includes(classCatalogNorm(q)));}
 function classCatalogNameMarkup(item){const m=classCatalogMatch(item);if(!m)return escapeDistributionText(item.category==='스킬북'?itemDisplayName(item.name).replace(/^스킬북\s*[-–—]?\s*/, ''):itemDisplayName(item.name));return `<span class="class-catalog-trigger" style="color:${itemRarityColor(item)} !important;-webkit-text-fill-color:${itemRarityColor(item)} !important" data-catalog-id="${escapeDistributionText(m.r.id)}" tabindex="0" role="button" aria-label="${escapeDistributionText(m.r.name)} 상세 정보">${escapeDistributionText(m.r.name)}</span>${m.tail?' '+escapeDistributionText(m.tail):''}`;}
 function classCatalogFormName(id){const input=document.getElementById(id);const f=classCatalogForms.get(id);const category=document.getElementById(id==='new-item-name'?'new-item-cat':'class-v150-category')?.value;const name=category==='스킬북'?input.value.trim().replace(/^스킬북\s*[-–—]?\s*/, ''):input.value.trim();const memo=f?.memo.value.trim();return name+(memo?' '+memo:'');}
-function classCatalogReset(id){const f=classCatalogForms.get(id);if(f){f.memo.value='';f.results.hidden=true;f.status.textContent='';}}
-function classCatalogPrepareEdit(item){const f=classCatalogForms.get('class-v150-name');if(!f)return;classCatalogReset('class-v150-name');const m=classCatalogMatch(item);if(m){f.input.value=m.r.name;f.memo.value=m.tail;f.status.textContent='아이템 DB 연결 완료';}}
+function classCatalogSyncGrade(id,force=false){
+ const f=classCatalogForms.get(id);if(!f||!classCatalogItems.length)return null;
+ const category=f.categorySelect?.value||'장비',name=f.input.value.trim();
+ const match=name?classCatalogMatch({name,category,grade:''}):null;
+ if(match){
+   // Auto-fill only when the catalog identity changes or a result is deliberately chosen.
+   // A subsequent manual grade choice remains editable and is not overwritten by focus/save.
+   if(force||f.autoGradeId!==match.r.id)f.gradeSelect.value=match.r.grade;
+   f.autoGradeId=match.r.id;f.autoGradeValue=match.r.grade;
+ }else if(f.autoGradeId){
+   if(f.gradeSelect.value===f.autoGradeValue)f.gradeSelect.value='';
+   f.autoGradeId=null;f.autoGradeValue='';
+ }
+ return match;
+}
+function classCatalogReset(id){const f=classCatalogForms.get(id);if(f){f.memo.value='';f.results.hidden=true;f.status.textContent='';f.autoGradeId=null;f.autoGradeValue='';}}
+function classCatalogPrepareEdit(item){const f=classCatalogForms.get('class-v150-name');if(!f)return;classCatalogReset('class-v150-name');const m=classCatalogMatch(item)||classCatalogMatch({...item,grade:''});if(m){f.input.value=m.r.name;f.memo.value=m.tail;f.status.textContent='아이템 DB 연결 완료';}}
 function classCatalogMatches(q,category=''){
  const query=classCatalogNorm(q).replace(/[-–—]/g,'').replace(/^스킬북(?=.)/,'');if(!query)return [];
  const tokens=String(q||'').trim().split(/\s+/).filter(Boolean).map(classCatalogNorm).filter(t=>!/^[-–—]$/.test(t));
@@ -1156,18 +1171,18 @@ function classCatalogWrongCategory(name,category){
  return '';
 }
 function classCatalogInitForm(id,gradeId,categoryId,priceId){
- const input=document.getElementById(id);if(!input)return;const categorySelect=document.getElementById(categoryId);
+ const input=document.getElementById(id);if(!input)return;const categorySelect=document.getElementById(categoryId),gradeSelect=document.getElementById(gradeId);
  const wrap=document.createElement('div');wrap.className='class-catalog-search';input.parentNode.insertBefore(wrap,input.nextSibling);
  const status=document.createElement('div');status.className='class-catalog-status';status.textContent='선택한 종류 내에서 아이템명 또는 스탯으로 검색';
  const results=document.createElement('div');results.className='class-catalog-results';results.hidden=true;
  const memo=document.createElement('input');memo.type='text';memo.placeholder='추가 메모 (획득일·획득처 등, 선택)';memo.maxLength=120;memo.className='class-catalog-memo';
- wrap.append(status,results,memo);classCatalogForms.set(id,{input,status,results,memo});
- const refresh=()=>{results.replaceChildren();const q=input.value.trim();if(!q){results.hidden=true;status.textContent=categorySelect?.value==='기타'?'기타 아이템은 직접 입력':'선택한 종류 내에서 아이템명 또는 스탯으로 검색';return;}
+ wrap.append(status,results,memo);classCatalogForms.set(id,{input,status,results,memo,categorySelect,gradeSelect,autoGradeId:null,autoGradeValue:''});
+ const refresh=()=>{results.replaceChildren();const q=input.value.trim();const linked=classCatalogSyncGrade(id);if(!q){results.hidden=true;status.textContent=categorySelect?.value==='기타'?'기타 아이템은 직접 입력':'선택한 종류 내에서 아이템명 또는 스탯으로 검색';return;}
  if(classCatalogLoadError){status.textContent='DB 로드 실패 · 직접 입력 가능';results.hidden=true;return;}
  if(!classCatalogItems.length){status.textContent='아이템 DB 불러오는 중 · 직접 입력 가능';return;}
  const category=categorySelect?.value||'장비';const matches=classCatalogMatches(q,category);const wrong=classCatalogWrongCategory(q,category);
- status.textContent=matches.length?`검색 결과 ${matches.length}개 · 선택하여 연결`:wrong?`'${wrong}' 종류를 선택해 주세요.`:category==='기타'?'기타 아이템은 직접 입력':'선택한 종류에 검색 결과 없음 · 직접 입력 가능';results.hidden=!matches.length;
- for(const r of matches){const b=document.createElement('button');b.type='button';b.className='class-catalog-result';const img=document.createElement('img');img.src='./'+r.icon+(r.type==='편린'?'?v=322':r.tooltip?'?v=199':'');img.alt='';const label=document.createElement('span');label.textContent=r.name;label.style.setProperty('color',itemRarityColor(r),'important');label.style.setProperty('-webkit-text-fill-color',itemRarityColor(r),'important');const small=document.createElement('small');small.textContent=r.job||r.stats[0]||r.type;b.append(img,label,small);b.addEventListener('click',()=>{if(categorySelect?.value!==classCatalogCategory(r)){refresh();return;}input.value=r.name;document.getElementById(gradeId).value=r.grade;status.textContent='아이템 DB 연결 완료';results.hidden=true;const price=document.getElementById(priceId);if(!price.value&&typeof db!=='undefined'){const tiers=(db.tiers||[]).filter(t=>(r.type==='스킬북'?itemDisplayName(t.name).trim().replace(/^스킬북\s*[-–—]?\s*/, ''):itemDisplayName(t.name).trim())===r.name&&(!t.grade||t.grade===r.grade));if(tiers.length===1)price.value=Number(tiers[0].price)||0;} });results.append(b);}
+ status.textContent=linked?`아이템 DB 연결 완료 · 등급 자동 입력 (${linked.r.grade})`:matches.length?`검색 결과 ${matches.length}개 · 선택하여 연결`:wrong?`'${wrong}' 종류를 선택해 주세요.`:category==='기타'?'기타 아이템은 직접 입력':'선택한 종류에 검색 결과 없음 · 직접 입력 가능';results.hidden=!matches.length;
+ for(const r of matches){const b=document.createElement('button');b.type='button';b.className='class-catalog-result';const img=document.createElement('img');img.src='./'+r.icon+(r.type==='편린'?'?v=322':r.tooltip?'?v=199':'');img.alt='';const label=document.createElement('span');label.textContent=r.name;label.style.setProperty('color',itemRarityColor(r),'important');label.style.setProperty('-webkit-text-fill-color',itemRarityColor(r),'important');const small=document.createElement('small');small.textContent=r.job||r.stats[0]||r.type;b.append(img,label,small);b.addEventListener('click',()=>{if(categorySelect?.value!==classCatalogCategory(r)){refresh();return;}input.value=r.name;classCatalogSyncGrade(id,true);status.textContent=`아이템 DB 연결 완료 · 등급 자동 입력 (${r.grade})`;results.hidden=true;const price=document.getElementById(priceId);if(!price.value&&typeof db!=='undefined'){const tiers=(db.tiers||[]).filter(t=>(r.type==='스킬북'?itemDisplayName(t.name).trim().replace(/^스킬북\s*[-–—]?\s*/, ''):itemDisplayName(t.name).trim())===r.name&&(!t.grade||t.grade===r.grade));if(tiers.length===1)price.value=Number(tiers[0].price)||0;} });results.append(b);}
  };
  classCatalogForms.get(id).refresh=refresh;categorySelect?.addEventListener('change',refresh);input.addEventListener('compositionend',refresh);input.addEventListener('input',refresh);input.addEventListener('focus',refresh);document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target)&&e.target!==input)results.hidden=true;});
 }
@@ -1205,7 +1220,7 @@ function classCatalogStart(){
  document.addEventListener('focusin',e=>{const el=trigger(e);if(el&&el.matches(':focus-visible')&&active!==el)open(el);});
  document.addEventListener('focusout',e=>{const el=trigger(e);if(el&&el===active&&el.matches(':focus-visible'))close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&trigger(e)){e.preventDefault();open(trigger(e));}});window.addEventListener('scroll',e=>{if(!(powerActive&&(e.target===tip||(e.target instanceof Element&&tip.contains(e.target)))))close();},true);window.addEventListener('resize',close);
- fetch('./data/items.json?v=322',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(rows=>{if(!Array.isArray(rows))throw Error('catalog format');classCatalogItems=rows.filter(r=>r.name&&Array.isArray(r.stats)&&r.icon);classCatalogByName=new Map(classCatalogItems.map(r=>[r.name,r]));for(const f of classCatalogForms.values()){if(f.input===document.activeElement&&f.input.value.trim())f.refresh();}if(typeof renderItems==='function'&&typeof db!=='undefined'&&Array.isArray(db.items)){renderItems();if(document.getElementById('class-v323-admin-item-list-wrap')?.open&&typeof renderAdminItemList==='function')renderAdminItemList();}}).catch(()=>{classCatalogLoadError=true;});
+ fetch('./data/items.json?v=322',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(rows=>{if(!Array.isArray(rows))throw Error('catalog format');classCatalogItems=rows.filter(r=>r.name&&Array.isArray(r.stats)&&r.icon);classCatalogByName=new Map(classCatalogItems.map(r=>[r.name,r]));for(const [id,f] of classCatalogForms.entries()){if(f.input.value.trim()){classCatalogSyncGrade(id);if(f.input===document.activeElement)f.refresh();}}if(typeof renderItems==='function'&&typeof db!=='undefined'&&Array.isArray(db.items)){renderItems();if(document.getElementById('class-v323-admin-item-list-wrap')?.open&&typeof renderAdminItemList==='function')renderAdminItemList();}}).catch(()=>{classCatalogLoadError=true;});
 }
 document.addEventListener('DOMContentLoaded',classCatalogStart,{once:true});
 </script>
@@ -4553,6 +4568,7 @@ const kstWeek=calendarWeekKey();
             renderItems();
         }
         function addNewItem() {
+            classCatalogSyncGrade('new-item-name');
             const name = classCatalogFormName("new-item-name");
             const category = document.getElementById('new-item-cat').value;
             const grade = document.getElementById('new-item-grade').value;
@@ -7299,6 +7315,7 @@ function classV150OpenItemEdit(itemId){
   classCatalogPrepareEdit(item);
   document.getElementById('class-v150-category').value=['장비','스킬북','편린','기타'].includes(item.category)?item.category:'기타';
   document.getElementById('class-v150-grade').value=item.grade||itemRarity(item.name)||'';
+  classCatalogSyncGrade('class-v150-name');
   document.getElementById('class-v150-price').value=Number(item.price||0);
   document.getElementById('class-v150-status').value=item.distributed?'completed':'waiting';
   document.getElementById('class-v150-item-modal').hidden=false;
@@ -7314,6 +7331,7 @@ async function classV150SaveItemEdit(ev){
   if(typeof isCurrentAdmin!=='function'||!isCurrentAdmin()){alert('운영진 이상만 수정할 수 있습니다.');return;}
   const item=db.items.find(i=>String(i.id)===classV150EditingItemId);
   if(!item){alert('아이템을 찾지 못했습니다.');return;}
+  classCatalogSyncGrade('class-v150-name');
   const name=classCatalogFormName("class-v150-name");
   const category=document.getElementById('class-v150-category').value;
   const grade=document.getElementById('class-v150-grade').value;

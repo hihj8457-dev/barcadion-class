@@ -8935,5 +8935,3971 @@
     "category": "스킬북",
     "stats": [],
     "icon": "assets/skills/assassin_17_icon.webp"
+  },
+  {
+    "id": "power_01_1",
+    "name": "인도의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "인도의 성흔",
+    "fragment": 1,
+    "stats": [
+      "공격력 30",
+      "명중 15"
+    ],
+    "icon": "assets/powers/power_01.webp"
+  },
+  {
+    "id": "power_01_2",
+    "name": "인도의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "인도의 성흔",
+    "fragment": 2,
+    "stats": [
+      "공격력 30",
+      "명중 15"
+    ],
+    "icon": "assets/powers/power_01.webp"
+  },
+  {
+    "id": "power_01_3",
+    "name": "인도의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "인도의 성흔",
+    "fragment": 3,
+    "stats": [
+      "공격력 30",
+      "명중 15"
+    ],
+    "icon": "assets/powers/power_01.webp"
+  },
+  {
+    "id": "power_01_4",
+    "name": "인도의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "인도의 성흔",
+    "fragment": 4,
+    "stats": [
+      "공격력 30",
+      "명중 15"
+    ],
+    "icon": "assets/powers/power_01.webp"
+  },
+  {
+    "id": "power_01_5",
+    "name": "인도의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "인도의 성흔",
+    "fragment": 5,
+    "stats": [
+      "공격력 30",
+      "명중 15"
+    ],
+    "icon": "assets/powers/power_01.webp"
+  },
+  {
+    "id": "power_01_6",
+    "name": "인도의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "인도의 성흔",
+    "fragment": 6,
+    "stats": [
+      "공격력 30",
+      "명중 15"
+    ],
+    "icon": "assets/powers/power_01.webp"
+  },
+  {
+    "id": "power_02_1",
+    "name": "종말의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종말의 성흔",
+    "fragment": 1,
+    "stats": [
+      "방어력 30",
+      "회피 15"
+    ],
+    "icon": "assets/powers/power_02.webp"
+  },
+  {
+    "id": "power_02_2",
+    "name": "종말의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종말의 성흔",
+    "fragment": 2,
+    "stats": [
+      "방어력 30",
+      "회피 15"
+    ],
+    "icon": "assets/powers/power_02.webp"
+  },
+  {
+    "id": "power_02_3",
+    "name": "종말의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종말의 성흔",
+    "fragment": 3,
+    "stats": [
+      "방어력 30",
+      "회피 15"
+    ],
+    "icon": "assets/powers/power_02.webp"
+  },
+  {
+    "id": "power_02_4",
+    "name": "종말의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종말의 성흔",
+    "fragment": 4,
+    "stats": [
+      "방어력 30",
+      "회피 15"
+    ],
+    "icon": "assets/powers/power_02.webp"
+  },
+  {
+    "id": "power_02_5",
+    "name": "종말의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종말의 성흔",
+    "fragment": 5,
+    "stats": [
+      "방어력 30",
+      "회피 15"
+    ],
+    "icon": "assets/powers/power_02.webp"
+  },
+  {
+    "id": "power_02_6",
+    "name": "종말의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종말의 성흔",
+    "fragment": 6,
+    "stats": [
+      "방어력 30",
+      "회피 15"
+    ],
+    "icon": "assets/powers/power_02.webp"
+  },
+  {
+    "id": "power_03_1",
+    "name": "개화의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "개화의 성흔",
+    "fragment": 1,
+    "stats": [
+      "PvP 공격력 45",
+      "MP 회복 10",
+      "PvP 방어력 45"
+    ],
+    "icon": "assets/powers/power_03.webp",
+    "setSkill": {
+      "name": "탐지",
+      "kind": "특수",
+      "icon": "assets/powers/power_03_skill.webp",
+      "description": "자신 주변의 시야를 밝히고, 은신한 적과 숨겨진 덫을 탐지합니다.",
+      "details": [],
+      "mp": 300,
+      "cooldown": 45
+    }
+  },
+  {
+    "id": "power_03_2",
+    "name": "개화의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "개화의 성흔",
+    "fragment": 2,
+    "stats": [
+      "PvP 공격력 45",
+      "MP 회복 10",
+      "PvP 방어력 45"
+    ],
+    "icon": "assets/powers/power_03.webp",
+    "setSkill": {
+      "name": "탐지",
+      "kind": "특수",
+      "icon": "assets/powers/power_03_skill.webp",
+      "description": "자신 주변의 시야를 밝히고, 은신한 적과 숨겨진 덫을 탐지합니다.",
+      "details": [],
+      "mp": 300,
+      "cooldown": 45
+    }
+  },
+  {
+    "id": "power_03_3",
+    "name": "개화의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "개화의 성흔",
+    "fragment": 3,
+    "stats": [
+      "PvP 공격력 45",
+      "MP 회복 10",
+      "PvP 방어력 45"
+    ],
+    "icon": "assets/powers/power_03.webp",
+    "setSkill": {
+      "name": "탐지",
+      "kind": "특수",
+      "icon": "assets/powers/power_03_skill.webp",
+      "description": "자신 주변의 시야를 밝히고, 은신한 적과 숨겨진 덫을 탐지합니다.",
+      "details": [],
+      "mp": 300,
+      "cooldown": 45
+    }
+  },
+  {
+    "id": "power_03_4",
+    "name": "개화의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "개화의 성흔",
+    "fragment": 4,
+    "stats": [
+      "PvP 공격력 45",
+      "MP 회복 10",
+      "PvP 방어력 45"
+    ],
+    "icon": "assets/powers/power_03.webp",
+    "setSkill": {
+      "name": "탐지",
+      "kind": "특수",
+      "icon": "assets/powers/power_03_skill.webp",
+      "description": "자신 주변의 시야를 밝히고, 은신한 적과 숨겨진 덫을 탐지합니다.",
+      "details": [],
+      "mp": 300,
+      "cooldown": 45
+    }
+  },
+  {
+    "id": "power_03_5",
+    "name": "개화의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "개화의 성흔",
+    "fragment": 5,
+    "stats": [
+      "PvP 공격력 45",
+      "MP 회복 10",
+      "PvP 방어력 45"
+    ],
+    "icon": "assets/powers/power_03.webp",
+    "setSkill": {
+      "name": "탐지",
+      "kind": "특수",
+      "icon": "assets/powers/power_03_skill.webp",
+      "description": "자신 주변의 시야를 밝히고, 은신한 적과 숨겨진 덫을 탐지합니다.",
+      "details": [],
+      "mp": 300,
+      "cooldown": 45
+    }
+  },
+  {
+    "id": "power_03_6",
+    "name": "개화의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "개화의 성흔",
+    "fragment": 6,
+    "stats": [
+      "PvP 공격력 45",
+      "MP 회복 10",
+      "PvP 방어력 45"
+    ],
+    "icon": "assets/powers/power_03.webp",
+    "setSkill": {
+      "name": "탐지",
+      "kind": "특수",
+      "icon": "assets/powers/power_03_skill.webp",
+      "description": "자신 주변의 시야를 밝히고, 은신한 적과 숨겨진 덫을 탐지합니다.",
+      "details": [],
+      "mp": 300,
+      "cooldown": 45
+    }
+  },
+  {
+    "id": "power_04_1",
+    "name": "로다르크의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로다르크의 성흔",
+    "fragment": 1,
+    "stats": [
+      "공격 속도 3%",
+      "근거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_04.webp",
+    "setSkill": {
+      "name": "전사의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_04_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "근거리 공격력 50",
+        "근거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_04_2",
+    "name": "로다르크의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로다르크의 성흔",
+    "fragment": 2,
+    "stats": [
+      "공격 속도 3%",
+      "근거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_04.webp",
+    "setSkill": {
+      "name": "전사의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_04_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "근거리 공격력 50",
+        "근거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_04_3",
+    "name": "로다르크의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로다르크의 성흔",
+    "fragment": 3,
+    "stats": [
+      "공격 속도 3%",
+      "근거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_04.webp",
+    "setSkill": {
+      "name": "전사의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_04_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "근거리 공격력 50",
+        "근거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_04_4",
+    "name": "로다르크의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로다르크의 성흔",
+    "fragment": 4,
+    "stats": [
+      "공격 속도 3%",
+      "근거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_04.webp",
+    "setSkill": {
+      "name": "전사의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_04_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "근거리 공격력 50",
+        "근거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_04_5",
+    "name": "로다르크의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로다르크의 성흔",
+    "fragment": 5,
+    "stats": [
+      "공격 속도 3%",
+      "근거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_04.webp",
+    "setSkill": {
+      "name": "전사의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_04_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "근거리 공격력 50",
+        "근거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_04_6",
+    "name": "로다르크의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로다르크의 성흔",
+    "fragment": 6,
+    "stats": [
+      "공격 속도 3%",
+      "근거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_04.webp",
+    "setSkill": {
+      "name": "전사의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_04_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "근거리 공격력 50",
+        "근거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_05_1",
+    "name": "바르수스의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바르수스의 성흔",
+    "fragment": 1,
+    "stats": [
+      "공격 속도 3%",
+      "원거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_05.webp",
+    "setSkill": {
+      "name": "사수의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_05_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "원거리 공격력 50",
+        "원거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_05_2",
+    "name": "바르수스의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바르수스의 성흔",
+    "fragment": 2,
+    "stats": [
+      "공격 속도 3%",
+      "원거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_05.webp",
+    "setSkill": {
+      "name": "사수의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_05_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "원거리 공격력 50",
+        "원거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_05_3",
+    "name": "바르수스의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바르수스의 성흔",
+    "fragment": 3,
+    "stats": [
+      "공격 속도 3%",
+      "원거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_05.webp",
+    "setSkill": {
+      "name": "사수의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_05_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "원거리 공격력 50",
+        "원거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_05_4",
+    "name": "바르수스의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바르수스의 성흔",
+    "fragment": 4,
+    "stats": [
+      "공격 속도 3%",
+      "원거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_05.webp",
+    "setSkill": {
+      "name": "사수의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_05_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "원거리 공격력 50",
+        "원거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_05_5",
+    "name": "바르수스의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바르수스의 성흔",
+    "fragment": 5,
+    "stats": [
+      "공격 속도 3%",
+      "원거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_05.webp",
+    "setSkill": {
+      "name": "사수의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_05_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "원거리 공격력 50",
+        "원거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_05_6",
+    "name": "바르수스의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바르수스의 성흔",
+    "fragment": 6,
+    "stats": [
+      "공격 속도 3%",
+      "원거리 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_05.webp",
+    "setSkill": {
+      "name": "사수의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_05_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "원거리 공격력 50",
+        "원거리 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_06_1",
+    "name": "제로드의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제로드의 성흔",
+    "fragment": 1,
+    "stats": [
+      "공격 속도 3%",
+      "마법 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_06.webp",
+    "setSkill": {
+      "name": "마력의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_06_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "마법 공격력 50",
+        "마법 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_06_2",
+    "name": "제로드의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제로드의 성흔",
+    "fragment": 2,
+    "stats": [
+      "공격 속도 3%",
+      "마법 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_06.webp",
+    "setSkill": {
+      "name": "마력의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_06_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "마법 공격력 50",
+        "마법 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_06_3",
+    "name": "제로드의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제로드의 성흔",
+    "fragment": 3,
+    "stats": [
+      "공격 속도 3%",
+      "마법 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_06.webp",
+    "setSkill": {
+      "name": "마력의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_06_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "마법 공격력 50",
+        "마법 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_06_4",
+    "name": "제로드의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제로드의 성흔",
+    "fragment": 4,
+    "stats": [
+      "공격 속도 3%",
+      "마법 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_06.webp",
+    "setSkill": {
+      "name": "마력의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_06_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "마법 공격력 50",
+        "마법 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_06_5",
+    "name": "제로드의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제로드의 성흔",
+    "fragment": 5,
+    "stats": [
+      "공격 속도 3%",
+      "마법 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_06.webp",
+    "setSkill": {
+      "name": "마력의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_06_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "마법 공격력 50",
+        "마법 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_06_6",
+    "name": "제로드의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제로드의 성흔",
+    "fragment": 6,
+    "stats": [
+      "공격 속도 3%",
+      "마법 치명타 50",
+      "최대 HP 350"
+    ],
+    "icon": "assets/powers/power_06.webp",
+    "setSkill": {
+      "name": "마력의 혼",
+      "kind": "발동",
+      "icon": "assets/powers/power_06_skill.webp",
+      "description": "일반 공격 적중 시 일정 시간 동안 자신의 공격력과 명중이 증가합니다.",
+      "details": [
+        "공격 시전 시 10초 동안 자신의 능력치 증가",
+        "마법 공격력 50",
+        "마법 명중 25"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_07_1",
+    "name": "엘바론의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘바론의 성흔",
+    "fragment": 1,
+    "stats": [
+      "회피 20",
+      "치명타 저항 50",
+      "관통 저항 30"
+    ],
+    "icon": "assets/powers/power_07.webp",
+    "setSkill": {
+      "name": "인내",
+      "kind": "발동",
+      "icon": "assets/powers/power_07_skill.webp",
+      "description": "자신의 현재 HP가 50% 이하일 때 자신의 능력치 증가",
+      "details": [
+        "최종 피해 증폭 저항 5%"
+      ]
+    }
+  },
+  {
+    "id": "power_07_2",
+    "name": "엘바론의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘바론의 성흔",
+    "fragment": 2,
+    "stats": [
+      "회피 20",
+      "치명타 저항 50",
+      "관통 저항 30"
+    ],
+    "icon": "assets/powers/power_07.webp",
+    "setSkill": {
+      "name": "인내",
+      "kind": "발동",
+      "icon": "assets/powers/power_07_skill.webp",
+      "description": "자신의 현재 HP가 50% 이하일 때 자신의 능력치 증가",
+      "details": [
+        "최종 피해 증폭 저항 5%"
+      ]
+    }
+  },
+  {
+    "id": "power_07_3",
+    "name": "엘바론의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘바론의 성흔",
+    "fragment": 3,
+    "stats": [
+      "회피 20",
+      "치명타 저항 50",
+      "관통 저항 30"
+    ],
+    "icon": "assets/powers/power_07.webp",
+    "setSkill": {
+      "name": "인내",
+      "kind": "발동",
+      "icon": "assets/powers/power_07_skill.webp",
+      "description": "자신의 현재 HP가 50% 이하일 때 자신의 능력치 증가",
+      "details": [
+        "최종 피해 증폭 저항 5%"
+      ]
+    }
+  },
+  {
+    "id": "power_07_4",
+    "name": "엘바론의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘바론의 성흔",
+    "fragment": 4,
+    "stats": [
+      "회피 20",
+      "치명타 저항 50",
+      "관통 저항 30"
+    ],
+    "icon": "assets/powers/power_07.webp",
+    "setSkill": {
+      "name": "인내",
+      "kind": "발동",
+      "icon": "assets/powers/power_07_skill.webp",
+      "description": "자신의 현재 HP가 50% 이하일 때 자신의 능력치 증가",
+      "details": [
+        "최종 피해 증폭 저항 5%"
+      ]
+    }
+  },
+  {
+    "id": "power_07_5",
+    "name": "엘바론의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘바론의 성흔",
+    "fragment": 5,
+    "stats": [
+      "회피 20",
+      "치명타 저항 50",
+      "관통 저항 30"
+    ],
+    "icon": "assets/powers/power_07.webp",
+    "setSkill": {
+      "name": "인내",
+      "kind": "발동",
+      "icon": "assets/powers/power_07_skill.webp",
+      "description": "자신의 현재 HP가 50% 이하일 때 자신의 능력치 증가",
+      "details": [
+        "최종 피해 증폭 저항 5%"
+      ]
+    }
+  },
+  {
+    "id": "power_07_6",
+    "name": "엘바론의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘바론의 성흔",
+    "fragment": 6,
+    "stats": [
+      "회피 20",
+      "치명타 저항 50",
+      "관통 저항 30"
+    ],
+    "icon": "assets/powers/power_07.webp",
+    "setSkill": {
+      "name": "인내",
+      "kind": "발동",
+      "icon": "assets/powers/power_07_skill.webp",
+      "description": "자신의 현재 HP가 50% 이하일 때 자신의 능력치 증가",
+      "details": [
+        "최종 피해 증폭 저항 5%"
+      ]
+    }
+  },
+  {
+    "id": "power_08_1",
+    "name": "페트리오스의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "페트리오스의 성흔",
+    "fragment": 1,
+    "stats": [
+      "PvE 회피 20",
+      "물약 회복량 3",
+      "일반 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_08.webp",
+    "setSkill": {
+      "name": "학살의 의지",
+      "kind": "발동",
+      "icon": "assets/powers/power_08_skill.webp",
+      "description": "일반 몬스터 처치 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "공격 속도 5%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_08_2",
+    "name": "페트리오스의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "페트리오스의 성흔",
+    "fragment": 2,
+    "stats": [
+      "PvE 회피 20",
+      "물약 회복량 3",
+      "일반 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_08.webp",
+    "setSkill": {
+      "name": "학살의 의지",
+      "kind": "발동",
+      "icon": "assets/powers/power_08_skill.webp",
+      "description": "일반 몬스터 처치 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "공격 속도 5%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_08_3",
+    "name": "페트리오스의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "페트리오스의 성흔",
+    "fragment": 3,
+    "stats": [
+      "PvE 회피 20",
+      "물약 회복량 3",
+      "일반 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_08.webp",
+    "setSkill": {
+      "name": "학살의 의지",
+      "kind": "발동",
+      "icon": "assets/powers/power_08_skill.webp",
+      "description": "일반 몬스터 처치 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "공격 속도 5%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_08_4",
+    "name": "페트리오스의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "페트리오스의 성흔",
+    "fragment": 4,
+    "stats": [
+      "PvE 회피 20",
+      "물약 회복량 3",
+      "일반 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_08.webp",
+    "setSkill": {
+      "name": "학살의 의지",
+      "kind": "발동",
+      "icon": "assets/powers/power_08_skill.webp",
+      "description": "일반 몬스터 처치 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "공격 속도 5%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_08_5",
+    "name": "페트리오스의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "페트리오스의 성흔",
+    "fragment": 5,
+    "stats": [
+      "PvE 회피 20",
+      "물약 회복량 3",
+      "일반 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_08.webp",
+    "setSkill": {
+      "name": "학살의 의지",
+      "kind": "발동",
+      "icon": "assets/powers/power_08_skill.webp",
+      "description": "일반 몬스터 처치 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "공격 속도 5%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_08_6",
+    "name": "페트리오스의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "페트리오스의 성흔",
+    "fragment": 6,
+    "stats": [
+      "PvE 회피 20",
+      "물약 회복량 3",
+      "일반 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_08.webp",
+    "setSkill": {
+      "name": "학살의 의지",
+      "kind": "발동",
+      "icon": "assets/powers/power_08_skill.webp",
+      "description": "일반 몬스터 처치 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "공격 속도 5%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_09_1",
+    "name": "세라니스의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "세라니스의 성흔",
+    "fragment": 1,
+    "stats": [
+      "PvE 공격력 45",
+      "MP 회복 10",
+      "보스 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_09.webp",
+    "setSkill": {
+      "name": "맹공",
+      "kind": "발동",
+      "icon": "assets/powers/power_09_skill.webp",
+      "description": "피격 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "보스 몬스터 피해 감소 10%"
+      ],
+      "cooldown": 30
+    }
+  },
+  {
+    "id": "power_09_2",
+    "name": "세라니스의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "세라니스의 성흔",
+    "fragment": 2,
+    "stats": [
+      "PvE 공격력 45",
+      "MP 회복 10",
+      "보스 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_09.webp",
+    "setSkill": {
+      "name": "맹공",
+      "kind": "발동",
+      "icon": "assets/powers/power_09_skill.webp",
+      "description": "피격 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "보스 몬스터 피해 감소 10%"
+      ],
+      "cooldown": 30
+    }
+  },
+  {
+    "id": "power_09_3",
+    "name": "세라니스의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "세라니스의 성흔",
+    "fragment": 3,
+    "stats": [
+      "PvE 공격력 45",
+      "MP 회복 10",
+      "보스 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_09.webp",
+    "setSkill": {
+      "name": "맹공",
+      "kind": "발동",
+      "icon": "assets/powers/power_09_skill.webp",
+      "description": "피격 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "보스 몬스터 피해 감소 10%"
+      ],
+      "cooldown": 30
+    }
+  },
+  {
+    "id": "power_09_4",
+    "name": "세라니스의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "세라니스의 성흔",
+    "fragment": 4,
+    "stats": [
+      "PvE 공격력 45",
+      "MP 회복 10",
+      "보스 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_09.webp",
+    "setSkill": {
+      "name": "맹공",
+      "kind": "발동",
+      "icon": "assets/powers/power_09_skill.webp",
+      "description": "피격 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "보스 몬스터 피해 감소 10%"
+      ],
+      "cooldown": 30
+    }
+  },
+  {
+    "id": "power_09_5",
+    "name": "세라니스의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "세라니스의 성흔",
+    "fragment": 5,
+    "stats": [
+      "PvE 공격력 45",
+      "MP 회복 10",
+      "보스 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_09.webp",
+    "setSkill": {
+      "name": "맹공",
+      "kind": "발동",
+      "icon": "assets/powers/power_09_skill.webp",
+      "description": "피격 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "보스 몬스터 피해 감소 10%"
+      ],
+      "cooldown": 30
+    }
+  },
+  {
+    "id": "power_09_6",
+    "name": "세라니스의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "세라니스의 성흔",
+    "fragment": 6,
+    "stats": [
+      "PvE 공격력 45",
+      "MP 회복 10",
+      "보스 몬스터 피해 5%"
+    ],
+    "icon": "assets/powers/power_09.webp",
+    "setSkill": {
+      "name": "맹공",
+      "kind": "발동",
+      "icon": "assets/powers/power_09_skill.webp",
+      "description": "피격 시 10초 동안 자신의 능력치 증가",
+      "details": [
+        "보스 몬스터 피해 감소 10%"
+      ],
+      "cooldown": 30
+    }
+  },
+  {
+    "id": "power_10_1",
+    "name": "실피에라의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "실피에라의 성흔",
+    "fragment": 1,
+    "stats": [
+      "스킬 공격력 45",
+      "화상 적중 3%",
+      "화상 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_10.webp",
+    "setSkill": {
+      "name": "발화점",
+      "kind": "공격",
+      "icon": "assets/powers/power_10_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 확률로 발화 상태를 부여합니다. 발화 상태인 대상에게 화상이 적용되면 추가 피해를 입히며 발화 상태가 제거됩니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "60% 확률로 5초 동안 발화 적용",
+        "발화 추가 피해량: 공격력의 80% 피해"
+      ],
+      "mp": 365,
+      "cooldown": 77
+    }
+  },
+  {
+    "id": "power_10_2",
+    "name": "실피에라의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "실피에라의 성흔",
+    "fragment": 2,
+    "stats": [
+      "스킬 공격력 45",
+      "화상 적중 3%",
+      "화상 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_10.webp",
+    "setSkill": {
+      "name": "발화점",
+      "kind": "공격",
+      "icon": "assets/powers/power_10_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 확률로 발화 상태를 부여합니다. 발화 상태인 대상에게 화상이 적용되면 추가 피해를 입히며 발화 상태가 제거됩니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "60% 확률로 5초 동안 발화 적용",
+        "발화 추가 피해량: 공격력의 80% 피해"
+      ],
+      "mp": 365,
+      "cooldown": 77
+    }
+  },
+  {
+    "id": "power_10_3",
+    "name": "실피에라의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "실피에라의 성흔",
+    "fragment": 3,
+    "stats": [
+      "스킬 공격력 45",
+      "화상 적중 3%",
+      "화상 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_10.webp",
+    "setSkill": {
+      "name": "발화점",
+      "kind": "공격",
+      "icon": "assets/powers/power_10_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 확률로 발화 상태를 부여합니다. 발화 상태인 대상에게 화상이 적용되면 추가 피해를 입히며 발화 상태가 제거됩니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "60% 확률로 5초 동안 발화 적용",
+        "발화 추가 피해량: 공격력의 80% 피해"
+      ],
+      "mp": 365,
+      "cooldown": 77
+    }
+  },
+  {
+    "id": "power_10_4",
+    "name": "실피에라의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "실피에라의 성흔",
+    "fragment": 4,
+    "stats": [
+      "스킬 공격력 45",
+      "화상 적중 3%",
+      "화상 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_10.webp",
+    "setSkill": {
+      "name": "발화점",
+      "kind": "공격",
+      "icon": "assets/powers/power_10_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 확률로 발화 상태를 부여합니다. 발화 상태인 대상에게 화상이 적용되면 추가 피해를 입히며 발화 상태가 제거됩니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "60% 확률로 5초 동안 발화 적용",
+        "발화 추가 피해량: 공격력의 80% 피해"
+      ],
+      "mp": 365,
+      "cooldown": 77
+    }
+  },
+  {
+    "id": "power_10_5",
+    "name": "실피에라의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "실피에라의 성흔",
+    "fragment": 5,
+    "stats": [
+      "스킬 공격력 45",
+      "화상 적중 3%",
+      "화상 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_10.webp",
+    "setSkill": {
+      "name": "발화점",
+      "kind": "공격",
+      "icon": "assets/powers/power_10_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 확률로 발화 상태를 부여합니다. 발화 상태인 대상에게 화상이 적용되면 추가 피해를 입히며 발화 상태가 제거됩니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "60% 확률로 5초 동안 발화 적용",
+        "발화 추가 피해량: 공격력의 80% 피해"
+      ],
+      "mp": 365,
+      "cooldown": 77
+    }
+  },
+  {
+    "id": "power_10_6",
+    "name": "실피에라의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "실피에라의 성흔",
+    "fragment": 6,
+    "stats": [
+      "스킬 공격력 45",
+      "화상 적중 3%",
+      "화상 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_10.webp",
+    "setSkill": {
+      "name": "발화점",
+      "kind": "공격",
+      "icon": "assets/powers/power_10_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 확률로 발화 상태를 부여합니다. 발화 상태인 대상에게 화상이 적용되면 추가 피해를 입히며 발화 상태가 제거됩니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "60% 확률로 5초 동안 발화 적용",
+        "발화 추가 피해량: 공격력의 80% 피해"
+      ],
+      "mp": 365,
+      "cooldown": 77
+    }
+  },
+  {
+    "id": "power_11_1",
+    "name": "로레나의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로레나의 성흔",
+    "fragment": 1,
+    "stats": [
+      "마법 명중 25",
+      "마법 치명타 피해 2%",
+      "MP 소모량 감소 2%"
+    ],
+    "icon": "assets/powers/power_11.webp",
+    "setSkill": {
+      "name": "극한의 고통",
+      "kind": "공격",
+      "icon": "assets/powers/power_11_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 시간 동안 상처 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "5초 동안 상처 적용",
+        "모든 회복량 -40%"
+      ],
+      "mp": 401,
+      "cooldown": 80
+    }
+  },
+  {
+    "id": "power_11_2",
+    "name": "로레나의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로레나의 성흔",
+    "fragment": 2,
+    "stats": [
+      "마법 명중 25",
+      "마법 치명타 피해 2%",
+      "MP 소모량 감소 2%"
+    ],
+    "icon": "assets/powers/power_11.webp",
+    "setSkill": {
+      "name": "극한의 고통",
+      "kind": "공격",
+      "icon": "assets/powers/power_11_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 시간 동안 상처 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "5초 동안 상처 적용",
+        "모든 회복량 -40%"
+      ],
+      "mp": 401,
+      "cooldown": 80
+    }
+  },
+  {
+    "id": "power_11_3",
+    "name": "로레나의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로레나의 성흔",
+    "fragment": 3,
+    "stats": [
+      "마법 명중 25",
+      "마법 치명타 피해 2%",
+      "MP 소모량 감소 2%"
+    ],
+    "icon": "assets/powers/power_11.webp",
+    "setSkill": {
+      "name": "극한의 고통",
+      "kind": "공격",
+      "icon": "assets/powers/power_11_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 시간 동안 상처 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "5초 동안 상처 적용",
+        "모든 회복량 -40%"
+      ],
+      "mp": 401,
+      "cooldown": 80
+    }
+  },
+  {
+    "id": "power_11_4",
+    "name": "로레나의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로레나의 성흔",
+    "fragment": 4,
+    "stats": [
+      "마법 명중 25",
+      "마법 치명타 피해 2%",
+      "MP 소모량 감소 2%"
+    ],
+    "icon": "assets/powers/power_11.webp",
+    "setSkill": {
+      "name": "극한의 고통",
+      "kind": "공격",
+      "icon": "assets/powers/power_11_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 시간 동안 상처 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "5초 동안 상처 적용",
+        "모든 회복량 -40%"
+      ],
+      "mp": 401,
+      "cooldown": 80
+    }
+  },
+  {
+    "id": "power_11_5",
+    "name": "로레나의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로레나의 성흔",
+    "fragment": 5,
+    "stats": [
+      "마법 명중 25",
+      "마법 치명타 피해 2%",
+      "MP 소모량 감소 2%"
+    ],
+    "icon": "assets/powers/power_11.webp",
+    "setSkill": {
+      "name": "극한의 고통",
+      "kind": "공격",
+      "icon": "assets/powers/power_11_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 시간 동안 상처 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "5초 동안 상처 적용",
+        "모든 회복량 -40%"
+      ],
+      "mp": 401,
+      "cooldown": 80
+    }
+  },
+  {
+    "id": "power_11_6",
+    "name": "로레나의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "로레나의 성흔",
+    "fragment": 6,
+    "stats": [
+      "마법 명중 25",
+      "마법 치명타 피해 2%",
+      "MP 소모량 감소 2%"
+    ],
+    "icon": "assets/powers/power_11.webp",
+    "setSkill": {
+      "name": "극한의 고통",
+      "kind": "공격",
+      "icon": "assets/powers/power_11_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 일정 시간 동안 상처 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 575%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "5초 동안 상처 적용",
+        "모든 회복량 -40%"
+      ],
+      "mp": 401,
+      "cooldown": 80
+    }
+  },
+  {
+    "id": "power_12_1",
+    "name": "게르트루드의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "게르트루드의 성흔",
+    "fragment": 1,
+    "stats": [
+      "원거리 명중 25",
+      "원거리 치명타 피해 2%",
+      "최대 MP 100"
+    ],
+    "icon": "assets/powers/power_12.webp",
+    "setSkill": {
+      "name": "꿈나라",
+      "kind": "공격",
+      "icon": "assets/powers/power_12_skill.webp",
+      "description": "주변 적에게 피해를 입히고 2초 후 피해를 받은 대상에게 수면 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 570%",
+        "사거리 4m",
+        "적중 대상 수 7",
+        "스킬 적중 대상은 2초 뒤 70% 확률로 3초 동안 수면 적용",
+        "수면: 행동 불가, 피격 시 상태 해제"
+      ],
+      "mp": 470,
+      "cooldown": 85
+    }
+  },
+  {
+    "id": "power_12_2",
+    "name": "게르트루드의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "게르트루드의 성흔",
+    "fragment": 2,
+    "stats": [
+      "원거리 명중 25",
+      "원거리 치명타 피해 2%",
+      "최대 MP 100"
+    ],
+    "icon": "assets/powers/power_12.webp",
+    "setSkill": {
+      "name": "꿈나라",
+      "kind": "공격",
+      "icon": "assets/powers/power_12_skill.webp",
+      "description": "주변 적에게 피해를 입히고 2초 후 피해를 받은 대상에게 수면 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 570%",
+        "사거리 4m",
+        "적중 대상 수 7",
+        "스킬 적중 대상은 2초 뒤 70% 확률로 3초 동안 수면 적용",
+        "수면: 행동 불가, 피격 시 상태 해제"
+      ],
+      "mp": 470,
+      "cooldown": 85
+    }
+  },
+  {
+    "id": "power_12_3",
+    "name": "게르트루드의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "게르트루드의 성흔",
+    "fragment": 3,
+    "stats": [
+      "원거리 명중 25",
+      "원거리 치명타 피해 2%",
+      "최대 MP 100"
+    ],
+    "icon": "assets/powers/power_12.webp",
+    "setSkill": {
+      "name": "꿈나라",
+      "kind": "공격",
+      "icon": "assets/powers/power_12_skill.webp",
+      "description": "주변 적에게 피해를 입히고 2초 후 피해를 받은 대상에게 수면 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 570%",
+        "사거리 4m",
+        "적중 대상 수 7",
+        "스킬 적중 대상은 2초 뒤 70% 확률로 3초 동안 수면 적용",
+        "수면: 행동 불가, 피격 시 상태 해제"
+      ],
+      "mp": 470,
+      "cooldown": 85
+    }
+  },
+  {
+    "id": "power_12_4",
+    "name": "게르트루드의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "게르트루드의 성흔",
+    "fragment": 4,
+    "stats": [
+      "원거리 명중 25",
+      "원거리 치명타 피해 2%",
+      "최대 MP 100"
+    ],
+    "icon": "assets/powers/power_12.webp",
+    "setSkill": {
+      "name": "꿈나라",
+      "kind": "공격",
+      "icon": "assets/powers/power_12_skill.webp",
+      "description": "주변 적에게 피해를 입히고 2초 후 피해를 받은 대상에게 수면 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 570%",
+        "사거리 4m",
+        "적중 대상 수 7",
+        "스킬 적중 대상은 2초 뒤 70% 확률로 3초 동안 수면 적용",
+        "수면: 행동 불가, 피격 시 상태 해제"
+      ],
+      "mp": 470,
+      "cooldown": 85
+    }
+  },
+  {
+    "id": "power_12_5",
+    "name": "게르트루드의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "게르트루드의 성흔",
+    "fragment": 5,
+    "stats": [
+      "원거리 명중 25",
+      "원거리 치명타 피해 2%",
+      "최대 MP 100"
+    ],
+    "icon": "assets/powers/power_12.webp",
+    "setSkill": {
+      "name": "꿈나라",
+      "kind": "공격",
+      "icon": "assets/powers/power_12_skill.webp",
+      "description": "주변 적에게 피해를 입히고 2초 후 피해를 받은 대상에게 수면 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 570%",
+        "사거리 4m",
+        "적중 대상 수 7",
+        "스킬 적중 대상은 2초 뒤 70% 확률로 3초 동안 수면 적용",
+        "수면: 행동 불가, 피격 시 상태 해제"
+      ],
+      "mp": 470,
+      "cooldown": 85
+    }
+  },
+  {
+    "id": "power_12_6",
+    "name": "게르트루드의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "게르트루드의 성흔",
+    "fragment": 6,
+    "stats": [
+      "원거리 명중 25",
+      "원거리 치명타 피해 2%",
+      "최대 MP 100"
+    ],
+    "icon": "assets/powers/power_12.webp",
+    "setSkill": {
+      "name": "꿈나라",
+      "kind": "공격",
+      "icon": "assets/powers/power_12_skill.webp",
+      "description": "주변 적에게 피해를 입히고 2초 후 피해를 받은 대상에게 수면 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 570%",
+        "사거리 4m",
+        "적중 대상 수 7",
+        "스킬 적중 대상은 2초 뒤 70% 확률로 3초 동안 수면 적용",
+        "수면: 행동 불가, 피격 시 상태 해제"
+      ],
+      "mp": 470,
+      "cooldown": 85
+    }
+  },
+  {
+    "id": "power_13_1",
+    "name": "피라의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피라의 성흔",
+    "fragment": 1,
+    "stats": [
+      "일반 공격력 45",
+      "출혈 적중 3%",
+      "출혈 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_13.webp",
+    "setSkill": {
+      "name": "찢어진 상처",
+      "kind": "공격",
+      "icon": "assets/powers/power_13_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 출혈 상태를 부여합니다. 이미 출혈 상태인 대상인 경우 과다 출혈 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 675%",
+        "사거리 6m",
+        "70% 확률로 10초 동안 출혈 적용 (이미 출혈인 대상은 과다 출혈)",
+        "출혈: 매초 공격력의 18% 지속 피해",
+        "과다 출혈: 매초 공격력의 25% 지속 피해",
+        "과다 출혈 적중 시 10초 동안 대상의 이동 속도 -20%"
+      ],
+      "mp": 309,
+      "cooldown": 62
+    }
+  },
+  {
+    "id": "power_13_2",
+    "name": "피라의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피라의 성흔",
+    "fragment": 2,
+    "stats": [
+      "일반 공격력 45",
+      "출혈 적중 3%",
+      "출혈 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_13.webp",
+    "setSkill": {
+      "name": "찢어진 상처",
+      "kind": "공격",
+      "icon": "assets/powers/power_13_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 출혈 상태를 부여합니다. 이미 출혈 상태인 대상인 경우 과다 출혈 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 675%",
+        "사거리 6m",
+        "70% 확률로 10초 동안 출혈 적용 (이미 출혈인 대상은 과다 출혈)",
+        "출혈: 매초 공격력의 18% 지속 피해",
+        "과다 출혈: 매초 공격력의 25% 지속 피해",
+        "과다 출혈 적중 시 10초 동안 대상의 이동 속도 -20%"
+      ],
+      "mp": 309,
+      "cooldown": 62
+    }
+  },
+  {
+    "id": "power_13_3",
+    "name": "피라의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피라의 성흔",
+    "fragment": 3,
+    "stats": [
+      "일반 공격력 45",
+      "출혈 적중 3%",
+      "출혈 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_13.webp",
+    "setSkill": {
+      "name": "찢어진 상처",
+      "kind": "공격",
+      "icon": "assets/powers/power_13_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 출혈 상태를 부여합니다. 이미 출혈 상태인 대상인 경우 과다 출혈 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 675%",
+        "사거리 6m",
+        "70% 확률로 10초 동안 출혈 적용 (이미 출혈인 대상은 과다 출혈)",
+        "출혈: 매초 공격력의 18% 지속 피해",
+        "과다 출혈: 매초 공격력의 25% 지속 피해",
+        "과다 출혈 적중 시 10초 동안 대상의 이동 속도 -20%"
+      ],
+      "mp": 309,
+      "cooldown": 62
+    }
+  },
+  {
+    "id": "power_13_4",
+    "name": "피라의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피라의 성흔",
+    "fragment": 4,
+    "stats": [
+      "일반 공격력 45",
+      "출혈 적중 3%",
+      "출혈 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_13.webp",
+    "setSkill": {
+      "name": "찢어진 상처",
+      "kind": "공격",
+      "icon": "assets/powers/power_13_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 출혈 상태를 부여합니다. 이미 출혈 상태인 대상인 경우 과다 출혈 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 675%",
+        "사거리 6m",
+        "70% 확률로 10초 동안 출혈 적용 (이미 출혈인 대상은 과다 출혈)",
+        "출혈: 매초 공격력의 18% 지속 피해",
+        "과다 출혈: 매초 공격력의 25% 지속 피해",
+        "과다 출혈 적중 시 10초 동안 대상의 이동 속도 -20%"
+      ],
+      "mp": 309,
+      "cooldown": 62
+    }
+  },
+  {
+    "id": "power_13_5",
+    "name": "피라의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피라의 성흔",
+    "fragment": 5,
+    "stats": [
+      "일반 공격력 45",
+      "출혈 적중 3%",
+      "출혈 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_13.webp",
+    "setSkill": {
+      "name": "찢어진 상처",
+      "kind": "공격",
+      "icon": "assets/powers/power_13_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 출혈 상태를 부여합니다. 이미 출혈 상태인 대상인 경우 과다 출혈 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 675%",
+        "사거리 6m",
+        "70% 확률로 10초 동안 출혈 적용 (이미 출혈인 대상은 과다 출혈)",
+        "출혈: 매초 공격력의 18% 지속 피해",
+        "과다 출혈: 매초 공격력의 25% 지속 피해",
+        "과다 출혈 적중 시 10초 동안 대상의 이동 속도 -20%"
+      ],
+      "mp": 309,
+      "cooldown": 62
+    }
+  },
+  {
+    "id": "power_13_6",
+    "name": "피라의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피라의 성흔",
+    "fragment": 6,
+    "stats": [
+      "일반 공격력 45",
+      "출혈 적중 3%",
+      "출혈 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_13.webp",
+    "setSkill": {
+      "name": "찢어진 상처",
+      "kind": "공격",
+      "icon": "assets/powers/power_13_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 출혈 상태를 부여합니다. 이미 출혈 상태인 대상인 경우 과다 출혈 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 675%",
+        "사거리 6m",
+        "70% 확률로 10초 동안 출혈 적용 (이미 출혈인 대상은 과다 출혈)",
+        "출혈: 매초 공격력의 18% 지속 피해",
+        "과다 출혈: 매초 공격력의 25% 지속 피해",
+        "과다 출혈 적중 시 10초 동안 대상의 이동 속도 -20%"
+      ],
+      "mp": 309,
+      "cooldown": 62
+    }
+  },
+  {
+    "id": "power_14_1",
+    "name": "순환의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "순환의 성흔",
+    "fragment": 1,
+    "stats": [
+      "피해 감소 무시 10",
+      "HP 회복 10",
+      "관통 50"
+    ],
+    "icon": "assets/powers/power_14.webp",
+    "setSkill": {
+      "name": "선혈 흡수",
+      "kind": "공격",
+      "icon": "assets/powers/power_14_skill.webp",
+      "description": "단일 적에게 피해를 입히고 입힌 피해 일부를 자신의 HP로 회복합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 660%",
+        "사거리 2m",
+        "입힌 피해량의 50%만큼 자신의 HP 회복 (1회 최대 회복량 5,000)"
+      ],
+      "mp": 301,
+      "cooldown": 63
+    }
+  },
+  {
+    "id": "power_14_2",
+    "name": "순환의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "순환의 성흔",
+    "fragment": 2,
+    "stats": [
+      "피해 감소 무시 10",
+      "HP 회복 10",
+      "관통 50"
+    ],
+    "icon": "assets/powers/power_14.webp",
+    "setSkill": {
+      "name": "선혈 흡수",
+      "kind": "공격",
+      "icon": "assets/powers/power_14_skill.webp",
+      "description": "단일 적에게 피해를 입히고 입힌 피해 일부를 자신의 HP로 회복합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 660%",
+        "사거리 2m",
+        "입힌 피해량의 50%만큼 자신의 HP 회복 (1회 최대 회복량 5,000)"
+      ],
+      "mp": 301,
+      "cooldown": 63
+    }
+  },
+  {
+    "id": "power_14_3",
+    "name": "순환의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "순환의 성흔",
+    "fragment": 3,
+    "stats": [
+      "피해 감소 무시 10",
+      "HP 회복 10",
+      "관통 50"
+    ],
+    "icon": "assets/powers/power_14.webp",
+    "setSkill": {
+      "name": "선혈 흡수",
+      "kind": "공격",
+      "icon": "assets/powers/power_14_skill.webp",
+      "description": "단일 적에게 피해를 입히고 입힌 피해 일부를 자신의 HP로 회복합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 660%",
+        "사거리 2m",
+        "입힌 피해량의 50%만큼 자신의 HP 회복 (1회 최대 회복량 5,000)"
+      ],
+      "mp": 301,
+      "cooldown": 63
+    }
+  },
+  {
+    "id": "power_14_4",
+    "name": "순환의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "순환의 성흔",
+    "fragment": 4,
+    "stats": [
+      "피해 감소 무시 10",
+      "HP 회복 10",
+      "관통 50"
+    ],
+    "icon": "assets/powers/power_14.webp",
+    "setSkill": {
+      "name": "선혈 흡수",
+      "kind": "공격",
+      "icon": "assets/powers/power_14_skill.webp",
+      "description": "단일 적에게 피해를 입히고 입힌 피해 일부를 자신의 HP로 회복합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 660%",
+        "사거리 2m",
+        "입힌 피해량의 50%만큼 자신의 HP 회복 (1회 최대 회복량 5,000)"
+      ],
+      "mp": 301,
+      "cooldown": 63
+    }
+  },
+  {
+    "id": "power_14_5",
+    "name": "순환의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "순환의 성흔",
+    "fragment": 5,
+    "stats": [
+      "피해 감소 무시 10",
+      "HP 회복 10",
+      "관통 50"
+    ],
+    "icon": "assets/powers/power_14.webp",
+    "setSkill": {
+      "name": "선혈 흡수",
+      "kind": "공격",
+      "icon": "assets/powers/power_14_skill.webp",
+      "description": "단일 적에게 피해를 입히고 입힌 피해 일부를 자신의 HP로 회복합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 660%",
+        "사거리 2m",
+        "입힌 피해량의 50%만큼 자신의 HP 회복 (1회 최대 회복량 5,000)"
+      ],
+      "mp": 301,
+      "cooldown": 63
+    }
+  },
+  {
+    "id": "power_14_6",
+    "name": "순환의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "순환의 성흔",
+    "fragment": 6,
+    "stats": [
+      "피해 감소 무시 10",
+      "HP 회복 10",
+      "관통 50"
+    ],
+    "icon": "assets/powers/power_14.webp",
+    "setSkill": {
+      "name": "선혈 흡수",
+      "kind": "공격",
+      "icon": "assets/powers/power_14_skill.webp",
+      "description": "단일 적에게 피해를 입히고 입힌 피해 일부를 자신의 HP로 회복합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 660%",
+        "사거리 2m",
+        "입힌 피해량의 50%만큼 자신의 HP 회복 (1회 최대 회복량 5,000)"
+      ],
+      "mp": 301,
+      "cooldown": 63
+    }
+  },
+  {
+    "id": "power_15_1",
+    "name": "섭리의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "섭리의 성흔",
+    "fragment": 1,
+    "stats": [
+      "근거리 명중 25",
+      "근거리 치명타 피해 2%",
+      "최대 HP 500"
+    ],
+    "icon": "assets/powers/power_15.webp",
+    "setSkill": {
+      "name": "파멸",
+      "kind": "공격",
+      "icon": "assets/powers/power_15_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 무장 해제 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 635%",
+        "사거리 6m",
+        "70% 확률로 2초 동안 무장 해제 적용",
+        "무장 해제: 공격 및 스킬 사용 불가"
+      ],
+      "mp": 420,
+      "cooldown": 71
+    }
+  },
+  {
+    "id": "power_15_2",
+    "name": "섭리의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "섭리의 성흔",
+    "fragment": 2,
+    "stats": [
+      "근거리 명중 25",
+      "근거리 치명타 피해 2%",
+      "최대 HP 500"
+    ],
+    "icon": "assets/powers/power_15.webp",
+    "setSkill": {
+      "name": "파멸",
+      "kind": "공격",
+      "icon": "assets/powers/power_15_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 무장 해제 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 635%",
+        "사거리 6m",
+        "70% 확률로 2초 동안 무장 해제 적용",
+        "무장 해제: 공격 및 스킬 사용 불가"
+      ],
+      "mp": 420,
+      "cooldown": 71
+    }
+  },
+  {
+    "id": "power_15_3",
+    "name": "섭리의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "섭리의 성흔",
+    "fragment": 3,
+    "stats": [
+      "근거리 명중 25",
+      "근거리 치명타 피해 2%",
+      "최대 HP 500"
+    ],
+    "icon": "assets/powers/power_15.webp",
+    "setSkill": {
+      "name": "파멸",
+      "kind": "공격",
+      "icon": "assets/powers/power_15_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 무장 해제 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 635%",
+        "사거리 6m",
+        "70% 확률로 2초 동안 무장 해제 적용",
+        "무장 해제: 공격 및 스킬 사용 불가"
+      ],
+      "mp": 420,
+      "cooldown": 71
+    }
+  },
+  {
+    "id": "power_15_4",
+    "name": "섭리의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "섭리의 성흔",
+    "fragment": 4,
+    "stats": [
+      "근거리 명중 25",
+      "근거리 치명타 피해 2%",
+      "최대 HP 500"
+    ],
+    "icon": "assets/powers/power_15.webp",
+    "setSkill": {
+      "name": "파멸",
+      "kind": "공격",
+      "icon": "assets/powers/power_15_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 무장 해제 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 635%",
+        "사거리 6m",
+        "70% 확률로 2초 동안 무장 해제 적용",
+        "무장 해제: 공격 및 스킬 사용 불가"
+      ],
+      "mp": 420,
+      "cooldown": 71
+    }
+  },
+  {
+    "id": "power_15_5",
+    "name": "섭리의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "섭리의 성흔",
+    "fragment": 5,
+    "stats": [
+      "근거리 명중 25",
+      "근거리 치명타 피해 2%",
+      "최대 HP 500"
+    ],
+    "icon": "assets/powers/power_15.webp",
+    "setSkill": {
+      "name": "파멸",
+      "kind": "공격",
+      "icon": "assets/powers/power_15_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 무장 해제 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 635%",
+        "사거리 6m",
+        "70% 확률로 2초 동안 무장 해제 적용",
+        "무장 해제: 공격 및 스킬 사용 불가"
+      ],
+      "mp": 420,
+      "cooldown": 71
+    }
+  },
+  {
+    "id": "power_15_6",
+    "name": "섭리의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "섭리의 성흔",
+    "fragment": 6,
+    "stats": [
+      "근거리 명중 25",
+      "근거리 치명타 피해 2%",
+      "최대 HP 500"
+    ],
+    "icon": "assets/powers/power_15.webp",
+    "setSkill": {
+      "name": "파멸",
+      "kind": "공격",
+      "icon": "assets/powers/power_15_skill.webp",
+      "description": "단일 적에게 피해를 입히고 일정 확률로 무장 해제 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 635%",
+        "사거리 6m",
+        "70% 확률로 2초 동안 무장 해제 적용",
+        "무장 해제: 공격 및 스킬 사용 불가"
+      ],
+      "mp": 420,
+      "cooldown": 71
+    }
+  },
+  {
+    "id": "power_16_1",
+    "name": "소명의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "소명의 성흔",
+    "fragment": 1,
+    "stats": [
+      "시전 속도 3%",
+      "스킬 쿨타임 감소 2%",
+      "스킬 회피 30"
+    ],
+    "icon": "assets/powers/power_16.webp",
+    "setSkill": {
+      "name": "신속함",
+      "kind": "발동",
+      "icon": "assets/powers/power_16_skill.webp",
+      "description": "대쉬 사용 시 5초 동안 자신의 능력치 증가",
+      "details": [
+        "공격력 50",
+        "치명타 50",
+        "관통 20",
+        "이동 속도 10%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_16_2",
+    "name": "소명의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "소명의 성흔",
+    "fragment": 2,
+    "stats": [
+      "시전 속도 3%",
+      "스킬 쿨타임 감소 2%",
+      "스킬 회피 30"
+    ],
+    "icon": "assets/powers/power_16.webp",
+    "setSkill": {
+      "name": "신속함",
+      "kind": "발동",
+      "icon": "assets/powers/power_16_skill.webp",
+      "description": "대쉬 사용 시 5초 동안 자신의 능력치 증가",
+      "details": [
+        "공격력 50",
+        "치명타 50",
+        "관통 20",
+        "이동 속도 10%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_16_3",
+    "name": "소명의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "소명의 성흔",
+    "fragment": 3,
+    "stats": [
+      "시전 속도 3%",
+      "스킬 쿨타임 감소 2%",
+      "스킬 회피 30"
+    ],
+    "icon": "assets/powers/power_16.webp",
+    "setSkill": {
+      "name": "신속함",
+      "kind": "발동",
+      "icon": "assets/powers/power_16_skill.webp",
+      "description": "대쉬 사용 시 5초 동안 자신의 능력치 증가",
+      "details": [
+        "공격력 50",
+        "치명타 50",
+        "관통 20",
+        "이동 속도 10%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_16_4",
+    "name": "소명의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "소명의 성흔",
+    "fragment": 4,
+    "stats": [
+      "시전 속도 3%",
+      "스킬 쿨타임 감소 2%",
+      "스킬 회피 30"
+    ],
+    "icon": "assets/powers/power_16.webp",
+    "setSkill": {
+      "name": "신속함",
+      "kind": "발동",
+      "icon": "assets/powers/power_16_skill.webp",
+      "description": "대쉬 사용 시 5초 동안 자신의 능력치 증가",
+      "details": [
+        "공격력 50",
+        "치명타 50",
+        "관통 20",
+        "이동 속도 10%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_16_5",
+    "name": "소명의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "소명의 성흔",
+    "fragment": 5,
+    "stats": [
+      "시전 속도 3%",
+      "스킬 쿨타임 감소 2%",
+      "스킬 회피 30"
+    ],
+    "icon": "assets/powers/power_16.webp",
+    "setSkill": {
+      "name": "신속함",
+      "kind": "발동",
+      "icon": "assets/powers/power_16_skill.webp",
+      "description": "대쉬 사용 시 5초 동안 자신의 능력치 증가",
+      "details": [
+        "공격력 50",
+        "치명타 50",
+        "관통 20",
+        "이동 속도 10%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_16_6",
+    "name": "소명의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "소명의 성흔",
+    "fragment": 6,
+    "stats": [
+      "시전 속도 3%",
+      "스킬 쿨타임 감소 2%",
+      "스킬 회피 30"
+    ],
+    "icon": "assets/powers/power_16.webp",
+    "setSkill": {
+      "name": "신속함",
+      "kind": "발동",
+      "icon": "assets/powers/power_16_skill.webp",
+      "description": "대쉬 사용 시 5초 동안 자신의 능력치 증가",
+      "details": [
+        "공격력 50",
+        "치명타 50",
+        "관통 20",
+        "이동 속도 10%"
+      ],
+      "cooldown": 20
+    }
+  },
+  {
+    "id": "power_17_1",
+    "name": "엘라의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘라의 성흔",
+    "fragment": 1,
+    "stats": [
+      "PvE 공격력 30",
+      "PvE 방어력 35",
+      "PvE 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_17.webp",
+    "setSkill": {
+      "name": "신속 치유",
+      "kind": "지원",
+      "icon": "assets/powers/power_17_skill.webp",
+      "description": "자신의 HP를 즉시 회복합니다.",
+      "details": [
+        "HP [1,200 + 최대 HP의 5%] 회복",
+        "1회 최대 회복량 5,000"
+      ],
+      "mp": 419,
+      "cooldown": 60
+    }
+  },
+  {
+    "id": "power_17_2",
+    "name": "엘라의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘라의 성흔",
+    "fragment": 2,
+    "stats": [
+      "PvE 공격력 30",
+      "PvE 방어력 35",
+      "PvE 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_17.webp",
+    "setSkill": {
+      "name": "신속 치유",
+      "kind": "지원",
+      "icon": "assets/powers/power_17_skill.webp",
+      "description": "자신의 HP를 즉시 회복합니다.",
+      "details": [
+        "HP [1,200 + 최대 HP의 5%] 회복",
+        "1회 최대 회복량 5,000"
+      ],
+      "mp": 419,
+      "cooldown": 60
+    }
+  },
+  {
+    "id": "power_17_3",
+    "name": "엘라의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘라의 성흔",
+    "fragment": 3,
+    "stats": [
+      "PvE 공격력 30",
+      "PvE 방어력 35",
+      "PvE 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_17.webp",
+    "setSkill": {
+      "name": "신속 치유",
+      "kind": "지원",
+      "icon": "assets/powers/power_17_skill.webp",
+      "description": "자신의 HP를 즉시 회복합니다.",
+      "details": [
+        "HP [1,200 + 최대 HP의 5%] 회복",
+        "1회 최대 회복량 5,000"
+      ],
+      "mp": 419,
+      "cooldown": 60
+    }
+  },
+  {
+    "id": "power_17_4",
+    "name": "엘라의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘라의 성흔",
+    "fragment": 4,
+    "stats": [
+      "PvE 공격력 30",
+      "PvE 방어력 35",
+      "PvE 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_17.webp",
+    "setSkill": {
+      "name": "신속 치유",
+      "kind": "지원",
+      "icon": "assets/powers/power_17_skill.webp",
+      "description": "자신의 HP를 즉시 회복합니다.",
+      "details": [
+        "HP [1,200 + 최대 HP의 5%] 회복",
+        "1회 최대 회복량 5,000"
+      ],
+      "mp": 419,
+      "cooldown": 60
+    }
+  },
+  {
+    "id": "power_17_5",
+    "name": "엘라의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘라의 성흔",
+    "fragment": 5,
+    "stats": [
+      "PvE 공격력 30",
+      "PvE 방어력 35",
+      "PvE 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_17.webp",
+    "setSkill": {
+      "name": "신속 치유",
+      "kind": "지원",
+      "icon": "assets/powers/power_17_skill.webp",
+      "description": "자신의 HP를 즉시 회복합니다.",
+      "details": [
+        "HP [1,200 + 최대 HP의 5%] 회복",
+        "1회 최대 회복량 5,000"
+      ],
+      "mp": 419,
+      "cooldown": 60
+    }
+  },
+  {
+    "id": "power_17_6",
+    "name": "엘라의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘라의 성흔",
+    "fragment": 6,
+    "stats": [
+      "PvE 공격력 30",
+      "PvE 방어력 35",
+      "PvE 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_17.webp",
+    "setSkill": {
+      "name": "신속 치유",
+      "kind": "지원",
+      "icon": "assets/powers/power_17_skill.webp",
+      "description": "자신의 HP를 즉시 회복합니다.",
+      "details": [
+        "HP [1,200 + 최대 HP의 5%] 회복",
+        "1회 최대 회복량 5,000"
+      ],
+      "mp": 419,
+      "cooldown": 60
+    }
+  },
+  {
+    "id": "power_18_1",
+    "name": "피오나의 성흔 - 제1편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피오나의 성흔",
+    "fragment": 1,
+    "stats": [
+      "스킬 공격력 45",
+      "중독 적중 3%",
+      "중독 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_18.webp",
+    "setSkill": {
+      "name": "독성 지대",
+      "kind": "공격",
+      "icon": "assets/powers/power_18_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 독성 지대를 생성합니다. 피해를 입은 대상에게 일정 확률로 중독을 부여하고 이동 속도를 감소시키며 순간 이동을 사용할 수 없게 합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 515%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "7초 동안 독성 지대 생성 (1초마다 공격력의 25% 피해)",
+        "70% 확률로 10초 동안 중독 적용 (매초 공격력의 18% 지속 피해)",
+        "중독 적용 시 10초 동안 이동 속도 -10% 및 순간 이동 불가"
+      ],
+      "mp": 441,
+      "cooldown": 76
+    }
+  },
+  {
+    "id": "power_18_2",
+    "name": "피오나의 성흔 - 제2편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피오나의 성흔",
+    "fragment": 2,
+    "stats": [
+      "스킬 공격력 45",
+      "중독 적중 3%",
+      "중독 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_18.webp",
+    "setSkill": {
+      "name": "독성 지대",
+      "kind": "공격",
+      "icon": "assets/powers/power_18_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 독성 지대를 생성합니다. 피해를 입은 대상에게 일정 확률로 중독을 부여하고 이동 속도를 감소시키며 순간 이동을 사용할 수 없게 합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 515%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "7초 동안 독성 지대 생성 (1초마다 공격력의 25% 피해)",
+        "70% 확률로 10초 동안 중독 적용 (매초 공격력의 18% 지속 피해)",
+        "중독 적용 시 10초 동안 이동 속도 -10% 및 순간 이동 불가"
+      ],
+      "mp": 441,
+      "cooldown": 76
+    }
+  },
+  {
+    "id": "power_18_3",
+    "name": "피오나의 성흔 - 제3편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피오나의 성흔",
+    "fragment": 3,
+    "stats": [
+      "스킬 공격력 45",
+      "중독 적중 3%",
+      "중독 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_18.webp",
+    "setSkill": {
+      "name": "독성 지대",
+      "kind": "공격",
+      "icon": "assets/powers/power_18_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 독성 지대를 생성합니다. 피해를 입은 대상에게 일정 확률로 중독을 부여하고 이동 속도를 감소시키며 순간 이동을 사용할 수 없게 합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 515%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "7초 동안 독성 지대 생성 (1초마다 공격력의 25% 피해)",
+        "70% 확률로 10초 동안 중독 적용 (매초 공격력의 18% 지속 피해)",
+        "중독 적용 시 10초 동안 이동 속도 -10% 및 순간 이동 불가"
+      ],
+      "mp": 441,
+      "cooldown": 76
+    }
+  },
+  {
+    "id": "power_18_4",
+    "name": "피오나의 성흔 - 제4편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피오나의 성흔",
+    "fragment": 4,
+    "stats": [
+      "스킬 공격력 45",
+      "중독 적중 3%",
+      "중독 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_18.webp",
+    "setSkill": {
+      "name": "독성 지대",
+      "kind": "공격",
+      "icon": "assets/powers/power_18_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 독성 지대를 생성합니다. 피해를 입은 대상에게 일정 확률로 중독을 부여하고 이동 속도를 감소시키며 순간 이동을 사용할 수 없게 합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 515%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "7초 동안 독성 지대 생성 (1초마다 공격력의 25% 피해)",
+        "70% 확률로 10초 동안 중독 적용 (매초 공격력의 18% 지속 피해)",
+        "중독 적용 시 10초 동안 이동 속도 -10% 및 순간 이동 불가"
+      ],
+      "mp": 441,
+      "cooldown": 76
+    }
+  },
+  {
+    "id": "power_18_5",
+    "name": "피오나의 성흔 - 제5편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피오나의 성흔",
+    "fragment": 5,
+    "stats": [
+      "스킬 공격력 45",
+      "중독 적중 3%",
+      "중독 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_18.webp",
+    "setSkill": {
+      "name": "독성 지대",
+      "kind": "공격",
+      "icon": "assets/powers/power_18_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 독성 지대를 생성합니다. 피해를 입은 대상에게 일정 확률로 중독을 부여하고 이동 속도를 감소시키며 순간 이동을 사용할 수 없게 합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 515%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "7초 동안 독성 지대 생성 (1초마다 공격력의 25% 피해)",
+        "70% 확률로 10초 동안 중독 적용 (매초 공격력의 18% 지속 피해)",
+        "중독 적용 시 10초 동안 이동 속도 -10% 및 순간 이동 불가"
+      ],
+      "mp": 441,
+      "cooldown": 76
+    }
+  },
+  {
+    "id": "power_18_6",
+    "name": "피오나의 성흔 - 제6편린",
+    "grade": "영웅",
+    "category": "권능",
+    "type": "편린",
+    "setName": "피오나의 성흔",
+    "fragment": 6,
+    "stats": [
+      "스킬 공격력 45",
+      "중독 적중 3%",
+      "중독 대상 피해 증폭 5%"
+    ],
+    "icon": "assets/powers/power_18.webp",
+    "setSkill": {
+      "name": "독성 지대",
+      "kind": "공격",
+      "icon": "assets/powers/power_18_skill.webp",
+      "description": "대상과 주변 적에게 피해를 입히고 독성 지대를 생성합니다. 피해를 입은 대상에게 일정 확률로 중독을 부여하고 이동 속도를 감소시키며 순간 이동을 사용할 수 없게 합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 515%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "7초 동안 독성 지대 생성 (1초마다 공격력의 25% 피해)",
+        "70% 확률로 10초 동안 중독 적용 (매초 공격력의 18% 지속 피해)",
+        "중독 적용 시 10초 동안 이동 속도 -10% 및 순간 이동 불가"
+      ],
+      "mp": 441,
+      "cooldown": 76
+    }
+  },
+  {
+    "id": "power_19_1",
+    "name": "종언의 성흔 - 제1편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종언의 성흔",
+    "fragment": 1,
+    "stats": [
+      "공격력 60",
+      "치명타 100",
+      "명중 30"
+    ],
+    "icon": "assets/powers/power_19.webp"
+  },
+  {
+    "id": "power_19_2",
+    "name": "종언의 성흔 - 제2편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종언의 성흔",
+    "fragment": 2,
+    "stats": [
+      "공격력 60",
+      "치명타 100",
+      "명중 30"
+    ],
+    "icon": "assets/powers/power_19.webp"
+  },
+  {
+    "id": "power_19_3",
+    "name": "종언의 성흔 - 제3편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종언의 성흔",
+    "fragment": 3,
+    "stats": [
+      "공격력 60",
+      "치명타 100",
+      "명중 30"
+    ],
+    "icon": "assets/powers/power_19.webp"
+  },
+  {
+    "id": "power_19_4",
+    "name": "종언의 성흔 - 제4편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종언의 성흔",
+    "fragment": 4,
+    "stats": [
+      "공격력 60",
+      "치명타 100",
+      "명중 30"
+    ],
+    "icon": "assets/powers/power_19.webp"
+  },
+  {
+    "id": "power_19_5",
+    "name": "종언의 성흔 - 제5편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종언의 성흔",
+    "fragment": 5,
+    "stats": [
+      "공격력 60",
+      "치명타 100",
+      "명중 30"
+    ],
+    "icon": "assets/powers/power_19.webp"
+  },
+  {
+    "id": "power_19_6",
+    "name": "종언의 성흔 - 제6편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "종언의 성흔",
+    "fragment": 6,
+    "stats": [
+      "공격력 60",
+      "치명타 100",
+      "명중 30"
+    ],
+    "icon": "assets/powers/power_19.webp"
+  },
+  {
+    "id": "power_20_1",
+    "name": "이라실의 성흔 - 제1편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "이라실의 성흔",
+    "fragment": 1,
+    "stats": [
+      "공격 속도 5%",
+      "방어력 75",
+      "공격력 75",
+      "물약 회복량 5"
+    ],
+    "icon": "assets/powers/power_20.webp",
+    "setSkill": {
+      "name": "강타",
+      "kind": "발동",
+      "icon": "assets/powers/power_20_skill.webp",
+      "description": "일반 공격 적중 시 성스러운 검이 떨어져 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 150% 추가 피해"
+      ],
+      "cooldown": 5
+    }
+  },
+  {
+    "id": "power_20_2",
+    "name": "이라실의 성흔 - 제2편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "이라실의 성흔",
+    "fragment": 2,
+    "stats": [
+      "공격 속도 5%",
+      "방어력 75",
+      "공격력 75",
+      "물약 회복량 5"
+    ],
+    "icon": "assets/powers/power_20.webp",
+    "setSkill": {
+      "name": "강타",
+      "kind": "발동",
+      "icon": "assets/powers/power_20_skill.webp",
+      "description": "일반 공격 적중 시 성스러운 검이 떨어져 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 150% 추가 피해"
+      ],
+      "cooldown": 5
+    }
+  },
+  {
+    "id": "power_20_3",
+    "name": "이라실의 성흔 - 제3편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "이라실의 성흔",
+    "fragment": 3,
+    "stats": [
+      "공격 속도 5%",
+      "방어력 75",
+      "공격력 75",
+      "물약 회복량 5"
+    ],
+    "icon": "assets/powers/power_20.webp",
+    "setSkill": {
+      "name": "강타",
+      "kind": "발동",
+      "icon": "assets/powers/power_20_skill.webp",
+      "description": "일반 공격 적중 시 성스러운 검이 떨어져 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 150% 추가 피해"
+      ],
+      "cooldown": 5
+    }
+  },
+  {
+    "id": "power_20_4",
+    "name": "이라실의 성흔 - 제4편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "이라실의 성흔",
+    "fragment": 4,
+    "stats": [
+      "공격 속도 5%",
+      "방어력 75",
+      "공격력 75",
+      "물약 회복량 5"
+    ],
+    "icon": "assets/powers/power_20.webp",
+    "setSkill": {
+      "name": "강타",
+      "kind": "발동",
+      "icon": "assets/powers/power_20_skill.webp",
+      "description": "일반 공격 적중 시 성스러운 검이 떨어져 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 150% 추가 피해"
+      ],
+      "cooldown": 5
+    }
+  },
+  {
+    "id": "power_20_5",
+    "name": "이라실의 성흔 - 제5편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "이라실의 성흔",
+    "fragment": 5,
+    "stats": [
+      "공격 속도 5%",
+      "방어력 75",
+      "공격력 75",
+      "물약 회복량 5"
+    ],
+    "icon": "assets/powers/power_20.webp",
+    "setSkill": {
+      "name": "강타",
+      "kind": "발동",
+      "icon": "assets/powers/power_20_skill.webp",
+      "description": "일반 공격 적중 시 성스러운 검이 떨어져 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 150% 추가 피해"
+      ],
+      "cooldown": 5
+    }
+  },
+  {
+    "id": "power_20_6",
+    "name": "이라실의 성흔 - 제6편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "이라실의 성흔",
+    "fragment": 6,
+    "stats": [
+      "공격 속도 5%",
+      "방어력 75",
+      "공격력 75",
+      "물약 회복량 5"
+    ],
+    "icon": "assets/powers/power_20.webp",
+    "setSkill": {
+      "name": "강타",
+      "kind": "발동",
+      "icon": "assets/powers/power_20_skill.webp",
+      "description": "일반 공격 적중 시 성스러운 검이 떨어져 적에게 추가 피해를 입힙니다.",
+      "details": [
+        "일반 공격 적중 시 150% 추가 피해"
+      ],
+      "cooldown": 5
+    }
+  },
+  {
+    "id": "power_21_1",
+    "name": "바사나르의 성흔 - 제1편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바사나르의 성흔",
+    "fragment": 1,
+    "stats": [
+      "방어력 75",
+      "회피 35",
+      "치명타 저항 125",
+      "최대 MP 150"
+    ],
+    "icon": "assets/powers/power_21.webp",
+    "setSkill": {
+      "name": "여명의 부름",
+      "kind": "버프",
+      "icon": "assets/powers/power_21_skill.webp",
+      "description": "일정 시간 동안 자신이 사용하는 스킬 치유량을 증가시키고 자신과 영역 내 파티원/팀원의 능력치를 증가시킵니다.",
+      "details": [
+        "20초 동안 자신이 사용하는 스킬의 치유량 20% 증가",
+        "20초 동안 자신 및 주변 파티원/팀원의 공격력 30, 방어력 50, 이동 속도 5% 증가",
+        "사거리 8m",
+        "적중 대상 수 5"
+      ],
+      "mp": 582,
+      "cooldown": 88
+    }
+  },
+  {
+    "id": "power_21_2",
+    "name": "바사나르의 성흔 - 제2편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바사나르의 성흔",
+    "fragment": 2,
+    "stats": [
+      "방어력 75",
+      "회피 35",
+      "치명타 저항 125",
+      "최대 MP 150"
+    ],
+    "icon": "assets/powers/power_21.webp",
+    "setSkill": {
+      "name": "여명의 부름",
+      "kind": "버프",
+      "icon": "assets/powers/power_21_skill.webp",
+      "description": "일정 시간 동안 자신이 사용하는 스킬 치유량을 증가시키고 자신과 영역 내 파티원/팀원의 능력치를 증가시킵니다.",
+      "details": [
+        "20초 동안 자신이 사용하는 스킬의 치유량 20% 증가",
+        "20초 동안 자신 및 주변 파티원/팀원의 공격력 30, 방어력 50, 이동 속도 5% 증가",
+        "사거리 8m",
+        "적중 대상 수 5"
+      ],
+      "mp": 582,
+      "cooldown": 88
+    }
+  },
+  {
+    "id": "power_21_3",
+    "name": "바사나르의 성흔 - 제3편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바사나르의 성흔",
+    "fragment": 3,
+    "stats": [
+      "방어력 75",
+      "회피 35",
+      "치명타 저항 125",
+      "최대 MP 150"
+    ],
+    "icon": "assets/powers/power_21.webp",
+    "setSkill": {
+      "name": "여명의 부름",
+      "kind": "버프",
+      "icon": "assets/powers/power_21_skill.webp",
+      "description": "일정 시간 동안 자신이 사용하는 스킬 치유량을 증가시키고 자신과 영역 내 파티원/팀원의 능력치를 증가시킵니다.",
+      "details": [
+        "20초 동안 자신이 사용하는 스킬의 치유량 20% 증가",
+        "20초 동안 자신 및 주변 파티원/팀원의 공격력 30, 방어력 50, 이동 속도 5% 증가",
+        "사거리 8m",
+        "적중 대상 수 5"
+      ],
+      "mp": 582,
+      "cooldown": 88
+    }
+  },
+  {
+    "id": "power_21_4",
+    "name": "바사나르의 성흔 - 제4편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바사나르의 성흔",
+    "fragment": 4,
+    "stats": [
+      "방어력 75",
+      "회피 35",
+      "치명타 저항 125",
+      "최대 MP 150"
+    ],
+    "icon": "assets/powers/power_21.webp",
+    "setSkill": {
+      "name": "여명의 부름",
+      "kind": "버프",
+      "icon": "assets/powers/power_21_skill.webp",
+      "description": "일정 시간 동안 자신이 사용하는 스킬 치유량을 증가시키고 자신과 영역 내 파티원/팀원의 능력치를 증가시킵니다.",
+      "details": [
+        "20초 동안 자신이 사용하는 스킬의 치유량 20% 증가",
+        "20초 동안 자신 및 주변 파티원/팀원의 공격력 30, 방어력 50, 이동 속도 5% 증가",
+        "사거리 8m",
+        "적중 대상 수 5"
+      ],
+      "mp": 582,
+      "cooldown": 88
+    }
+  },
+  {
+    "id": "power_21_5",
+    "name": "바사나르의 성흔 - 제5편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바사나르의 성흔",
+    "fragment": 5,
+    "stats": [
+      "방어력 75",
+      "회피 35",
+      "치명타 저항 125",
+      "최대 MP 150"
+    ],
+    "icon": "assets/powers/power_21.webp",
+    "setSkill": {
+      "name": "여명의 부름",
+      "kind": "버프",
+      "icon": "assets/powers/power_21_skill.webp",
+      "description": "일정 시간 동안 자신이 사용하는 스킬 치유량을 증가시키고 자신과 영역 내 파티원/팀원의 능력치를 증가시킵니다.",
+      "details": [
+        "20초 동안 자신이 사용하는 스킬의 치유량 20% 증가",
+        "20초 동안 자신 및 주변 파티원/팀원의 공격력 30, 방어력 50, 이동 속도 5% 증가",
+        "사거리 8m",
+        "적중 대상 수 5"
+      ],
+      "mp": 582,
+      "cooldown": 88
+    }
+  },
+  {
+    "id": "power_21_6",
+    "name": "바사나르의 성흔 - 제6편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "바사나르의 성흔",
+    "fragment": 6,
+    "stats": [
+      "방어력 75",
+      "회피 35",
+      "치명타 저항 125",
+      "최대 MP 150"
+    ],
+    "icon": "assets/powers/power_21.webp",
+    "setSkill": {
+      "name": "여명의 부름",
+      "kind": "버프",
+      "icon": "assets/powers/power_21_skill.webp",
+      "description": "일정 시간 동안 자신이 사용하는 스킬 치유량을 증가시키고 자신과 영역 내 파티원/팀원의 능력치를 증가시킵니다.",
+      "details": [
+        "20초 동안 자신이 사용하는 스킬의 치유량 20% 증가",
+        "20초 동안 자신 및 주변 파티원/팀원의 공격력 30, 방어력 50, 이동 속도 5% 증가",
+        "사거리 8m",
+        "적중 대상 수 5"
+      ],
+      "mp": 582,
+      "cooldown": 88
+    }
+  },
+  {
+    "id": "power_22_1",
+    "name": "아우렐리오의 성흔 - 제1편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "아우렐리오의 성흔",
+    "fragment": 1,
+    "stats": [
+      "공격력 75",
+      "치명타 125",
+      "명중 35",
+      "최대 HP 750"
+    ],
+    "icon": "assets/powers/power_22.webp",
+    "setSkill": {
+      "name": "창공의 태풍",
+      "kind": "공격",
+      "icon": "assets/powers/power_22_skill.webp",
+      "description": "전방으로 번개의 창을 날려 일직선상의 적에게 피해를 입히고 방어력의 일부를 무시합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 800%",
+        "사거리 7m",
+        "적중 대상 수 10",
+        "대상의 방어력 10% 무시"
+      ],
+      "mp": 934,
+      "cooldown": 124
+    }
+  },
+  {
+    "id": "power_22_2",
+    "name": "아우렐리오의 성흔 - 제2편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "아우렐리오의 성흔",
+    "fragment": 2,
+    "stats": [
+      "공격력 75",
+      "치명타 125",
+      "명중 35",
+      "최대 HP 750"
+    ],
+    "icon": "assets/powers/power_22.webp",
+    "setSkill": {
+      "name": "창공의 태풍",
+      "kind": "공격",
+      "icon": "assets/powers/power_22_skill.webp",
+      "description": "전방으로 번개의 창을 날려 일직선상의 적에게 피해를 입히고 방어력의 일부를 무시합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 800%",
+        "사거리 7m",
+        "적중 대상 수 10",
+        "대상의 방어력 10% 무시"
+      ],
+      "mp": 934,
+      "cooldown": 124
+    }
+  },
+  {
+    "id": "power_22_3",
+    "name": "아우렐리오의 성흔 - 제3편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "아우렐리오의 성흔",
+    "fragment": 3,
+    "stats": [
+      "공격력 75",
+      "치명타 125",
+      "명중 35",
+      "최대 HP 750"
+    ],
+    "icon": "assets/powers/power_22.webp",
+    "setSkill": {
+      "name": "창공의 태풍",
+      "kind": "공격",
+      "icon": "assets/powers/power_22_skill.webp",
+      "description": "전방으로 번개의 창을 날려 일직선상의 적에게 피해를 입히고 방어력의 일부를 무시합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 800%",
+        "사거리 7m",
+        "적중 대상 수 10",
+        "대상의 방어력 10% 무시"
+      ],
+      "mp": 934,
+      "cooldown": 124
+    }
+  },
+  {
+    "id": "power_22_4",
+    "name": "아우렐리오의 성흔 - 제4편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "아우렐리오의 성흔",
+    "fragment": 4,
+    "stats": [
+      "공격력 75",
+      "치명타 125",
+      "명중 35",
+      "최대 HP 750"
+    ],
+    "icon": "assets/powers/power_22.webp",
+    "setSkill": {
+      "name": "창공의 태풍",
+      "kind": "공격",
+      "icon": "assets/powers/power_22_skill.webp",
+      "description": "전방으로 번개의 창을 날려 일직선상의 적에게 피해를 입히고 방어력의 일부를 무시합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 800%",
+        "사거리 7m",
+        "적중 대상 수 10",
+        "대상의 방어력 10% 무시"
+      ],
+      "mp": 934,
+      "cooldown": 124
+    }
+  },
+  {
+    "id": "power_22_5",
+    "name": "아우렐리오의 성흔 - 제5편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "아우렐리오의 성흔",
+    "fragment": 5,
+    "stats": [
+      "공격력 75",
+      "치명타 125",
+      "명중 35",
+      "최대 HP 750"
+    ],
+    "icon": "assets/powers/power_22.webp",
+    "setSkill": {
+      "name": "창공의 태풍",
+      "kind": "공격",
+      "icon": "assets/powers/power_22_skill.webp",
+      "description": "전방으로 번개의 창을 날려 일직선상의 적에게 피해를 입히고 방어력의 일부를 무시합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 800%",
+        "사거리 7m",
+        "적중 대상 수 10",
+        "대상의 방어력 10% 무시"
+      ],
+      "mp": 934,
+      "cooldown": 124
+    }
+  },
+  {
+    "id": "power_22_6",
+    "name": "아우렐리오의 성흔 - 제6편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "아우렐리오의 성흔",
+    "fragment": 6,
+    "stats": [
+      "공격력 75",
+      "치명타 125",
+      "명중 35",
+      "최대 HP 750"
+    ],
+    "icon": "assets/powers/power_22.webp",
+    "setSkill": {
+      "name": "창공의 태풍",
+      "kind": "공격",
+      "icon": "assets/powers/power_22_skill.webp",
+      "description": "전방으로 번개의 창을 날려 일직선상의 적에게 피해를 입히고 방어력의 일부를 무시합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 800%",
+        "사거리 7m",
+        "적중 대상 수 10",
+        "대상의 방어력 10% 무시"
+      ],
+      "mp": 934,
+      "cooldown": 124
+    }
+  },
+  {
+    "id": "power_23_1",
+    "name": "천명의 성흔 - 제1편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "천명의 성흔",
+    "fragment": 1,
+    "stats": [
+      "PvP 회피 45",
+      "PvP 방어력 90",
+      "상태 이상 저항 5%",
+      "PvP 피해 증폭 저항 3%"
+    ],
+    "icon": "assets/powers/power_23.webp",
+    "setSkill": {
+      "name": "은총",
+      "kind": "발동",
+      "icon": "assets/powers/power_23_skill.webp",
+      "description": "자신의 HP가 20% 이하가 되는 경우 2초 동안 은총 효과를 적용하고, 해제 시 HP를 회복합니다.",
+      "details": [
+        "은총: 피해 면역 상태",
+        "은총 효과 제거 시 자신의 HP 10% 회복"
+      ],
+      "cooldown": 180
+    }
+  },
+  {
+    "id": "power_23_2",
+    "name": "천명의 성흔 - 제2편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "천명의 성흔",
+    "fragment": 2,
+    "stats": [
+      "PvP 회피 45",
+      "PvP 방어력 90",
+      "상태 이상 저항 5%",
+      "PvP 피해 증폭 저항 3%"
+    ],
+    "icon": "assets/powers/power_23.webp",
+    "setSkill": {
+      "name": "은총",
+      "kind": "발동",
+      "icon": "assets/powers/power_23_skill.webp",
+      "description": "자신의 HP가 20% 이하가 되는 경우 2초 동안 은총 효과를 적용하고, 해제 시 HP를 회복합니다.",
+      "details": [
+        "은총: 피해 면역 상태",
+        "은총 효과 제거 시 자신의 HP 10% 회복"
+      ],
+      "cooldown": 180
+    }
+  },
+  {
+    "id": "power_23_3",
+    "name": "천명의 성흔 - 제3편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "천명의 성흔",
+    "fragment": 3,
+    "stats": [
+      "PvP 회피 45",
+      "PvP 방어력 90",
+      "상태 이상 저항 5%",
+      "PvP 피해 증폭 저항 3%"
+    ],
+    "icon": "assets/powers/power_23.webp",
+    "setSkill": {
+      "name": "은총",
+      "kind": "발동",
+      "icon": "assets/powers/power_23_skill.webp",
+      "description": "자신의 HP가 20% 이하가 되는 경우 2초 동안 은총 효과를 적용하고, 해제 시 HP를 회복합니다.",
+      "details": [
+        "은총: 피해 면역 상태",
+        "은총 효과 제거 시 자신의 HP 10% 회복"
+      ],
+      "cooldown": 180
+    }
+  },
+  {
+    "id": "power_23_4",
+    "name": "천명의 성흔 - 제4편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "천명의 성흔",
+    "fragment": 4,
+    "stats": [
+      "PvP 회피 45",
+      "PvP 방어력 90",
+      "상태 이상 저항 5%",
+      "PvP 피해 증폭 저항 3%"
+    ],
+    "icon": "assets/powers/power_23.webp",
+    "setSkill": {
+      "name": "은총",
+      "kind": "발동",
+      "icon": "assets/powers/power_23_skill.webp",
+      "description": "자신의 HP가 20% 이하가 되는 경우 2초 동안 은총 효과를 적용하고, 해제 시 HP를 회복합니다.",
+      "details": [
+        "은총: 피해 면역 상태",
+        "은총 효과 제거 시 자신의 HP 10% 회복"
+      ],
+      "cooldown": 180
+    }
+  },
+  {
+    "id": "power_23_5",
+    "name": "천명의 성흔 - 제5편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "천명의 성흔",
+    "fragment": 5,
+    "stats": [
+      "PvP 회피 45",
+      "PvP 방어력 90",
+      "상태 이상 저항 5%",
+      "PvP 피해 증폭 저항 3%"
+    ],
+    "icon": "assets/powers/power_23.webp",
+    "setSkill": {
+      "name": "은총",
+      "kind": "발동",
+      "icon": "assets/powers/power_23_skill.webp",
+      "description": "자신의 HP가 20% 이하가 되는 경우 2초 동안 은총 효과를 적용하고, 해제 시 HP를 회복합니다.",
+      "details": [
+        "은총: 피해 면역 상태",
+        "은총 효과 제거 시 자신의 HP 10% 회복"
+      ],
+      "cooldown": 180
+    }
+  },
+  {
+    "id": "power_23_6",
+    "name": "천명의 성흔 - 제6편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "천명의 성흔",
+    "fragment": 6,
+    "stats": [
+      "PvP 회피 45",
+      "PvP 방어력 90",
+      "상태 이상 저항 5%",
+      "PvP 피해 증폭 저항 3%"
+    ],
+    "icon": "assets/powers/power_23.webp",
+    "setSkill": {
+      "name": "은총",
+      "kind": "발동",
+      "icon": "assets/powers/power_23_skill.webp",
+      "description": "자신의 HP가 20% 이하가 되는 경우 2초 동안 은총 효과를 적용하고, 해제 시 HP를 회복합니다.",
+      "details": [
+        "은총: 피해 면역 상태",
+        "은총 효과 제거 시 자신의 HP 10% 회복"
+      ],
+      "cooldown": 180
+    }
+  },
+  {
+    "id": "power_24_1",
+    "name": "엘리셀의 성흔 - 제1편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘리셀의 성흔",
+    "fragment": 1,
+    "stats": [
+      "PvP 공격력 90",
+      "PvP 피해 감소 무시 20",
+      "상태 이상 적중 5%",
+      "PvP 피해 증폭 3%"
+    ],
+    "icon": "assets/powers/power_24.webp",
+    "setSkill": {
+      "name": "천공의 강습",
+      "kind": "공격",
+      "icon": "assets/powers/power_24_skill.webp",
+      "description": "대상에게 도약 후 붙잡고 함께 전방으로 돌진하여 피해를 주며, 마지막 타격 시 일정 확률로 기절을 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "총 피해량 835%",
+        "사거리 6m",
+        "대상에게 도약 후 함께 전방으로 5m 돌진",
+        "마지막 타격 적중 시 70% 확률로 2초 동안 기절 적용",
+        "기절: 행동 불가 상태"
+      ],
+      "mp": 810,
+      "cooldown": 95
+    }
+  },
+  {
+    "id": "power_24_2",
+    "name": "엘리셀의 성흔 - 제2편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘리셀의 성흔",
+    "fragment": 2,
+    "stats": [
+      "PvP 공격력 90",
+      "PvP 피해 감소 무시 20",
+      "상태 이상 적중 5%",
+      "PvP 피해 증폭 3%"
+    ],
+    "icon": "assets/powers/power_24.webp",
+    "setSkill": {
+      "name": "천공의 강습",
+      "kind": "공격",
+      "icon": "assets/powers/power_24_skill.webp",
+      "description": "대상에게 도약 후 붙잡고 함께 전방으로 돌진하여 피해를 주며, 마지막 타격 시 일정 확률로 기절을 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "총 피해량 835%",
+        "사거리 6m",
+        "대상에게 도약 후 함께 전방으로 5m 돌진",
+        "마지막 타격 적중 시 70% 확률로 2초 동안 기절 적용",
+        "기절: 행동 불가 상태"
+      ],
+      "mp": 810,
+      "cooldown": 95
+    }
+  },
+  {
+    "id": "power_24_3",
+    "name": "엘리셀의 성흔 - 제3편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘리셀의 성흔",
+    "fragment": 3,
+    "stats": [
+      "PvP 공격력 90",
+      "PvP 피해 감소 무시 20",
+      "상태 이상 적중 5%",
+      "PvP 피해 증폭 3%"
+    ],
+    "icon": "assets/powers/power_24.webp",
+    "setSkill": {
+      "name": "천공의 강습",
+      "kind": "공격",
+      "icon": "assets/powers/power_24_skill.webp",
+      "description": "대상에게 도약 후 붙잡고 함께 전방으로 돌진하여 피해를 주며, 마지막 타격 시 일정 확률로 기절을 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "총 피해량 835%",
+        "사거리 6m",
+        "대상에게 도약 후 함께 전방으로 5m 돌진",
+        "마지막 타격 적중 시 70% 확률로 2초 동안 기절 적용",
+        "기절: 행동 불가 상태"
+      ],
+      "mp": 810,
+      "cooldown": 95
+    }
+  },
+  {
+    "id": "power_24_4",
+    "name": "엘리셀의 성흔 - 제4편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘리셀의 성흔",
+    "fragment": 4,
+    "stats": [
+      "PvP 공격력 90",
+      "PvP 피해 감소 무시 20",
+      "상태 이상 적중 5%",
+      "PvP 피해 증폭 3%"
+    ],
+    "icon": "assets/powers/power_24.webp",
+    "setSkill": {
+      "name": "천공의 강습",
+      "kind": "공격",
+      "icon": "assets/powers/power_24_skill.webp",
+      "description": "대상에게 도약 후 붙잡고 함께 전방으로 돌진하여 피해를 주며, 마지막 타격 시 일정 확률로 기절을 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "총 피해량 835%",
+        "사거리 6m",
+        "대상에게 도약 후 함께 전방으로 5m 돌진",
+        "마지막 타격 적중 시 70% 확률로 2초 동안 기절 적용",
+        "기절: 행동 불가 상태"
+      ],
+      "mp": 810,
+      "cooldown": 95
+    }
+  },
+  {
+    "id": "power_24_5",
+    "name": "엘리셀의 성흔 - 제5편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘리셀의 성흔",
+    "fragment": 5,
+    "stats": [
+      "PvP 공격력 90",
+      "PvP 피해 감소 무시 20",
+      "상태 이상 적중 5%",
+      "PvP 피해 증폭 3%"
+    ],
+    "icon": "assets/powers/power_24.webp",
+    "setSkill": {
+      "name": "천공의 강습",
+      "kind": "공격",
+      "icon": "assets/powers/power_24_skill.webp",
+      "description": "대상에게 도약 후 붙잡고 함께 전방으로 돌진하여 피해를 주며, 마지막 타격 시 일정 확률로 기절을 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "총 피해량 835%",
+        "사거리 6m",
+        "대상에게 도약 후 함께 전방으로 5m 돌진",
+        "마지막 타격 적중 시 70% 확률로 2초 동안 기절 적용",
+        "기절: 행동 불가 상태"
+      ],
+      "mp": 810,
+      "cooldown": 95
+    }
+  },
+  {
+    "id": "power_24_6",
+    "name": "엘리셀의 성흔 - 제6편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "엘리셀의 성흔",
+    "fragment": 6,
+    "stats": [
+      "PvP 공격력 90",
+      "PvP 피해 감소 무시 20",
+      "상태 이상 적중 5%",
+      "PvP 피해 증폭 3%"
+    ],
+    "icon": "assets/powers/power_24.webp",
+    "setSkill": {
+      "name": "천공의 강습",
+      "kind": "공격",
+      "icon": "assets/powers/power_24_skill.webp",
+      "description": "대상에게 도약 후 붙잡고 함께 전방으로 돌진하여 피해를 주며, 마지막 타격 시 일정 확률로 기절을 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "총 피해량 835%",
+        "사거리 6m",
+        "대상에게 도약 후 함께 전방으로 5m 돌진",
+        "마지막 타격 적중 시 70% 확률로 2초 동안 기절 적용",
+        "기절: 행동 불가 상태"
+      ],
+      "mp": 810,
+      "cooldown": 95
+    }
+  },
+  {
+    "id": "power_25_1",
+    "name": "제르카인의 성흔 - 제1편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제르카인의 성흔",
+    "fragment": 1,
+    "stats": [
+      "공격력 75",
+      "명중 35",
+      "피해 감소 무시 15",
+      "피해 증폭 2%"
+    ],
+    "icon": "assets/powers/power_25.webp",
+    "setSkill": {
+      "name": "암흑 유성",
+      "kind": "공격",
+      "icon": "assets/powers/power_25_skill.webp",
+      "description": "대상 위치에 암흑 유성을 떨어뜨려 범위 내 적에게 피해를 입히고 일정 확률로 암흑 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 720%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "70% 확률로 2.5초 동안 암흑 적용",
+        "암흑: 시야 차단"
+      ],
+      "mp": 1065,
+      "cooldown": 128
+    }
+  },
+  {
+    "id": "power_25_2",
+    "name": "제르카인의 성흔 - 제2편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제르카인의 성흔",
+    "fragment": 2,
+    "stats": [
+      "공격력 75",
+      "명중 35",
+      "피해 감소 무시 15",
+      "피해 증폭 2%"
+    ],
+    "icon": "assets/powers/power_25.webp",
+    "setSkill": {
+      "name": "암흑 유성",
+      "kind": "공격",
+      "icon": "assets/powers/power_25_skill.webp",
+      "description": "대상 위치에 암흑 유성을 떨어뜨려 범위 내 적에게 피해를 입히고 일정 확률로 암흑 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 720%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "70% 확률로 2.5초 동안 암흑 적용",
+        "암흑: 시야 차단"
+      ],
+      "mp": 1065,
+      "cooldown": 128
+    }
+  },
+  {
+    "id": "power_25_3",
+    "name": "제르카인의 성흔 - 제3편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제르카인의 성흔",
+    "fragment": 3,
+    "stats": [
+      "공격력 75",
+      "명중 35",
+      "피해 감소 무시 15",
+      "피해 증폭 2%"
+    ],
+    "icon": "assets/powers/power_25.webp",
+    "setSkill": {
+      "name": "암흑 유성",
+      "kind": "공격",
+      "icon": "assets/powers/power_25_skill.webp",
+      "description": "대상 위치에 암흑 유성을 떨어뜨려 범위 내 적에게 피해를 입히고 일정 확률로 암흑 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 720%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "70% 확률로 2.5초 동안 암흑 적용",
+        "암흑: 시야 차단"
+      ],
+      "mp": 1065,
+      "cooldown": 128
+    }
+  },
+  {
+    "id": "power_25_4",
+    "name": "제르카인의 성흔 - 제4편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제르카인의 성흔",
+    "fragment": 4,
+    "stats": [
+      "공격력 75",
+      "명중 35",
+      "피해 감소 무시 15",
+      "피해 증폭 2%"
+    ],
+    "icon": "assets/powers/power_25.webp",
+    "setSkill": {
+      "name": "암흑 유성",
+      "kind": "공격",
+      "icon": "assets/powers/power_25_skill.webp",
+      "description": "대상 위치에 암흑 유성을 떨어뜨려 범위 내 적에게 피해를 입히고 일정 확률로 암흑 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 720%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "70% 확률로 2.5초 동안 암흑 적용",
+        "암흑: 시야 차단"
+      ],
+      "mp": 1065,
+      "cooldown": 128
+    }
+  },
+  {
+    "id": "power_25_5",
+    "name": "제르카인의 성흔 - 제5편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제르카인의 성흔",
+    "fragment": 5,
+    "stats": [
+      "공격력 75",
+      "명중 35",
+      "피해 감소 무시 15",
+      "피해 증폭 2%"
+    ],
+    "icon": "assets/powers/power_25.webp",
+    "setSkill": {
+      "name": "암흑 유성",
+      "kind": "공격",
+      "icon": "assets/powers/power_25_skill.webp",
+      "description": "대상 위치에 암흑 유성을 떨어뜨려 범위 내 적에게 피해를 입히고 일정 확률로 암흑 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 720%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "70% 확률로 2.5초 동안 암흑 적용",
+        "암흑: 시야 차단"
+      ],
+      "mp": 1065,
+      "cooldown": 128
+    }
+  },
+  {
+    "id": "power_25_6",
+    "name": "제르카인의 성흔 - 제6편린",
+    "grade": "전설",
+    "category": "권능",
+    "type": "편린",
+    "setName": "제르카인의 성흔",
+    "fragment": 6,
+    "stats": [
+      "공격력 75",
+      "명중 35",
+      "피해 감소 무시 15",
+      "피해 증폭 2%"
+    ],
+    "icon": "assets/powers/power_25.webp",
+    "setSkill": {
+      "name": "암흑 유성",
+      "kind": "공격",
+      "icon": "assets/powers/power_25_skill.webp",
+      "description": "대상 위치에 암흑 유성을 떨어뜨려 범위 내 적에게 피해를 입히고 일정 확률로 암흑 상태를 부여합니다. 플레이어 대상인 경우 확정 적중.",
+      "details": [
+        "피해량 720%",
+        "사거리 6m",
+        "적중 대상 수 7",
+        "70% 확률로 2.5초 동안 암흑 적용",
+        "암흑: 시야 차단"
+      ],
+      "mp": 1065,
+      "cooldown": 128
+    }
   }
 ]

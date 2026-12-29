@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261227_V327_FULL_ITEM_HOVER">
+    <meta name="class-build-id" content="CLASS_BUILD_20261229_V328_BULK_ADMIN_SAVE">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -604,6 +604,16 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
 </style>
 <style id="class-v253-coin-image">#class-quiz-root #cq-coins{flex-shrink:0;text-align:center}#cq-coin-slots{display:flex;gap:3px;justify-content:center;align-items:center}#class-quiz-root .cq-coin-icon{display:block;width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 1px 1px #80521b45)}#class-quiz-root .cq-coin-icon.empty{opacity:.23;filter:grayscale(1)}#class-quiz-root #cq-recharge{letter-spacing:0;white-space:nowrap}@media(max-width:480px){#class-quiz-root .cq-coin-icon{width:21px;height:21px}#cq-coin-slots{gap:2px}#class-quiz-root #cq-coins{padding:7px 6px}#class-quiz-root #cq-recharge{font-size:10px!important}}</style>
 <style id="class-v313-boss-labels">#boss-reg-modal .boss-reg-name{min-width:160px;white-space:normal;overflow-wrap:anywhere} @media(max-width:600px){#boss-reg-modal .boss-reg-name{min-width:0;width:116px;flex:0 0 116px;line-height:1.4}}</style>
+<style id="class-v328-bulk-style">
+.class-bulk-footer{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid #a78a6260;background:#f8f4ee;color:#493720;flex-shrink:0}
+.class-bulk-footer span{font-size:12px;flex:1;min-width:85px}
+.class-bulk-footer button{border:1px solid #af9d85;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700;background:#fff;color:#493720;cursor:pointer}
+.class-bulk-footer button:last-child{background:#87613c;color:#fff;border-color:#87613c}
+.class-bulk-footer button:disabled{opacity:.45;cursor:default}
+#class-route-dialog .class-bulk-footer{position:sticky;bottom:0;margin-top:12px}
+#route-grid .route-dirty{border-color:#a97836;background:#fff1d7}
+@media(max-width:550px){.class-bulk-footer span{flex-basis:100%}.class-bulk-footer button{flex:1}}
+</style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen"><div id="class-v131-save-indicator" role="status" aria-live="polite"></div>
 
@@ -944,6 +954,7 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                 </div>
                 <div id="user-manage-list" class="space-y-3"></div>
             </div>
+            <div class="class-bulk-footer" id="bulk-member"></div>
         </div>
     </div>
 
@@ -980,6 +991,7 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                     <div class="space-y-2" id="admin-item-list"></div>
                 </details>
             </div>
+            <div class="class-bulk-footer" id="bulk-item"></div>
         </div>
     </div>
 
@@ -997,6 +1009,7 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                 </div>
                 <div id="boss-score-edit-list" class="space-y-3"></div>
             </div>
+            <div class="class-bulk-footer" id="bulk-score"></div>
         </div>
     </div>
 
@@ -1021,6 +1034,7 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                 <p class="text-xs text-slate-400">기준 순서 변경은 분배 관리 → 분배 기준의 실제 목록에서 ▲ ▼ 버튼을 눌러 진행하세요. 이 창에서는 기준의 이름·등급·가격·비고를 수정할 수 있습니다.</p>
                 <div id="admin-tier-list" class="space-y-2"></div>
             </div>
+            <div class="class-bulk-footer" id="bulk-tier"></div>
         </div>
     </div>
 
@@ -1511,6 +1525,7 @@ let classRankingRenderSignature='';
         let userCloudReleaseTimer=null, allowUserScopeDowngrade=false;
         let cloudSectionRunning=false;
         function detachCloud() {
+          window.classBulkDetach?.();
           cloudUnsubs.forEach(fn=>fn());cloudUnsubs=[];
           optionalCloudReleaseTimers.forEach(timer=>clearTimeout(timer));optionalCloudReleaseTimers.clear();
           optionalCloudStops.forEach(stop=>stop());optionalCloudStops.clear();optionalCloudLoaded.clear();bossRecordScope='';window.classAllBossRecordsReady=false;allUsersLoaded=false;
@@ -2302,9 +2317,9 @@ const subscriptions={
         function openTierManageModal() {
             if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); return; }
             renderAdminTierList();
-            document.getElementById('tier-manage-modal').classList.remove('hidden');
+            document.getElementById('tier-manage-modal').classList.remove('hidden');classBulkInit('tier');
         }
-        function closeTierManageModal() { document.getElementById('tier-manage-modal').classList.add('hidden'); renderTiers(); }
+        function closeTierManageModal() { if(!classBulkClose('tier'))return; document.getElementById('tier-manage-modal').classList.add('hidden'); renderTiers(); }
         function tierGrade(tier) {
             if (tier && Object.prototype.hasOwnProperty.call(tier, 'grade')) {
                 return ['일반','고급','희귀','영웅','전설'].includes(tier.grade) ? tier.grade : '일반';
@@ -2328,6 +2343,7 @@ const subscriptions={
         }
         let tierReorderSaving = false;
         async function moveTier(index, step) {
+            if(!classBulkAllowImmediate('tier'))return;
             if (!isCurrentAdmin()) return alert('관리자 권한이 필요합니다.');
             if (tierReorderSaving) return;
             if (!Number.isInteger(index) || index < 0 || index >= db.tiers.length || ![-1,1].includes(step)) return;
@@ -2354,6 +2370,7 @@ const subscriptions={
             }
         }
         function renderAdminTierList() {
+            if(classBulkIsOpen('tier')&&classBulkDirty('tier'))return;
             document.getElementById('admin-tier-list').innerHTML = db.tiers.map((tier,index) => `
                 <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-700 space-y-2">
                     <div class="grid grid-cols-2 gap-2">
@@ -2367,10 +2384,12 @@ const subscriptions={
                         <input id="tier-price-${index}" type="number" min="0" placeholder="미정은 비워두기" value="${tier.price == null ? '' : Number(tier.price)}" class="bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
                         <input id="tier-note-${index}" placeholder="분배 방식/비고" value="${escapeAttribute(tier.note||'')}" class="bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
                     </div>
-                    <div class="flex justify-end gap-2"><button type="button" onclick="saveTier(${index})" class="bg-amber-500 text-slate-950 font-bold px-3 py-2 rounded text-xs">수정 저장</button><button type="button" onclick="deleteTier(${index})" class="bg-red-500/20 text-red-300 px-3 py-2 rounded text-xs">삭제</button></div>
+                    <div class="flex justify-end gap-2"><button type="button" onclick="deleteTier(${index})" class="bg-red-500/20 text-red-300 px-3 py-2 rounded text-xs">삭제</button></div>
                 </div>`).join('') || '<p class="text-slate-400 text-sm">등록된 기준이 없습니다.</p>';
+            if(classBulkIsOpen('tier'))classBulkInit('tier');
         }
         function addTier() {
+            if(!classBulkAllowImmediate('tier'))return;
             const name = document.getElementById('new-tier-name').value.trim();
             const raw = document.getElementById('new-tier-price').value.trim();
             const price = raw === '' ? null : Number(raw);
@@ -2382,15 +2401,8 @@ const subscriptions={
             ['new-tier-name','new-tier-price','new-tier-note'].forEach(id=>document.getElementById(id).value='');
             renderAdminTierList(); renderTiers();
         }
-        function saveTier(index) {
-            const name = document.getElementById(`tier-name-${index}`).value.trim();
-            const raw = document.getElementById(`tier-price-${index}`).value.trim();
-            const price = raw === '' ? null : Number(raw);
-            if (!name || (price !== null && (!Number.isFinite(price) || price < 0))) { alert('이름과 올바른 기준가를 입력하세요.'); return; }
-            db.tiers[index] = {name,price,grade:document.getElementById(`tier-grade-${index}`).value,category:document.getElementById(`tier-category-${index}`).value,note:document.getElementById(`tier-note-${index}`).value.trim()};
-            saveDB(); renderAdminTierList(); renderTiers();
-        }
         function deleteTier(index) {
+            if(!classBulkAllowImmediate('tier'))return;
             if (!confirm(`"${db.tiers[index].name}" 기준을 삭제할까요?`)) return;
             db.tiers.splice(index,1); saveDB(); renderAdminTierList(); renderTiers();
         }
@@ -2861,18 +2873,16 @@ function renderClassRanking(){
                 if (!isCurrentAdmin()) return alert('관리자 권한이 필요합니다.');
                 const item = db.items.find(i => String(i.id) === String(gradeSelect.dataset.itemId));
                 if (!item) return;
-                item.grade = gradeSelect.value;
-                item.name = itemDisplayName(item.name);
-                saveDB(); renderAdminItemList(); renderItems();
+                classBulkStageItem(item,{grade:gradeSelect.value,name:itemDisplayName(item.name)});renderAdminItemList();
                 return;
             }
             const select = event.target.closest('select[data-item-action="status"]');
             if (!select) return;
             const item = db.items.find(i => String(i.id) === String(select.dataset.itemId));
             if (!item) { alert('아이템을 찾지 못했습니다.'); return; }
-            setItemDistributionStatusByIndex(db.items.indexOf(item), select.value);
+            classBulkStageItem(item,{distributed:select.value==='done'});renderAdminItemList();
         });
-        function editAdminItemByIndex(index) { const item = db.items[index]; if (item) editAdminItem(item.id); }
+        function editAdminItemByIndex(index) { const item = db.items[index]; if (item) classV150OpenItemEdit(item.id); }
         function deleteAdminItemByIndex(index) { const item = db.items[index]; if (item) deleteAdminItem(item.id); }
 
         async function applyItem(itemId) {
@@ -4492,6 +4502,125 @@ const kstWeek=calendarWeekKey();
         });
         window.addEventListener('pageshow',()=>{window.__classDisplayedKstWeek=null;});
 
+        // V328: edit drafts never enter db until the server transaction succeeds.
+        const classBulkIds={member:['user-manage-modal','user-manage-list'],tier:['tier-manage-modal','admin-tier-list'],score:['boss-score-edit-modal','boss-score-edit-list'],item:['item-manage-modal','admin-item-list']};
+        const classBulkState={};
+        const classBulkEl=id=>document.getElementById(id);
+        const classBulkCanon=v=>Array.isArray(v)?v.map(classBulkCanon):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,classBulkCanon(v[k])])):v;
+        const classBulkEqual=(a,b)=>JSON.stringify(classBulkCanon(a))===JSON.stringify(classBulkCanon(b));
+        const classBulkIsOpen=k=>Boolean(classBulkEl(classBulkIds[k][0])&&!classBulkEl(classBulkIds[k][0]).classList.contains('hidden'));
+        const classBulkControls=k=>Array.from(classBulkEl(classBulkIds[k][1]).querySelectorAll('input:not(:disabled),select:not(:disabled)'));
+        function classBulkReset(k){classBulkState[k]={owner:cloudUser?.uid,busy:false,items:new Map(),base:null};}
+        function classBulkInit(k){
+          classBulkReset(k);const state=classBulkState[k];state.base=clone(k==='tier'?window.__sharedData?.tiers??null:k==='score'?window.__sharedData?.bossScores??null:null);
+          if(k==='tier')state.tiers=clone(db.tiers);
+          for(const el of classBulkControls(k))el.dataset.bulkInitial=el.value;
+          classBulkRefresh(k);
+        }
+        function classBulkDirty(k){const state=classBulkState[k];if(!state)return false;if(k==='item')return state.items.size>0;return classBulkControls(k).some(el=>el.dataset.bulkInitial!==undefined&&el.value!==el.dataset.bulkInitial);}
+        function classBulkCount(k){if(k==='item')return classBulkState[k]?.items.size||0;const changed=classBulkControls(k).filter(el=>el.dataset.bulkInitial!==undefined&&el.value!==el.dataset.bulkInitial);if(k==='member')return new Set(changed.map(el=>el.closest('[data-bulk-member]')?.dataset.bulkMember)).size;if(k==='tier')return new Set(changed.map(el=>el.id.split('-').pop())).size;return changed.length;}
+        function classBulkRefresh(k,message){
+          const footer=classBulkEl('bulk-'+k);if(!footer)return;const state=classBulkState[k],n=classBulkCount(k);
+          footer.replaceChildren();const status=document.createElement('span');status.setAttribute('role','status');status.textContent=message||(n?n+'건 저장 대기':'변경사항 없음');footer.append(status);
+          const cancel=document.createElement('button');cancel.type='button';cancel.textContent='변경 취소';cancel.disabled=!n||!!state?.busy;cancel.onclick=()=>classBulkDiscard(k);footer.append(cancel);
+          const save=document.createElement('button');save.type='button';save.textContent='수정내용 일괄 저장';save.disabled=!n||!!state?.busy;save.onclick=()=>classBulkSave(k);footer.append(save);
+        }
+        function classBulkClose(k){if(classBulkState[k]?.busy)return false;if(classBulkDirty(k)&&!confirm('저장하지 않은 수정내용을 취소하고 닫을까요?'))return false;classBulkReset(k);return true;}
+        function classBulkDiscard(k){
+          if(classBulkState[k]?.busy||!confirm('저장하지 않은 변경사항을 모두 취소할까요?'))return;
+          if(k==='item'){classBulkReset(k);renderAdminItemList();}
+          else {for(const el of classBulkControls(k))if(el.dataset.bulkInitial!==undefined)el.value=el.dataset.bulkInitial;classBulkReset(k);if(k==='member')openUserManageModal();if(k==='tier')renderAdminTierList();if(k==='score')openBossScoreEditModal();}
+          classBulkRefresh(k);
+        }
+        function classBulkAllowImmediate(k){if(classBulkState[k]?.busy)return false;if(classBulkIsOpen(k)&&classBulkDirty(k)){alert('일괄 저장 또는 변경 취소 후 진행해 주세요.');return false;}return true;}
+        const classBulkRole=v=>({'마스터':'master','운영진':'staff','길드원':'member','웹 관리자':'web_admin'})[v];
+        const classBulkMemberValue=(k,v)=>k==='power'?Number(v??0):k==='class'?(v||'레인저'):v;
+        function classBulkMemberChanges(){
+          const results=[];
+          for(const row of classBulkEl('user-manage-list').querySelectorAll('[data-bulk-member]')){
+            const path=row.dataset.bulkMember,guest=path.startsWith('guildGuests/'),id=path.split('/')[1],user=db.users.find(u=>guest?u.guestId===id:u.uid===id),expected={},patch={};
+            for(const el of row.querySelectorAll('[data-bulk-field]')){
+              if(el.value===el.dataset.bulkInitial)continue;const key=el.dataset.bulkField;
+              if(!user)throw Error('회원 목록이 변경되었습니다. 변경 취소 후 다시 확인해 주세요.');
+              if(key==='power'&&(!classCanEditMemberPower(user)||el.value.trim()===''||!Number.isFinite(Number(el.value))||Number(el.value)<0))throw Error('전투력 또는 수정 권한을 확인해 주세요.');
+              if(key==='class'&&(!classCanEditMemberDetails(user)||!['레인저','소서리스','파이터','어쌔신'].includes(el.value)))throw Error('클래스 수정 권한을 확인해 주세요.');
+              if(key==='role'){
+                if(guest||!cloudMaster()||user.role==='웹 관리자'||(!cloudAdmin()&&(user.uid===cloudUser.uid||user.role==='마스터'||el.value==='마스터'))||!['마스터','운영진','길드원'].includes(el.value))throw Error('권한을 변경할 수 없습니다.');
+                expected[key]=classBulkRole(el.dataset.bulkInitial);patch[key]=classBulkRole(el.value);
+              }else{expected[key]=classBulkMemberValue(key,el.dataset.bulkInitial);patch[key]=classBulkMemberValue(key,el.value);}
+            }
+            if(Object.keys(patch).length)results.push({path,expected,patch,guest});
+          }
+          return results;
+        }
+        function classBulkItemFields(x){return {name:x.name,category:x.category,grade:x.grade||itemRarity(x.name)||'',price:Number(x.price)||0,distributed:!!x.distributed,distributedAtMs:x.distributed?Number(x.distributedAtMs)||0:0};}
+        function classBulkItemView(item){return {...item,...(classBulkState.item?.items.get(String(item.id))?.patch||{})};}
+        function classBulkStageItem(item,patch){
+          if(!isCurrentAdmin()||!classBulkIsOpen('item')||classBulkState.item?.busy)return;
+          const state=classBulkState.item,id=String(item.id),old=state.items.get(id),base=old?.base||classBulkItemFields(item),next={...base,...old?.patch,...patch};
+          next.distributedAtMs=next.distributed?(base.distributed?base.distributedAtMs:(next.distributedAtMs||Date.now())):0;
+          const changed=Object.fromEntries(Object.keys(base).filter(k=>!classBulkEqual(next[k],base[k])).map(k=>[k,next[k]]));
+          if(Object.keys(changed).length)state.items.set(id,{base,patch:changed});else state.items.delete(id);
+          classBulkRefresh('item');
+        }
+        async function classBulkSave(k){
+          const state=classBulkState[k];if(!state||state.busy||!classBulkDirty(k)||!cloudReady||!cloudManager()||state.owner!==cloudUser?.uid)return;
+          let changes=[],sharedKey=null,sharedValue=null;
+          try{
+            if(k==='member')changes=classBulkMemberChanges();
+            if(k==='item')changes=[...state.items].map(([id,x])=>({path:'items/'+id,expected:x.base,patch:{...x.patch,...(x.patch.distributed===true?{distributedAtMs:Date.now()}: {})},item:true}));
+            if(k==='tier'){
+              sharedKey='tiers';sharedValue=state.tiers.map((old,i)=>{
+                const ids=['name','price','grade','category','note'],fields=Object.fromEntries(ids.map(f=>[f,classBulkEl('tier-'+f+'-'+i)]));
+                if(ids.every(f=>fields[f].value===fields[f].dataset.bulkInitial))return old;
+                const name=fields.name.value.trim(),raw=fields.price.value.trim(),price=raw===''?null:Number(raw);
+                if(!name||(price!==null&&(!Number.isFinite(price)||price<0)))throw Error('분배 기준 이름과 가격을 확인해 주세요.');
+                return {...old,name,price,grade:fields.grade.value,category:fields.category.value,note:fields.note.value.trim()};
+              });
+            }
+            if(k==='score'){
+              sharedKey='bossScores';sharedValue={...db.bossScores};
+              for(const el of classBulkControls(k)){if(el.value===el.dataset.bulkInitial)continue;const n=el.dataset.bulkScore,score=Number(el.value);if(classBossOld.has(n)||!Object.prototype.hasOwnProperty.call(sharedValue,n)||el.value.trim()===''||!Number.isSafeInteger(score)||score<0)throw Error('보스 배점은 0 이상의 정수로 입력하세요.');sharedValue[n]=score;}
+            }
+            if(changes.length>450)throw Error('한 번에 최대 450건까지 저장할 수 있습니다.');
+          }catch(e){alert(errorText(e));return;}
+          state.busy=true;const modal=classBulkEl(classBulkIds[k][0]);modal.inert=true;classBulkRefresh(k,'저장 중...');
+          try{
+            await store.runTransaction(async tx=>{
+              if(!cloudManager()||cloudUser?.uid!==state.owner)throw Error('권한이 변경되었습니다.');
+              if(sharedKey){const ref=store.doc('guildData/main'),snap=await tx.get(ref);if(!snap.exists||!classBulkEqual(snap.data()[sharedKey]??null,state.base))throw Error('다른 운영진이 수정했습니다. 변경 취소 후 최신 목록을 확인해 주세요.');tx.update(ref,{[sharedKey]:sharedValue});return;}
+              const refs=changes.map(x=>store.doc(x.path)),snaps=await Promise.all(refs.map(ref=>tx.get(ref)));
+              changes.forEach((x,i)=>{const snap=snaps[i];if(!snap.exists)throw Error('수정 대상이 삭제되었습니다. 변경 취소 후 다시 확인해 주세요.');const raw=snap.data(),live=x.item?classBulkItemFields(raw):raw;
+                if(!x.item&&!x.guest&&raw.approved===false)throw Error('가입 상태가 변경되었습니다.');
+                for(const field of Object.keys(x.patch)){
+                  const v=x.item?live[field]:classBulkMemberValue(field,live[field]);
+                  if(!classBulkEqual(v,x.expected[field]))throw Error('다른 운영진이 같은 항목을 수정했습니다. 변경 취소 후 최신 목록을 확인해 주세요.');
+                }
+                // Role permission must also hold against current server data, not just the old rendered row.
+                if(!x.item&&!x.guest&&x.patch.role!==undefined&&(raw.role==='web_admin'||(!cloudAdmin()&&raw.role==='master')))throw Error('권한 변경이 제한된 계정입니다.');
+              });
+              changes.forEach((x,i)=>tx.update(refs[i],x.patch));
+            });
+            if(cloudUser?.uid===state.owner&&cloudManager()){
+              if(sharedKey){window.__sharedData[sharedKey]=clone(sharedValue);}
+              else for(const x of changes){const [coll,id]=x.path.split('/'),map=coll==='items'?itemDocs:coll==='users'?profileDocs:guestDocs;if(map.has(id))map.set(id,{...map.get(id),...x.patch});}
+              buildCloudView();
+              for(const el of classBulkControls(k))if(el.dataset.bulkInitial!==undefined)el.dataset.bulkInitial=el.value;
+              classBulkReset(k);
+              if(k==='member')openUserManageModal();
+              if(k==='tier')renderAdminTierList();
+              if(k==='score')openBossScoreEditModal();
+              if(k==='item')renderAdminItemList();
+              classBulkRefresh(k,'저장 완료');
+            }
+          }catch(e){classBulkRefresh(k,'저장 실패 · 수정내용 유지');alert('일괄 저장 실패: '+errorText(e));}
+          finally{state.busy=false;modal.inert=false;if(classBulkState[k]===state)classBulkRefresh(k,'저장 실패 · 수정내용 유지');}
+        }
+        document.addEventListener('input',e=>{for(const k of ['member','tier','score'])if(classBulkIsOpen(k)&&classBulkEl(classBulkIds[k][1]).contains(e.target))classBulkRefresh(k);});
+        document.addEventListener('change',e=>{for(const k of ['member','tier','score'])if(classBulkIsOpen(k)&&classBulkEl(classBulkIds[k][1]).contains(e.target))classBulkRefresh(k);});
+        window.classBulkDetach=()=>{window.classRouteDetach?.();const editor=document.getElementById('class-v150-item-modal');if(editor)editor.hidden=true;for(const k of Object.keys(classBulkIds)){classBulkReset(k);classBulkEl(classBulkIds[k][0])?.classList.add('hidden');}document.getElementById('class-route-dialog')?.close();};
+        window.addEventListener('beforeunload',e=>{if(Object.keys(classBulkIds).some(k=>classBulkIsOpen(k)&&classBulkDirty(k))){e.preventDefault();e.returnValue='';}});
+
         function isMasterOrWebAdministrator() {
             return cloudMaster();
         }
@@ -4502,22 +4631,23 @@ const kstWeek=calendarWeekKey();
         function classCanEditMemberPower(u) { return classCanEditMemberDetails(u)||Boolean(u&&u.uid&&cloudMaster()); }
         function openUserManageModal() {
             if (!isCurrentAdmin()) return;
+            if(classBulkIsOpen('member') && classBulkDirty('member'))return;
             let html = '';
             db.users.slice().sort((a,b)=>(Number(b.power)||0)-(Number(a.power)||0)||String(a.id).localeCompare(String(b.id),'ko')).forEach(u => {
                 html += `
-                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-700 flex justify-between items-center text-xs">
+                    <div data-bulk-member="${escapeAttribute(u.isGuest?'guildGuests/'+u.guestId:'users/'+u.uid)}" class="bg-slate-900/60 p-3 rounded-xl border border-slate-700 flex justify-between items-center text-xs">
                         <div>
                             <span class="font-bold text-white text-sm">${escapeHtml(u.id)}</span>${u.isGuest?'<span class="text-sky-300 ml-2">[비가입]</span>':''}
                             <span class="text-slate-400 ml-2">[${escapeHtml(u.class)} / 전투력: ${u.power.toLocaleString()}]</span>
                             ${classCanEditMemberPower(u)?`<div class="flex flex-wrap gap-1 mt-2">
-                                ${classCanEditMemberDetails(u)?`<select id="manage-class-${escapeAttribute(u.id)}" class="w-28 bg-slate-900 border border-slate-700 rounded p-1 text-xs text-white">${['레인저','소서리스','파이터','어쌔신'].map(c => `<option value="${c}" ${u.class === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`:''}
-                                <input id="manage-power-${escapeAttribute(u.id)}" type="number" value="${Number(u.power)||0}" placeholder="전투력" class="w-24 bg-slate-900 border border-slate-700 rounded p-1 text-xs text-white">
+                                ${classCanEditMemberDetails(u)?`<select data-bulk-field="class" class="w-28 bg-slate-900 border border-slate-700 rounded p-1 text-xs text-white">${['레인저','소서리스','파이터','어쌔신'].map(c => `<option value="${c}" ${u.class === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`:''}
+                                <input data-bulk-field="power" type="number" min="0" value="${Number(u.power)||0}" placeholder="전투력" class="w-24 bg-slate-900 border border-slate-700 rounded p-1 text-xs text-white">
                                 
-                                <button onclick="saveUserDetails('${escapeAttribute(u.id)}')" class="bg-amber-500 text-slate-950 font-bold px-2 py-1 rounded text-xs">정보 저장</button>
+                                
                             </div>`: ''}
                         </div>
                         <div class="flex items-center space-x-2">
-                            ${u.isGuest ? `<div class="flex flex-col gap-1"><span class="text-slate-400">명단 전용</span>${db.users.some(m=>!m.isGuest && m.id===u.id) ? `<button type="button" onclick="linkGuestToMember('${escapeAttribute(u.guestId)}')" class="bg-sky-700 hover:bg-sky-600 text-white rounded px-2 py-1 text-xs">정식 회원 연결</button>` : '<span class="text-slate-500 text-[10px]">동일 닉네임 가입 대기</span>'}</div>` : u.role === '웹 관리자' ? '<span class="text-purple-300 font-bold">웹 관리자</span>' : !(isMasterOrWebAdministrator() && (isWebAdministrator() || u.role !== '마스터')) ? `<span class="text-slate-300">${escapeHtml(u.role)}</span>` : `<select onchange="changeUserRole('${u.id}', this.value)" class="bg-slate-900 border border-slate-700 text-white rounded p-1 text-xs">
+                            ${u.isGuest ? `<div class="flex flex-col gap-1"><span class="text-slate-400">명단 전용</span>${db.users.some(m=>!m.isGuest && m.id===u.id) ? `<button type="button" onclick="linkGuestToMember('${escapeAttribute(u.guestId)}')" class="bg-sky-700 hover:bg-sky-600 text-white rounded px-2 py-1 text-xs">정식 회원 연결</button>` : '<span class="text-slate-500 text-[10px]">동일 닉네임 가입 대기</span>'}</div>` : u.role === '웹 관리자' ? '<span class="text-purple-300 font-bold">웹 관리자</span>' : !(isMasterOrWebAdministrator() && (isWebAdministrator() || (u.role !== '마스터' && u.uid!==cloudUser?.uid))) ? `<span class="text-slate-300">${escapeHtml(u.role)}</span>` : `<select data-bulk-field="role" class="bg-slate-900 border border-slate-700 text-white rounded p-1 text-xs">
                                 ${isWebAdministrator()?`<option value="마스터" ${u.role === '마스터' ? 'selected' : ''}>마스터</option>`:''}
                                 <option value="운영진" ${u.role === '운영진' ? 'selected' : ''}>운영진</option>
                                 <option value="길드원" ${u.role === '길드원' ? 'selected' : ''}>길드원</option>
@@ -4530,10 +4660,12 @@ const kstWeek=calendarWeekKey();
             });
             document.getElementById('user-manage-list').innerHTML = html;
             document.getElementById('user-manage-modal').classList.remove('hidden');
+            classBulkInit('member');
         }
-        function closeUserManageModal() { document.getElementById('user-manage-modal').classList.add('hidden'); renderMembers(); }
+        function closeUserManageModal() { if(!classBulkClose('member'))return; document.getElementById('user-manage-modal').classList.add('hidden'); renderMembers(); }
 
         async function linkGuestToMember(guestId) {
+            if(!classBulkAllowImmediate('member'))return;
             if (!isCurrentAdmin() || !cloudUser) return alert('운영진 이상만 연결할 수 있습니다.');
             const guest = guestDocs.get(guestId);
             if (!guest) return alert('비가입 길드원 정보를 찾을 수 없습니다. 새로고침 후 다시 시도하세요.');
@@ -4561,6 +4693,7 @@ const kstWeek=calendarWeekKey();
         }
 
         async function addGuestMember() {
+            if(!classBulkAllowImmediate('member'))return;
             if (!isCurrentAdmin()) return alert('운영진 이상만 등록할 수 있습니다.');
             const nickname=document.getElementById('guest-nickname').value.trim();
             const className=document.getElementById('guest-class').value;
@@ -4570,29 +4703,8 @@ const kstWeek=calendarWeekKey();
             try { await store.collection('guildGuests').add({nickname,class:className,power});openUserManageModal();renderMembers(); }
             catch(e){alert('명단 추가 실패: '+errorText(e));}
         }
-        async function saveUserDetails(userId) {
-            if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); return; }
-            const user = db.users.find(u => u.id === userId); if (!classCanEditMemberPower(user)) return alert('수정 권한이 없습니다.');
-            const editDetails=classCanEditMemberDetails(user);
-            const className = editDetails?document.getElementById(`manage-class-${userId}`).value.trim():user.class;
-            const power = Number(document.getElementById(`manage-power-${userId}`).value);
-            const newPw = '';
-            if ((editDetails&&!className) || !Number.isFinite(power) || power < 0) { alert('클래스와 올바른 전투력을 입력하세요.'); return; }
-            user.class = className; user.power = power; 
-            try {
-                if(user.isGuest)await store.doc('guildGuests/'+user.guestId).update({class:className,power});
-                else await store.doc('users/'+user.uid).update(editDetails?{class:className,power}:{power});
-                openUserManageModal();renderMembers();
-                alert(`${userId}님의 정보를 저장했습니다.`);
-            }catch(e){classSaveIndicator('회원 정보 저장 실패',true);classRestoreLastServerView();alert('회원 정보 저장 실패: '+errorText(e));}
-        }
-        function changeUserRole(userId, newRole) {
-            if (!isMasterOrWebAdministrator() || db.users.find(u=>u.id===userId)?.role === '웹 관리자' || !['마스터','운영진','길드원'].includes(newRole)) return;
-            if (!isWebAdministrator() && (db.users.find(u=>u.id===userId)?.role === '마스터' || newRole === '마스터' || userId===db.currentUser)) return alert('마스터는 운영진과 길드원 직급만 변경할 수 있습니다.');
-            const user = db.users.find(u => u.id === userId);
-            if (user) { user.role = newRole; saveDB(); }
-        }
         function deleteUser(userId) {
+            if(!classBulkAllowImmediate('member'))return;
             if (!isCurrentAdmin()) return;
             const guest=db.users.find(u=>u.id===userId && u.isGuest);
             if(guest){if(confirm(`${userId}님을 길드원 명단에서 삭제할까요?`))store.doc('guildGuests/'+guest.guestId).delete().catch(e=>alert('삭제 실패: '+errorText(e)));return;}
@@ -4606,14 +4718,15 @@ const kstWeek=calendarWeekKey();
             }
         }
 
-        function openItemManageModal() { const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=false;renderAdminItemList();document.getElementById('item-manage-modal').classList.remove('hidden'); }
-        function closeItemManageModal() { document.getElementById('item-manage-modal').classList.add('hidden');const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=false;renderItems(); }
+        function openItemManageModal() { if(classBulkIsOpen('item'))return;classBulkReset('item'); const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=false;renderAdminItemList();document.getElementById('item-manage-modal').classList.remove('hidden');classBulkRefresh('item'); }
+        function closeItemManageModal() { if(!classBulkClose('item'))return; document.getElementById('item-manage-modal').classList.add('hidden');const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=false;renderItems(); }
         function renderAdminItemList() {
             const list=document.getElementById('admin-item-list');if(!list)return;
             const count=document.getElementById('class-v323-admin-item-count');if(count)count.textContent=db.items.length+'개';
             const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold&&!fold.open){if(list.innerHTML)list.innerHTML='';return;}
             let html = '';
-            db.items.forEach(item => {
+            db.items.forEach((liveItem,index) => {
+                const item=classBulkItemView(liveItem);
                 normalizeDistributionItem(item);
                 const names = item.applicants.map(escapeDistributionText).join(', ') || '없음';
                 html += `
@@ -4622,31 +4735,18 @@ const kstWeek=calendarWeekKey();
                             <span class="text-amber-400">[${escapeDistributionText(item.category)}]</span>
                             <span class="font-bold text-white ml-1">${classCatalogNameMarkup(item)}</span>
                             <span class="text-slate-400 ml-2">(${Number(item.price || 0).toLocaleString()}다이아)</span>
-                            <div class="mt-1 text-slate-400">등급: <select aria-label="아이템 등급" data-item-action="grade" data-item-id="${escapeAttribute(item.id)}" class="bg-slate-950 border border-slate-600 text-white rounded px-1 py-1">${['','일반','고급','희귀','영웅','전설'].map(g=>`<option value="${g}" ${(item.grade || itemRarity(item.name) || '')===g?'selected':''}>${g||'없음'}</option>`).join('')}</select></div>
+                            <div class="mt-1 text-slate-400">등급: <select aria-label="아이템 등급" data-item-action="grade" data-item-id="${escapeAttribute(item.id)}" class="bg-slate-950 border border-slate-600 text-white rounded px-1 py-1">${['','일반','고급','희귀','영웅','전설'].map(g=>`<option value="${g}" ${(item.grade ?? itemRarity(item.name) ?? '')===g?'selected':''}>${g||'없음'}</option>`).join('')}</select></div>
                             <div class="mt-1 text-slate-400">신청자 ${item.applicants.length}명: ${names}</div>
                             <div class="mt-1 ${item.distributed ? 'text-emerald-400' : 'text-sky-400'}">${item.distributed ? '분배완료' : '분배 대기'}</div>
                         </div>
-                        <div class="flex flex-wrap gap-2 items-center"><select aria-label="분배 상태" data-item-action="status" data-item-id="${escapeAttribute(item.id)}" class="bg-slate-950 border border-slate-600 text-white rounded-lg px-2 py-1 cursor-pointer"><option value="progress" ${!item.distributed ? 'selected' : ''}>분배 대기</option><option value="done" ${item.distributed ? 'selected' : ''}>분배완료</option></select><button type="button" onclick="editAdminItemByIndex(${db.items.indexOf(item)})" class="text-amber-400 hover:text-amber-300 cursor-pointer" title="수정"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="deleteAdminItemByIndex(${db.items.indexOf(item)})" class="text-red-400 hover:text-red-300 cursor-pointer" title="삭제"><i class="fa-solid fa-trash"></i></button></div>
+                        <div class="flex flex-wrap gap-2 items-center"><select aria-label="분배 상태" data-item-action="status" data-item-id="${escapeAttribute(item.id)}" class="bg-slate-950 border border-slate-600 text-white rounded-lg px-2 py-1 cursor-pointer"><option value="progress" ${!item.distributed ? 'selected' : ''}>분배 대기</option><option value="done" ${item.distributed ? 'selected' : ''}>분배완료</option></select><button type="button" onclick="editAdminItemByIndex(${index})" class="text-amber-400 hover:text-amber-300 cursor-pointer" title="수정"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="deleteAdminItemByIndex(${index})" class="text-red-400 hover:text-red-300 cursor-pointer" title="삭제"><i class="fa-solid fa-trash"></i></button></div>
                     </div>
                 `;
             });
             list.innerHTML = html || '<div class="text-center py-4 text-xs text-slate-500">등록된 아이템이 없습니다.</div>';
         }
-        function setItemDistributionStatusByIndex(index, status) {
-            if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); renderAdminItemList(); return; }
-            const item = db.items[index];
-            if (!item) { alert('아이템을 찾을 수 없습니다.'); renderAdminItemList(); return; }
-            const next = status === 'done';
-            if (item.distributed === next) return;
-            if (!confirm(`[${item.name}] 상태를 ${next ? '분배완료' : '분배 대기'}(으)로 변경할까요?`)) { renderAdminItemList(); return; }
-            item.distributed = next;
-            item.distributedAtMs=next?Date.now():0;
-            classSaveIndicator('분배 상태 저장 중');
-            saveDB().then(()=>classSaveIndicator('분배 상태 저장 완료'),()=>{classSaveIndicator('분배 상태 저장 실패',true);classRestoreLastServerView();});
-            renderAdminItemList();
-            renderItems();
-        }
         function addNewItem() {
+            if(!classBulkAllowImmediate('item'))return;
             classCatalogSyncGrade('new-item-name');
             const name = classCatalogFormName("new-item-name");
             const category = document.getElementById('new-item-cat').value;
@@ -4686,6 +4786,7 @@ const kstWeek=calendarWeekKey();
             saveDB().catch(()=>classRestoreLastServerView());renderAdminItemList();renderItems();
         }
         function deleteAdminItem(itemId) {
+            if(!classBulkAllowImmediate('item'))return;
             const item=db.items.find(i=>String(i.id)===String(itemId));
             if(!item||!confirm(`[${item.name}] 아이템과 신청 기록을 모두 삭제할까요?`))return;
             db.items=db.items.filter(i=>String(i.id)!==String(itemId));
@@ -4694,6 +4795,7 @@ const kstWeek=calendarWeekKey();
         }
 
         function addBossFromScoreModal() {
+            if(!classBulkAllowImmediate('score'))return;
             if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); return; }
             const name=document.getElementById('score-new-boss-name').value.trim();
             const score=Number(document.getElementById('score-new-boss-value').value);
@@ -4703,29 +4805,24 @@ const kstWeek=calendarWeekKey();
             saveDB(); openBossScoreEditModal(); renderBossPreview();
         }
         function openBossScoreEditModal() {
+            if(!isCurrentAdmin())return;
+            if(classBulkIsOpen('score')&&classBulkDirty('score'))return;
             let html = '';
             for (const [bossName, score] of Object.entries(db.bossScores)) {
                 html += `
                     <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-700 flex justify-between items-center text-xs">
                         <span class="font-bold text-white">${bossName}</span>
                         <div class="flex items-center space-x-2">
-                            <input type="number" id="score-input-${bossName}" value="${score}" class="w-16 bg-slate-900 border border-slate-700 rounded p-1 text-white text-center font-bold">
-                            <button onclick="updateBossScore('${bossName}')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-2 py-1 rounded text-xs cursor-pointer">저장</button>
+                            <input type="number" id="score-input-${escapeAttribute(bossName)}" data-bulk-score="${escapeAttribute(bossName)}" ${classBossOld.has(bossName)?'disabled':''} min="0" value="${score}" class="w-16 bg-slate-900 border border-slate-700 rounded p-1 text-white text-center font-bold">
+                            
                         </div>
                     </div>
                 `;
             }
             document.getElementById('boss-score-edit-list').innerHTML = html;
-            document.getElementById('boss-score-edit-modal').classList.remove('hidden');
+            document.getElementById('boss-score-edit-modal').classList.remove('hidden');classBulkInit('score');
         }
-        function closeBossScoreEditModal() { document.getElementById('boss-score-edit-modal').classList.add('hidden'); renderBossPreview(); }
-        function updateBossScore(bossName) {
-            if(classBossOld.has(bossName))return alert('기존 배점은 기록 보존을 위해 변경할 수 없습니다.');
-            const val = parseInt(document.getElementById(`score-input-${bossName}`).value) || 0;
-            db.bossScores[bossName] = val;
-            saveDB();
-            alert(`[${bossName}] 배점이 ${val}점으로 수정되었습니다.`);
-        }
+        function closeBossScoreEditModal() { if(!classBulkClose('score'))return; document.getElementById('boss-score-edit-modal').classList.add('hidden'); renderBossPreview(); }
     
 </script>
 <script id="class-dashboard-script">
@@ -4886,11 +4983,13 @@ function renderClassRouting(force=false,epoch=Date.now()){
  el.innerHTML=`<div class="class-routing-section"><div class="class-routing-kicker">금일 루팅 보스 · ${classRoutingDateLabel(r.day)}</div><div class="class-routing-bosses">${bossText}</div><div class="class-routing-next class-routing-next-boss">다음 룻: ${nextBoss}</div></div><div class="class-routing-section class-routing-zone"><div class="class-routing-kicker">영원한 기원의 땅 5층 폭젠 자리</div><div class="class-routing-zone-name">${escapeHtml(z||'미등록')}</div><div class="class-routing-period">${period}</div><div class="class-routing-next">${nextZone}</div></div>`;
 }
 let routeMonth=0,routeSelected=0,routeBusy=false;
+const routeDraft=new Map(),routeZoneDraft=new Map();let routeBaseline=null,routeWeekBaselines=new Map(),routeOwner=null;
 const routeAllowed=()=>cloudReady&&sharedDataLoaded&&cloudManager()&&isCurrentAdmin();
 function routePick(day){
- routeSelected=day;const v=routeRecord(day);$('route-date').textContent=routeKey(day);$('route-laser').value=v.laser||'';$('route-tulkan').value=v.tulkan||'';$('route-balak').value=v.balak||'';$('route-jenus').value=v.jenus||'';
+ routeSelected=day;const key=routeKey(day),v=routeDraft.get(key)?.value||routeRecord(day);$('route-date').textContent=routeKey(day);$('route-laser').value=v.laser||'';$('route-tulkan').value=v.tulkan||'';$('route-balak').value=v.balak||'';$('route-jenus').value=v.jenus||'';
  for(const [n,field,dow] of [['라세리엔','laser',null],['툴칸','tulkan',3],['발락헤이즈','balak',0],['제누스','jenus',5]]){const allowed=routeKey(day)<'2026-12-16'?n!=='제누스':dow===null||new Date(day).getUTCDay()===dow;$('route-boss-'+n).checked=(v.bosses||[]).includes(n);$('route-boss-'+n).disabled=!allowed;$('route-'+field).disabled=!allowed;}
- $('route-status').textContent=routeMap()[routeKey(day)]?'저장된 일정':v.known?'기본 배정표 (저장 시 수동 일정으로 변경)':'미등록';
+ routeBaseline={key,raw:routeDraft.has(key)?routeDraft.get(key).raw:clone(routeMap()[key]??null),fields:routeDraft.get(key)?.initial||routeReadFields()};
+ $('route-status').textContent=routeDraft.has(key)?'저장 대기 중':routeMap()[routeKey(day)]?'저장된 일정':v.known?'기본 배정표 (저장 시 수동 일정으로 변경)':'미등록';
  routeDraw();
 }
 function routeDraw(){
@@ -4898,26 +4997,52 @@ function routeDraw(){
  for(const w of ['일','월','화','수','목','금','토']){const e=document.createElement('div');e.className='route-weekday';e.textContent=w;grid.append(e);}
  for(let i=0;i<d.getUTCDay();i++)grid.append(document.createElement('div'));
  for(let i=1;i<=new Date(Date.UTC(y,m+1,0)).getUTCDate();i++){
-  const day=Date.UTC(y,m,i),v=routeRecord(day),btn=document.createElement('button');btn.type='button';btn.className='route-cell'+(day===routeSelected?' selected':'')+(day===classRoutingDayStart(Date.now())?' today':'');
-  const title=document.createElement('strong');title.textContent=i;btn.append(title);const b=document.createElement('small');b.textContent=(v.bosses||[]).map(n=>{const x=n==='라세리엔'?v.laser:n==='툴칸'?v.tulkan:n==='제누스'?v.jenus:v.balak;return n+(x?'('+x+')':'');}).join(' · ')||((v.known||routeMap()[routeKey(day)])?'루팅 없음':'미등록');btn.append(b);btn.onclick=()=>{if(!routeBusy)routePick(day);};grid.append(btn);
+  const day=Date.UTC(y,m,i),v=routeDraft.get(routeKey(day))?.value||routeRecord(day),btn=document.createElement('button');btn.type='button';btn.className='route-cell'+(day===routeSelected?' selected':'')+(day===classRoutingDayStart(Date.now())?' today':'')+(routeDraft.has(routeKey(day))?' route-dirty':'');
+  const title=document.createElement('strong');title.textContent=i;btn.append(title);const b=document.createElement('small');b.textContent=(v.bosses||[]).map(n=>{const x=n==='라세리엔'?v.laser:n==='툴칸'?v.tulkan:n==='제누스'?v.jenus:v.balak;return n+(x?'('+x+')':'');}).join(' · ')||((v.known||routeMap()[routeKey(day)])?'루팅 없음':'미등록');btn.append(b);btn.onclick=()=>{if(!routeBusy){routeCapture();routePick(day);}};grid.append(btn);
  }
 }
-window.classOpenRouting=()=>{if(!routeAllowed())return alert('운영진 이상 권한 또는 데이터 로딩 상태를 확인하세요.');const day=classRoutingDayStart(Date.now()),d=new Date(day);routeMonth=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1);$('class-route-dialog').showModal();classRouteTab('boss');routePick(day);};
-window.classRouteMove=n=>{if(!routeAllowed()||routeBusy)return;const d=new Date(routeMonth);routeMonth=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1);routePick(routeMonth);if(routeTab==='zone')routeWeekDraw();};
-window.classRouteSave=async()=>{
- if(!routeAllowed()||routeBusy)return;const day=routeSelected,key=routeKey(day),uid=cloudUser.uid;
- const previous=routeMap()[key]||{};const value={zoneOverride:false,...previous,known:true,bossScheduleV312:true,bosses:['라세리엔','툴칸','발락헤이즈','제누스'].filter(n=>$('route-boss-'+n).checked),laser:$('route-laser').value,tulkan:$('route-tulkan').value,balak:$('route-balak').value,jenus:$('route-jenus').value};
- routeBusy=true;$('route-save').disabled=true;$('route-status').textContent='저장 중...';
- try{await store.doc('guildData/main').update(new firebase.firestore.FieldPath('routingCalendar',key),value);if(cloudUser?.uid===uid&&routeAllowed()){window.__sharedData.routingCalendar={...routeMap(),[key]:value};renderClassRouting(true);routePick(day);$('route-status').textContent='저장 완료';}}
- catch(e){$('route-status').textContent='저장 실패: '+(e.message||e);}
- finally{routeBusy=false;$('route-save').disabled=false;}
-};
-
+function routeReadFields(){
+ const bosses=['라세리엔','툴칸','발락헤이즈','제누스'].filter(n=>!$('route-boss-'+n).disabled&&$('route-boss-'+n).checked);
+ return {bosses,...Object.fromEntries(['laser','tulkan','balak','jenus'].map(f=>[f,$('route-'+f).disabled?'':$('route-'+f).value]))};
+}
+function routeCount(){const n=routeDraft.size+routeZoneDraft.size;$('route-bulk-count').textContent=n?n+'건 저장 대기':'변경사항 없음';$('route-save').disabled=routeBusy||!n;}
+function routeCapture(){
+ if(!routeBaseline||cloudUser?.uid!==routeOwner)return;
+ if(routeTab==='boss'){
+ const fields=routeReadFields(),key=routeBaseline.key,old=routeDraft.get(key),initial=old?.initial||routeBaseline.fields;
+ if(classBulkEqual(fields,initial))routeDraft.delete(key);
+ else routeDraft.set(key,{initial,raw:old?old.raw:routeBaseline.raw,value:{zoneOverride:false,...((old?old.raw:routeBaseline.raw)||{}),known:true,bossScheduleV312:true,...fields}});
+ }else for(const row of $('route-week-rows').querySelectorAll('tr')){
+ const a=row.querySelector('[data-direction="at12"]'),b=row.querySelector('[data-direction="at3"]'),key=a.dataset.week,base=routeWeekBaselines.get(key),old=routeZoneDraft.get(key);if(!base)continue;
+ const value={at12:routeZoneServer(a.value),at3:routeZoneServer(b.value)},initial=old?.initial||base.fields;
+ if(classBulkEqual(value,initial))routeZoneDraft.delete(key);else routeZoneDraft.set(key,{initial,raw:old?old.raw:base.raw,value});
+ }
+ routeCount();
+}
+window.classOpenRouting=()=>{if(!routeAllowed())return alert('운영진 이상 권한 또는 데이터 로딩 상태를 확인하세요.');routeDraft.clear();routeZoneDraft.clear();routeBaseline=null;routeWeekBaselines.clear();routeOwner=cloudUser.uid;routeTab='boss';const day=classRoutingDayStart(Date.now()),d=new Date(day);routeMonth=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1);$('class-route-dialog').showModal();classRouteTab('boss');routePick(day);routeCount();};
+window.classRouteMove=n=>{if(!routeAllowed()||routeBusy)return;routeCapture();const d=new Date(routeMonth);routeMonth=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1);routePick(routeMonth);if(routeTab==='zone')routeWeekDraw();};
 let routeTab='boss';
 function routeMonthWeeks(){const d=new Date(routeMonth),end=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1),first=routeMonth-d.getUTCDay()*routeDayMs;const days=[];for(let day=first;day<end;day+=routeWeekMs)days.push(day);return days;}
-window.classRouteTab=tab=>{if(routeBusy)return;routeTab=tab;$('route-boss-panel').hidden=tab!=='boss';$('route-week-panel').hidden=tab!=='zone';for(const t of ['boss','zone'])$('route-tab-'+t).setAttribute('aria-pressed',String(t===tab));if(tab==='zone')routeWeekDraw();};
-function routeWeekDraw(){const body=$('route-week-rows');body.replaceChildren();for(const day of routeMonthWeeks()){const tr=document.createElement('tr'),pair=routeWeekServer(day),key=routeKey(day);const select=(dir,field)=>`<select aria-label="${key} ${dir}시 방향 서버" data-week="${key}" data-direction="${field}"><option value="">미등록</option><option value="2">2서버</option><option value="3">3서버</option></select>`;tr.innerHTML=`<td>${classRoutingDateLabel(day)} ~ ${classRoutingDateLabel(day+routeWeekMs)}<small>22:00 ~ 21:59</small></td><td>${select(12,'at12')}</td><td>${select(3,'at3')}</td>`;tr.querySelector('[data-direction="at12"]').value=pair.at12;tr.querySelector('[data-direction="at3"]').value=pair.at3;body.append(tr);}$('route-week-status').textContent='';}
-window.classRouteWeekSave=async()=>{if(!routeAllowed()||routeBusy)return;const uid=cloudUser.uid,patch={},args=[];for(const row of $('route-week-rows').querySelectorAll('tr')){const a=row.querySelector('[data-direction="at12"]'),b=row.querySelector('[data-direction="at3"]'),key=a.dataset.week,day=Date.parse(key+'T00:00:00Z'),old=routeWeekServer(day),value={at12:routeZoneServer(a.value),at3:routeZoneServer(b.value)};if(value.at12===old.at12&&value.at3===old.at3&&typeof routeWeeklyMap()[key]==='object')continue;if(value.at12===old.at12&&value.at3===old.at3&&!Object.prototype.hasOwnProperty.call(routeWeeklyMap(),key)&&!value.at12&&!value.at3)continue;patch[key]=value;args.push(new firebase.firestore.FieldPath('routingWeeklyZones',key),value);}if(!args.length){$('route-week-status').textContent='변경된 일정 없음';return;}routeBusy=true;$('route-week-save').disabled=true;try{await store.doc('guildData/main').update(...args);if(cloudUser?.uid===uid&&routeAllowed()){window.__sharedData.routingWeeklyZones={...routeWeeklyMap(),...patch};renderClassRouting(true);routeWeekDraw();$('route-week-status').textContent='저장 완료';}}catch(e){$('route-week-status').textContent='저장 실패: '+(e.message||e);}finally{routeBusy=false;$('route-week-save').disabled=false;}};
+window.classRouteTab=tab=>{if(routeBusy)return;routeCapture();routeTab=tab;$('route-boss-panel').hidden=tab!=='boss';$('route-week-panel').hidden=tab!=='zone';for(const t of ['boss','zone'])$('route-tab-'+t).setAttribute('aria-pressed',String(t===tab));if(tab==='zone')routeWeekDraw();else if(routeBaseline)routePick(routeSelected);};
+function routeWeekDraw(){const body=$('route-week-rows');body.replaceChildren();routeWeekBaselines.clear();for(const day of routeMonthWeeks()){const tr=document.createElement('tr'),key=routeKey(day),pair=routeZoneDraft.get(key)?.value||routeWeekServer(day);routeWeekBaselines.set(key,{fields:routeZoneDraft.get(key)?.initial||pair,raw:routeZoneDraft.has(key)?routeZoneDraft.get(key).raw:clone(routeWeeklyMap()[key]??null)});const select=(dir,field)=>`<select aria-label="${key} ${dir}시 방향 서버" data-week="${key}" data-direction="${field}"><option value="">미등록</option><option value="2">2서버</option><option value="3">3서버</option></select>`;tr.innerHTML=`<td>${classRoutingDateLabel(day)} ~ ${classRoutingDateLabel(day+routeWeekMs)}<small>22:00 ~ 21:59</small></td><td>${select(12,'at12')}</td><td>${select(3,'at3')}</td>`;tr.querySelector('[data-direction="at12"]').value=pair.at12;tr.querySelector('[data-direction="at3"]').value=pair.at3;body.append(tr);}$('route-week-status').textContent='';}
+window.classRouteClose=()=>{if(routeBusy)return;routeCapture();if((routeDraft.size||routeZoneDraft.size)&&!confirm('저장하지 않은 수정내용을 취소하고 닫을까요?'))return;routeDraft.clear();routeZoneDraft.clear();routeBaseline=null;$('class-route-dialog').close();};
+window.classRouteReset=()=>{if(routeBusy)return;routeCapture();if((routeDraft.size||routeZoneDraft.size)&&!confirm('저장하지 않은 변경사항을 모두 취소할까요?'))return;routeDraft.clear();routeZoneDraft.clear();routePick(routeSelected);if(routeTab==='zone')routeWeekDraw();routeCount();};
+window.classRouteSave=async()=>{
+ if(!routeAllowed()||routeBusy||cloudUser.uid!==routeOwner)return;routeCapture();if(!routeDraft.size&&!routeZoneDraft.size)return;
+ const changes=[...routeDraft].map(([key,x])=>['routingCalendar',key,x]).concat([...routeZoneDraft].map(([key,x])=>['routingWeeklyZones',key,x]));
+ routeBusy=true;routeCount();const dialog=$('class-route-dialog');dialog.querySelectorAll('select,input,button').forEach(el=>{el.dataset.bulkWasDisabled=String(el.disabled);el.disabled=true;});$('route-bulk-count').textContent='저장 중...';
+ try{
+ await store.runTransaction(async tx=>{if(!routeAllowed()||cloudUser.uid!==routeOwner)throw Error('권한이 변경되었습니다.');const ref=store.doc('guildData/main'),snap=await tx.get(ref);if(!snap.exists)throw Error('공용 데이터 없음');const live=snap.data(),args=[];for(const [field,key,x] of changes){if(!classBulkEqual(live[field]?.[key]??null,x.raw))throw Error(key+' 일정이 다른 운영진에 의해 변경되었습니다. 변경 취소 후 다시 확인해 주세요.');args.push(new firebase.firestore.FieldPath(field,key),x.value);}tx.update(ref,...args);});
+ if(cloudUser?.uid===routeOwner&&routeAllowed()){for(const [field,key,x] of changes)window.__sharedData[field]={...(window.__sharedData[field]||{}),[key]:x.value};routeDraft.clear();routeZoneDraft.clear();renderClassRouting(true);routePick(routeSelected);if(routeTab==='zone')routeWeekDraw();}
+ $('route-bulk-count').textContent='저장 완료';
+ }catch(e){$('route-bulk-count').textContent='저장 실패: '+errorText(e);alert('저장 실패: '+errorText(e));}
+ finally{const failed=$('route-bulk-count').textContent.startsWith('저장 실패');routeBusy=false;dialog.querySelectorAll('[data-bulk-was-disabled]').forEach(el=>{el.disabled=el.dataset.bulkWasDisabled==='true';delete el.dataset.bulkWasDisabled;});routeCount();if(failed)$('route-bulk-count').textContent='저장 실패 · 수정내용 유지';else if(!routeDraft.size&&!routeZoneDraft.size)$('route-bulk-count').textContent='저장 완료';}
+};
+window.classRouteWeekSave=window.classRouteSave;
+window.classRouteDetach=()=>{routeDraft.clear();routeZoneDraft.clear();routeBaseline=null;routeWeekBaselines.clear();};
+document.addEventListener('change',e=>{if(!$('class-route-dialog')?.open||!e.target.closest('#class-route-dialog')||routeBusy)return;routeCapture();if(routeTab==='boss'){routeDraw();$('route-status').textContent=routeDraft.has(routeKey(routeSelected))?'저장 대기 중':'변경사항 없음';}});
+document.addEventListener('cancel',e=>{if(e.target.id==='class-route-dialog'){e.preventDefault();classRouteClose();}},true);
+window.addEventListener('beforeunload',e=>{if(routeDraft.size||routeZoneDraft.size){e.preventDefault();e.returnValue='';}});
 
 const classBossDisplay={'40보스': 'Lv.40 레마넌트', '50보스': 'Lv.50 베나토리아', '60보스': 'Lv.60 샤렌나', '70보스': 'Lv.70 칼리브락스', '75보스': 'Lv.75 아르칸다르', '80보스': 'Lv.80 벨카르', '85보스': 'Lv.85 샤바토', '90보스': 'Lv.90 말록', '99보스': 'Lv.99 샤를레', '라세리엔': 'Lv.70 라세리엔', '툴칸': 'Lv.85 툴칸', '발락': 'Lv.100 발락헤이즈', '아스녹시엘': 'Lv.100 아스녹시엘', '카시엘': 'Lv.110 카시엘',"뒤틀린 레마넌트":"Lv.65 뒤틀린 레마넌트","뒤틀린 베나토리아":"Lv.70 뒤틀린 베나토리아","뒤틀린 샤렌나":"Lv.75 뒤틀린 샤렌나","뒤틀린 칼리브락스":"Lv.80 뒤틀린 칼리브락스","뒤틀린 아르칸다르":"Lv.85 뒤틀린 아르칸다르","뒤틀린 벨카르":"Lv.90 뒤틀린 벨카르","사바토":"Lv.90 사바토","말록":"Lv.95 말록","샤를레":"Lv.99 샤를레","라벤나":"Lv.100 라벤나","바솔로뮤":"Lv.105 바솔로뮤","타론":"Lv.110 타론","라세리엔(신규)":"Lv.75 라세리엔","툴칸(신규)":"Lv.85 툴칸","발락헤이즈":"Lv.100 발락헤이즈","제누스":"Lv.115 제누스","아스녹시엘(신규)":"Lv.100 아스녹시엘","카시엘(신규)":"Lv.110 카시엘"};
 const classBossImages={'40보스': './images/boss-40.webp', '50보스': './images/boss-50.webp', '60보스': './images/boss-60.webp', '70보스': './images/boss-70.webp', '75보스': './images/boss-75.webp', '80보스': './images/boss-80.webp', '85보스': './images/boss-85.webp', '90보스': './images/boss-90.webp', '99보스': './images/boss-99.webp', '라세리엔': './images/boss-laserien.webp', '툴칸': './images/boss-tulkan.webp', '발락': './images/boss-balak.webp', '아스녹시엘': './images/boss-asnokxiel.webp', '카시엘': './images/boss-kasiel.webp',"뒤틀린 레마넌트":"./images/boss-40.webp","뒤틀린 베나토리아":"./images/boss-50.webp","뒤틀린 샤렌나":"./images/boss-60.webp","뒤틀린 칼리브락스":"./images/boss-70.webp","뒤틀린 아르칸다르":"./images/boss-75.webp","뒤틀린 벨카르":"./images/boss-80.webp","사바토":"./images/boss-85.webp","말록":"./images/boss-90.webp","샤를레":"./images/boss-99.webp","라벤나":"./images/boss-ravenna.webp","바솔로뮤":"./images/boss-bartholomew.webp","타론":"./images/boss-taron.webp","라세리엔(신규)":"./images/boss-laserien.webp","툴칸(신규)":"./images/boss-tulkan.webp","발락헤이즈":"./images/boss-balak.webp","제누스":"./images/boss-jenus.webp","아스녹시엘(신규)":"./images/boss-asnokxiel.webp","카시엘(신규)":"./images/boss-kasiel.webp"};
@@ -7378,7 +7503,7 @@ async function classV144ResetTest(){
       <label>등급<select id="class-v150-grade"><option value="">없음</option><option>일반</option><option>고급</option><option>희귀</option><option>영웅</option><option>전설</option></select></label>
       <label>기준가 (다이아)<input id="class-v150-price" type="number" min="0" step="1" required></label>
       <label>분배 상태<select id="class-v150-status"><option value="waiting">분배 대기</option><option value="completed">분배완료</option></select></label>
-      <div class="class-v150-buttons"><button type="button" onclick="classV150CloseItemEdit()">취소</button><button id="class-v150-submit" type="submit">저장</button></div>
+      <div class="class-v150-buttons"><button type="button" onclick="classV150CloseItemEdit()">취소</button><button id="class-v150-submit" type="submit">수정 반영</button></div>
     </form>
   </div>
 </div>
@@ -7387,8 +7512,9 @@ let classV150EditingItemId = null;
 let classV150EditingSaving = false;
 function classV150OpenItemEdit(itemId){
   if(typeof isCurrentAdmin!=='function'||!isCurrentAdmin()){alert('운영진 이상만 수정할 수 있습니다.');return;}
-  const item=db.items.find(i=>String(i.id)===String(itemId));
-  if(!item){alert('아이템을 찾을 수 없습니다.');return;}
+  const liveItem=db.items.find(i=>String(i.id)===String(itemId));
+  if(!liveItem){alert('아이템을 찾을 수 없습니다.');return;}
+  const item=classBulkItemView(liveItem);
   classV150EditingItemId=String(item.id);
   document.getElementById('class-v150-name').value=itemDisplayName(item.name);
   classCatalogPrepareEdit(item);
@@ -7406,7 +7532,7 @@ function classV150CloseItemEdit(){
 }
 async function classV150SaveItemEdit(ev){
   ev.preventDefault();
-  if(classV150EditingSaving)return;
+  if(classV150EditingSaving||classBulkState.item?.busy)return;
   if(typeof isCurrentAdmin!=='function'||!isCurrentAdmin()){alert('운영진 이상만 수정할 수 있습니다.');return;}
   const item=db.items.find(i=>String(i.id)===classV150EditingItemId);
   if(!item){alert('아이템을 찾지 못했습니다.');return;}
@@ -7418,27 +7544,11 @@ async function classV150SaveItemEdit(ev){
   const status=document.getElementById('class-v150-status').value;
   if(!name||!['장비','스킬북','편린','기타'].includes(category)||!['','일반','고급','희귀','영웅','전설'].includes(grade)||!Number.isSafeInteger(price)||price<0){alert('이름, 분류, 등급 및 기준가를 확인해 주세요.');return;}
   const wrongCategory=classCatalogWrongCategory(name,category);if(wrongCategory){alert('이 아이템은 '+wrongCategory+' 종류입니다. 종류를 변경해 주세요.');return;}
-  const previous={name:item.name,category:item.category,grade:item.grade,price:item.price,distributed:item.distributed,distributedAtMs:item.distributedAtMs};
-  const previouslyDistributed=!!item.distributed;
-  item.name=name;item.category=category;item.grade=grade;item.price=price;
-  item.distributed=status==='completed';
-  item.distributedAtMs=item.distributed?(previouslyDistributed?(Number(previous.distributedAtMs)||0):Date.now()):0;
-  classV150EditingSaving=true;
-  const submit=document.getElementById('class-v150-submit');submit.disabled=true;
-  classSaveIndicator('아이템 수정 저장 중');
-  try{
-    await saveDB();
-    classSaveIndicator('아이템 수정 저장 완료');
-    classV150EditingSaving=false;
-    classV150CloseItemEdit();
-    renderItems();renderAdminItemList();
-  }catch(err){
-    Object.assign(item,previous);
-    classSaveIndicator('아이템 수정 저장 실패',true);
-    alert('아이템 수정 저장에 실패했습니다. 서버 연결 및 권한을 확인해 주세요.');
-    if(typeof classRestoreLastServerView==='function')classRestoreLastServerView();
-    renderItems();
-  }finally{classV150EditingSaving=false;submit.disabled=false;}
+  if(!classBulkIsOpen('item'))openItemManageModal();
+  classBulkStageItem(item,{name,category,grade,price,distributed:status==='completed'});
+  classV150CloseItemEdit();
+  const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=true;
+  renderAdminItemList();
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('class-v150-item-modal')?.hidden===false)classV150CloseItemEdit();});
 </script>
@@ -7648,7 +7758,7 @@ html body #class-home .class-home-lower-grid .class-routing-zone-name,html body 
 <style id="class-route-style">
 #class-route-dialog{width:min(850px,96vw);max-height:92dvh;overflow:auto;background:#fff;color:#222;border:1px solid #d5d5d5;border-radius:14px;padding:18px;margin:auto;box-shadow:0 12px 50px #0004}#class-route-dialog::backdrop{background:#0009}#class-route-dialog button{cursor:pointer}#class-route-dialog .route-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}#class-route-dialog .route-action{background:#252525;color:white;border-radius:7px;padding:8px 14px;font-weight:700}#class-route-dialog .route-action:disabled{opacity:.5}#route-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.route-weekday{text-align:center;font-size:12px;color:#666}.route-cell{border:1px solid #ddd;border-radius:6px;background:#fafafa;text-align:left;padding:6px;min-height:78px;min-width:0;color:#222;overflow:hidden}.route-cell strong,.route-cell small{display:block;overflow-wrap:anywhere}.route-cell small{font-size:11px;line-height:1.35;margin-top:3px}.route-cell.selected{border:2px solid #333;background:#eee}.route-cell.today strong{color:#956b36}#class-route-dialog .route-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#class-route-dialog select,#class-route-dialog input[type=text]{display:block;width:100%;border:1px solid #ccc;background:white;color:#222;border-radius:7px;padding:8px;margin-top:4px}#class-route-dialog .route-checks{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:8px 0}#class-route-dialog input[type=checkbox]{accent-color:#333}#route-status{font-size:12px;color:#555;margin-top:8px}@media(max-width:560px){#class-route-dialog{padding:10px}.route-cell{padding:3px;min-height:68px}.route-cell small{font-size:9px}#route-grid{gap:2px}}
 </style>
-<dialog id="class-route-dialog" aria-label="루팅 및 폭젠 관리"><div class="route-bar"><strong style="font-size:19px">루팅&amp;폭젠</strong><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="route-bar"><button type="button" class="route-action" onclick="classRouteMove(-1)">‹</button><strong id="route-month"></strong><button type="button" class="route-action" onclick="classRouteMove(1)">›</button></div><div class="route-tabs"><button id="route-tab-boss" type="button" onclick="classRouteTab('boss')">보스 루팅</button><button id="route-tab-zone" type="button" onclick="classRouteTab('zone')">폭젠 자리</button></div><div id="route-boss-panel"><div id="route-grid"></div><hr style="margin:14px 0;border-color:#ddd"><strong id="route-date"></strong><div class="route-checks"><label><input type="checkbox" id="route-boss-라세리엔"> 라세리엔</label><label><input type="checkbox" id="route-boss-툴칸"> 툴칸</label><label><input type="checkbox" id="route-boss-발락헤이즈"> 발락헤이즈</label><label><input type="checkbox" id="route-boss-제누스"> 제누스</label></div><div class="route-fields"><label>라세리엔 서버<select id="route-laser" onchange="document.getElementById('route-boss-라세리엔').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>툴칸 서버<select id="route-tulkan" onchange="document.getElementById('route-boss-툴칸').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>발락헤이즈 서버<select id="route-balak" onchange="document.getElementById('route-boss-발락헤이즈').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>제누스 서버<select id="route-jenus" onchange="document.getElementById('route-boss-제누스').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label></div><button id="route-save" type="button" class="route-action" style="width:100%" onclick="classRouteSave()">저장</button><div id="route-status" role="status"></div></div><div id="route-week-panel" hidden><p style="font-size:13px;margin:8px 0">매주 일요일 22:00 ~ 다음 일요일 21:59 (한국시간)</p><table class="route-week-table"><thead><tr><th>적용 기간</th><th>12시 방향</th><th>3시 방향</th></tr></thead><tbody id="route-week-rows"></tbody></table><div class="route-bar" style="margin-top:14px"><button type="button" id="route-week-save" class="route-action" onclick="classRouteWeekSave()">저장</button></div><div id="route-week-status" role="status"></div></div></dialog><style>.route-tabs{display:flex;gap:8px;margin-bottom:12px}.route-tabs button{flex:1;border:1px solid #ccc;border-radius:7px;padding:9px;background:#fff;color:#222}.route-tabs button[aria-pressed=true]{background:#252525;color:#fff}.route-week-table{width:100%;border-collapse:collapse;font-size:13px;color:#222}.route-week-table th,.route-week-table td{padding:8px 5px;border-bottom:1px solid #ddd;text-align:left}.route-week-table small{display:block;color:#666}.route-week-table select{min-width:70px}#route-week-status{font-size:12px;color:#555}</style>
+<dialog id="class-route-dialog" aria-label="루팅 및 폭젠 관리"><div class="route-bar"><strong style="font-size:19px">루팅&amp;폭젠</strong><button type="button" onclick="classRouteClose()" aria-label="닫기">✕</button></div><div class="route-bar"><button type="button" class="route-action" onclick="classRouteMove(-1)">‹</button><strong id="route-month"></strong><button type="button" class="route-action" onclick="classRouteMove(1)">›</button></div><div class="route-tabs"><button id="route-tab-boss" type="button" onclick="classRouteTab('boss')">보스 루팅</button><button id="route-tab-zone" type="button" onclick="classRouteTab('zone')">폭젠 자리</button></div><div id="route-boss-panel"><div id="route-grid"></div><hr style="margin:14px 0;border-color:#ddd"><strong id="route-date"></strong><div class="route-checks"><label><input type="checkbox" id="route-boss-라세리엔"> 라세리엔</label><label><input type="checkbox" id="route-boss-툴칸"> 툴칸</label><label><input type="checkbox" id="route-boss-발락헤이즈"> 발락헤이즈</label><label><input type="checkbox" id="route-boss-제누스"> 제누스</label></div><div class="route-fields"><label>라세리엔 서버<select id="route-laser" onchange="document.getElementById('route-boss-라세리엔').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>툴칸 서버<select id="route-tulkan" onchange="document.getElementById('route-boss-툴칸').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>발락헤이즈 서버<select id="route-balak" onchange="document.getElementById('route-boss-발락헤이즈').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label><label>제누스 서버<select id="route-jenus" onchange="document.getElementById('route-boss-제누스').checked=!!this.value"><option value="">미등록</option><option value="1">1서버</option><option value="2">2서버</option><option value="3">3서버</option><option value="이벤트쟁">이벤트쟁</option></select></label></div><div id="route-status" role="status"></div></div><div id="route-week-panel" hidden><p style="font-size:13px;margin:8px 0">매주 일요일 22:00 ~ 다음 일요일 21:59 (한국시간)</p><table class="route-week-table"><thead><tr><th>적용 기간</th><th>12시 방향</th><th>3시 방향</th></tr></thead><tbody id="route-week-rows"></tbody></table><div id="route-week-status" role="status"></div></div><div class="class-bulk-footer" id="bulk-route"><span id="route-bulk-count" role="status">변경사항 없음</span><button type="button" onclick="classRouteReset()">변경 취소</button><button type="button" id="route-save" onclick="classRouteSave()">수정내용 일괄 저장</button></div></dialog><style>.route-tabs{display:flex;gap:8px;margin-bottom:12px}.route-tabs button{flex:1;border:1px solid #ccc;border-radius:7px;padding:9px;background:#fff;color:#222}.route-tabs button[aria-pressed=true]{background:#252525;color:#fff}.route-week-table{width:100%;border-collapse:collapse;font-size:13px;color:#222}.route-week-table th,.route-week-table td{padding:8px 5px;border-bottom:1px solid #ddd;text-align:left}.route-week-table small{display:block;color:#666}.route-week-table select{min-width:70px}#route-week-status{font-size:12px;color:#555}</style>
 
 <style>
 #siege-notice-dialog,#siege-notice-editor{width:min(900px,96vw);max-height:90dvh;overflow:auto;margin:auto;padding:22px;border:1px solid #d6c8b8;border-radius:15px;background:#fffaf5;color:#35291f;box-shadow:0 12px 50px #0005}#siege-notice-dialog::backdrop,#siege-notice-editor::backdrop{background:#0009}.siege-notice-heading{font-size:20px;font-weight:800;margin-bottom:15px}.siege-notice-scroll{overflow-x:auto}.siege-notice-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}.siege-notice-table th{background:#b8443b;color:white;font-weight:750}.siege-notice-table th,.siege-notice-table td{border:1px solid #ded8d0;padding:8px 7px;text-align:center}.siege-notice-table td:first-child{white-space:nowrap}.siege-notice-table td:nth-child(2){white-space:nowrap}.siege-notice-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.siege-notice-actions button,#siege-notice-editor td button{border:1px solid #b6b1a9;background:#fff;color:#333;padding:8px 12px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}.siege-notice-actions button.siege-primary{background:#292929;color:white;border-color:#292929}#siege-notice-editor input:not([type=checkbox]),#siege-notice-editor textarea{display:block;width:100%;min-width:65px;background:white;color:#222;border:1px solid #c9c4be;border-radius:6px;padding:7px;font-size:13px}#siege-notice-editor label{display:block;margin:9px 0;font-size:13px}#siege-notice-editor input[type=checkbox]{accent-color:#292929}#siege-editor-status{font-size:12px;margin-top:8px}#siege-notice-admin-button[hidden]{display:none!important}@media(max-width:600px){#siege-notice-dialog,#siege-notice-editor{padding:12px}.siege-notice-table{font-size:11px}.siege-notice-table th,.siege-notice-table td{padding:6px 4px}.siege-notice-table td:nth-child(2){white-space:normal;min-width:92px}#siege-notice-editor .siege-notice-table{min-width:550px}}

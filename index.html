@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta name="class-build-id" content="CLASS_BUILD_20261229_V328_BULK_ADMIN_SAVE">
+    <meta name="class-build-id" content="CLASS_BUILD_20261229_V330_BULK_BW_NO_DIST">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -604,16 +604,7 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
 </style>
 <style id="class-v253-coin-image">#class-quiz-root #cq-coins{flex-shrink:0;text-align:center}#cq-coin-slots{display:flex;gap:3px;justify-content:center;align-items:center}#class-quiz-root .cq-coin-icon{display:block;width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 1px 1px #80521b45)}#class-quiz-root .cq-coin-icon.empty{opacity:.23;filter:grayscale(1)}#class-quiz-root #cq-recharge{letter-spacing:0;white-space:nowrap}@media(max-width:480px){#class-quiz-root .cq-coin-icon{width:21px;height:21px}#cq-coin-slots{gap:2px}#class-quiz-root #cq-coins{padding:7px 6px}#class-quiz-root #cq-recharge{font-size:10px!important}}</style>
 <style id="class-v313-boss-labels">#boss-reg-modal .boss-reg-name{min-width:160px;white-space:normal;overflow-wrap:anywhere} @media(max-width:600px){#boss-reg-modal .boss-reg-name{min-width:0;width:116px;flex:0 0 116px;line-height:1.4}}</style>
-<style id="class-v328-bulk-style">
-.class-bulk-footer{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid #a78a6260;background:#f8f4ee;color:#493720;flex-shrink:0}
-.class-bulk-footer span{font-size:12px;flex:1;min-width:85px}
-.class-bulk-footer button{border:1px solid #af9d85;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700;background:#fff;color:#493720;cursor:pointer}
-.class-bulk-footer button:last-child{background:#87613c;color:#fff;border-color:#87613c}
-.class-bulk-footer button:disabled{opacity:.45;cursor:default}
-#class-route-dialog .class-bulk-footer{position:sticky;bottom:0;margin-top:12px}
-#route-grid .route-dirty{border-color:#a97836;background:#fff1d7}
-@media(max-width:550px){.class-bulk-footer span{flex-basis:100%}.class-bulk-footer button{flex:1}}
-</style>
+
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen"><div id="class-v131-save-indicator" role="status" aria-live="polite"></div>
 
@@ -991,7 +982,6 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                     <div class="space-y-2" id="admin-item-list"></div>
                 </details>
             </div>
-            <div class="class-bulk-footer" id="bulk-item"></div>
         </div>
     </div>
 
@@ -1034,7 +1024,6 @@ html body #app-container #class-pages #class-siege-system table.class-v45-table 
                 <p class="text-xs text-slate-400">기준 순서 변경은 분배 관리 → 분배 기준의 실제 목록에서 ▲ ▼ 버튼을 눌러 진행하세요. 이 창에서는 기준의 이름·등급·가격·비고를 수정할 수 있습니다.</p>
                 <div id="admin-tier-list" class="space-y-2"></div>
             </div>
-            <div class="class-bulk-footer" id="bulk-tier"></div>
         </div>
     </div>
 
@@ -2317,9 +2306,9 @@ const subscriptions={
         function openTierManageModal() {
             if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); return; }
             renderAdminTierList();
-            document.getElementById('tier-manage-modal').classList.remove('hidden');classBulkInit('tier');
+            document.getElementById('tier-manage-modal').classList.remove('hidden');
         }
-        function closeTierManageModal() { if(!classBulkClose('tier'))return; document.getElementById('tier-manage-modal').classList.add('hidden'); renderTiers(); }
+        function closeTierManageModal() { document.getElementById('tier-manage-modal').classList.add('hidden'); renderTiers(); }
         function tierGrade(tier) {
             if (tier && Object.prototype.hasOwnProperty.call(tier, 'grade')) {
                 return ['일반','고급','희귀','영웅','전설'].includes(tier.grade) ? tier.grade : '일반';
@@ -2343,7 +2332,6 @@ const subscriptions={
         }
         let tierReorderSaving = false;
         async function moveTier(index, step) {
-            if(!classBulkAllowImmediate('tier'))return;
             if (!isCurrentAdmin()) return alert('관리자 권한이 필요합니다.');
             if (tierReorderSaving) return;
             if (!Number.isInteger(index) || index < 0 || index >= db.tiers.length || ![-1,1].includes(step)) return;
@@ -2370,7 +2358,6 @@ const subscriptions={
             }
         }
         function renderAdminTierList() {
-            if(classBulkIsOpen('tier')&&classBulkDirty('tier'))return;
             document.getElementById('admin-tier-list').innerHTML = db.tiers.map((tier,index) => `
                 <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-700 space-y-2">
                     <div class="grid grid-cols-2 gap-2">
@@ -2384,12 +2371,10 @@ const subscriptions={
                         <input id="tier-price-${index}" type="number" min="0" placeholder="미정은 비워두기" value="${tier.price == null ? '' : Number(tier.price)}" class="bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
                         <input id="tier-note-${index}" placeholder="분배 방식/비고" value="${escapeAttribute(tier.note||'')}" class="bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
                     </div>
-                    <div class="flex justify-end gap-2"><button type="button" onclick="deleteTier(${index})" class="bg-red-500/20 text-red-300 px-3 py-2 rounded text-xs">삭제</button></div>
+                    <div class="flex justify-end gap-2"><button type="button" onclick="saveTier(${index})" class="bg-amber-500 text-slate-950 font-bold px-3 py-2 rounded text-xs">수정 저장</button><button type="button" onclick="deleteTier(${index})" class="bg-red-500/20 text-red-300 px-3 py-2 rounded text-xs">삭제</button></div>
                 </div>`).join('') || '<p class="text-slate-400 text-sm">등록된 기준이 없습니다.</p>';
-            if(classBulkIsOpen('tier'))classBulkInit('tier');
         }
         function addTier() {
-            if(!classBulkAllowImmediate('tier'))return;
             const name = document.getElementById('new-tier-name').value.trim();
             const raw = document.getElementById('new-tier-price').value.trim();
             const price = raw === '' ? null : Number(raw);
@@ -2401,8 +2386,15 @@ const subscriptions={
             ['new-tier-name','new-tier-price','new-tier-note'].forEach(id=>document.getElementById(id).value='');
             renderAdminTierList(); renderTiers();
         }
+        function saveTier(index) {
+            const name = document.getElementById(`tier-name-${index}`).value.trim();
+            const raw = document.getElementById(`tier-price-${index}`).value.trim();
+            const price = raw === '' ? null : Number(raw);
+            if (!name || (price !== null && (!Number.isFinite(price) || price < 0))) { alert('이름과 올바른 기준가를 입력하세요.'); return; }
+            db.tiers[index] = {name,price,grade:document.getElementById(`tier-grade-${index}`).value,category:document.getElementById(`tier-category-${index}`).value,note:document.getElementById(`tier-note-${index}`).value.trim()};
+            saveDB(); renderAdminTierList(); renderTiers();
+        }
         function deleteTier(index) {
-            if(!classBulkAllowImmediate('tier'))return;
             if (!confirm(`"${db.tiers[index].name}" 기준을 삭제할까요?`)) return;
             db.tiers.splice(index,1); saveDB(); renderAdminTierList(); renderTiers();
         }
@@ -2873,16 +2865,18 @@ function renderClassRanking(){
                 if (!isCurrentAdmin()) return alert('관리자 권한이 필요합니다.');
                 const item = db.items.find(i => String(i.id) === String(gradeSelect.dataset.itemId));
                 if (!item) return;
-                classBulkStageItem(item,{grade:gradeSelect.value,name:itemDisplayName(item.name)});renderAdminItemList();
+                item.grade = gradeSelect.value;
+                item.name = itemDisplayName(item.name);
+                saveDB(); renderAdminItemList(); renderItems();
                 return;
             }
             const select = event.target.closest('select[data-item-action="status"]');
             if (!select) return;
             const item = db.items.find(i => String(i.id) === String(select.dataset.itemId));
             if (!item) { alert('아이템을 찾지 못했습니다.'); return; }
-            classBulkStageItem(item,{distributed:select.value==='done'});renderAdminItemList();
+            setItemDistributionStatusByIndex(db.items.indexOf(item), select.value);
         });
-        function editAdminItemByIndex(index) { const item = db.items[index]; if (item) classV150OpenItemEdit(item.id); }
+        function editAdminItemByIndex(index) { const item = db.items[index]; if (item) editAdminItem(item.id); }
         function deleteAdminItemByIndex(index) { const item = db.items[index]; if (item) deleteAdminItem(item.id); }
 
         async function applyItem(itemId) {
@@ -4503,22 +4497,21 @@ const kstWeek=calendarWeekKey();
         window.addEventListener('pageshow',()=>{window.__classDisplayedKstWeek=null;});
 
         // V328: edit drafts never enter db until the server transaction succeeds.
-        const classBulkIds={member:['user-manage-modal','user-manage-list'],tier:['tier-manage-modal','admin-tier-list'],score:['boss-score-edit-modal','boss-score-edit-list'],item:['item-manage-modal','admin-item-list']};
+        const classBulkIds={member:['user-manage-modal','user-manage-list'],score:['boss-score-edit-modal','boss-score-edit-list']};
         const classBulkState={};
         const classBulkEl=id=>document.getElementById(id);
         const classBulkCanon=v=>Array.isArray(v)?v.map(classBulkCanon):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,classBulkCanon(v[k])])):v;
         const classBulkEqual=(a,b)=>JSON.stringify(classBulkCanon(a))===JSON.stringify(classBulkCanon(b));
         const classBulkIsOpen=k=>Boolean(classBulkEl(classBulkIds[k][0])&&!classBulkEl(classBulkIds[k][0]).classList.contains('hidden'));
         const classBulkControls=k=>Array.from(classBulkEl(classBulkIds[k][1]).querySelectorAll('input:not(:disabled),select:not(:disabled)'));
-        function classBulkReset(k){classBulkState[k]={owner:cloudUser?.uid,busy:false,items:new Map(),base:null};}
+        function classBulkReset(k){classBulkState[k]={owner:cloudUser?.uid,busy:false,base:null};}
         function classBulkInit(k){
-          classBulkReset(k);const state=classBulkState[k];state.base=clone(k==='tier'?window.__sharedData?.tiers??null:k==='score'?window.__sharedData?.bossScores??null:null);
-          if(k==='tier')state.tiers=clone(db.tiers);
+          classBulkReset(k);const state=classBulkState[k];state.base=clone(k==='score'?window.__sharedData?.bossScores??null:null);
           for(const el of classBulkControls(k))el.dataset.bulkInitial=el.value;
           classBulkRefresh(k);
         }
-        function classBulkDirty(k){const state=classBulkState[k];if(!state)return false;if(k==='item')return state.items.size>0;return classBulkControls(k).some(el=>el.dataset.bulkInitial!==undefined&&el.value!==el.dataset.bulkInitial);}
-        function classBulkCount(k){if(k==='item')return classBulkState[k]?.items.size||0;const changed=classBulkControls(k).filter(el=>el.dataset.bulkInitial!==undefined&&el.value!==el.dataset.bulkInitial);if(k==='member')return new Set(changed.map(el=>el.closest('[data-bulk-member]')?.dataset.bulkMember)).size;if(k==='tier')return new Set(changed.map(el=>el.id.split('-').pop())).size;return changed.length;}
+        function classBulkDirty(k){const state=classBulkState[k];if(!state)return false;return classBulkControls(k).some(el=>el.dataset.bulkInitial!==undefined&&el.value!==el.dataset.bulkInitial);}
+        function classBulkCount(k){const changed=classBulkControls(k).filter(el=>el.dataset.bulkInitial!==undefined&&el.value!==el.dataset.bulkInitial);if(k==='member')return new Set(changed.map(el=>el.closest('[data-bulk-member]')?.dataset.bulkMember)).size;return changed.length;}
         function classBulkRefresh(k,message){
           const footer=classBulkEl('bulk-'+k);if(!footer)return;const state=classBulkState[k],n=classBulkCount(k);
           footer.replaceChildren();const status=document.createElement('span');status.setAttribute('role','status');status.textContent=message||(n?n+'건 저장 대기':'변경사항 없음');footer.append(status);
@@ -4528,8 +4521,7 @@ const kstWeek=calendarWeekKey();
         function classBulkClose(k){if(classBulkState[k]?.busy)return false;if(classBulkDirty(k)&&!confirm('저장하지 않은 수정내용을 취소하고 닫을까요?'))return false;classBulkReset(k);return true;}
         function classBulkDiscard(k){
           if(classBulkState[k]?.busy||!confirm('저장하지 않은 변경사항을 모두 취소할까요?'))return;
-          if(k==='item'){classBulkReset(k);renderAdminItemList();}
-          else {for(const el of classBulkControls(k))if(el.dataset.bulkInitial!==undefined)el.value=el.dataset.bulkInitial;classBulkReset(k);if(k==='member')openUserManageModal();if(k==='tier')renderAdminTierList();if(k==='score')openBossScoreEditModal();}
+          for(const el of classBulkControls(k))if(el.dataset.bulkInitial!==undefined)el.value=el.dataset.bulkInitial;classBulkReset(k);if(k==='member')openUserManageModal();if(k==='score')openBossScoreEditModal();
           classBulkRefresh(k);
         }
         function classBulkAllowImmediate(k){if(classBulkState[k]?.busy)return false;if(classBulkIsOpen(k)&&classBulkDirty(k)){alert('일괄 저장 또는 변경 취소 후 진행해 주세요.');return false;}return true;}
@@ -4553,31 +4545,11 @@ const kstWeek=calendarWeekKey();
           }
           return results;
         }
-        function classBulkItemFields(x){return {name:x.name,category:x.category,grade:x.grade||itemRarity(x.name)||'',price:Number(x.price)||0,distributed:!!x.distributed,distributedAtMs:x.distributed?Number(x.distributedAtMs)||0:0};}
-        function classBulkItemView(item){return {...item,...(classBulkState.item?.items.get(String(item.id))?.patch||{})};}
-        function classBulkStageItem(item,patch){
-          if(!isCurrentAdmin()||!classBulkIsOpen('item')||classBulkState.item?.busy)return;
-          const state=classBulkState.item,id=String(item.id),old=state.items.get(id),base=old?.base||classBulkItemFields(item),next={...base,...old?.patch,...patch};
-          next.distributedAtMs=next.distributed?(base.distributed?base.distributedAtMs:(next.distributedAtMs||Date.now())):0;
-          const changed=Object.fromEntries(Object.keys(base).filter(k=>!classBulkEqual(next[k],base[k])).map(k=>[k,next[k]]));
-          if(Object.keys(changed).length)state.items.set(id,{base,patch:changed});else state.items.delete(id);
-          classBulkRefresh('item');
-        }
         async function classBulkSave(k){
           const state=classBulkState[k];if(!state||state.busy||!classBulkDirty(k)||!cloudReady||!cloudManager()||state.owner!==cloudUser?.uid)return;
           let changes=[],sharedKey=null,sharedValue=null;
           try{
             if(k==='member')changes=classBulkMemberChanges();
-            if(k==='item')changes=[...state.items].map(([id,x])=>({path:'items/'+id,expected:x.base,patch:{...x.patch,...(x.patch.distributed===true?{distributedAtMs:Date.now()}: {})},item:true}));
-            if(k==='tier'){
-              sharedKey='tiers';sharedValue=state.tiers.map((old,i)=>{
-                const ids=['name','price','grade','category','note'],fields=Object.fromEntries(ids.map(f=>[f,classBulkEl('tier-'+f+'-'+i)]));
-                if(ids.every(f=>fields[f].value===fields[f].dataset.bulkInitial))return old;
-                const name=fields.name.value.trim(),raw=fields.price.value.trim(),price=raw===''?null:Number(raw);
-                if(!name||(price!==null&&(!Number.isFinite(price)||price<0)))throw Error('분배 기준 이름과 가격을 확인해 주세요.');
-                return {...old,name,price,grade:fields.grade.value,category:fields.category.value,note:fields.note.value.trim()};
-              });
-            }
             if(k==='score'){
               sharedKey='bossScores';sharedValue={...db.bossScores};
               for(const el of classBulkControls(k)){if(el.value===el.dataset.bulkInitial)continue;const n=el.dataset.bulkScore,score=Number(el.value);if(classBossOld.has(n)||!Object.prototype.hasOwnProperty.call(sharedValue,n)||el.value.trim()===''||!Number.isSafeInteger(score)||score<0)throw Error('보스 배점은 0 이상의 정수로 입력하세요.');sharedValue[n]=score;}
@@ -4590,35 +4562,33 @@ const kstWeek=calendarWeekKey();
               if(!cloudManager()||cloudUser?.uid!==state.owner)throw Error('권한이 변경되었습니다.');
               if(sharedKey){const ref=store.doc('guildData/main'),snap=await tx.get(ref);if(!snap.exists||!classBulkEqual(snap.data()[sharedKey]??null,state.base))throw Error('다른 운영진이 수정했습니다. 변경 취소 후 최신 목록을 확인해 주세요.');tx.update(ref,{[sharedKey]:sharedValue});return;}
               const refs=changes.map(x=>store.doc(x.path)),snaps=await Promise.all(refs.map(ref=>tx.get(ref)));
-              changes.forEach((x,i)=>{const snap=snaps[i];if(!snap.exists)throw Error('수정 대상이 삭제되었습니다. 변경 취소 후 다시 확인해 주세요.');const raw=snap.data(),live=x.item?classBulkItemFields(raw):raw;
-                if(!x.item&&!x.guest&&raw.approved===false)throw Error('가입 상태가 변경되었습니다.');
+              changes.forEach((x,i)=>{const snap=snaps[i];if(!snap.exists)throw Error('수정 대상이 삭제되었습니다. 변경 취소 후 다시 확인해 주세요.');const raw=snap.data(),live=raw;
+                if(!x.guest&&raw.approved===false)throw Error('가입 상태가 변경되었습니다.');
                 for(const field of Object.keys(x.patch)){
-                  const v=x.item?live[field]:classBulkMemberValue(field,live[field]);
+                  const v=classBulkMemberValue(field,live[field]);
                   if(!classBulkEqual(v,x.expected[field]))throw Error('다른 운영진이 같은 항목을 수정했습니다. 변경 취소 후 최신 목록을 확인해 주세요.');
                 }
                 // Role permission must also hold against current server data, not just the old rendered row.
-                if(!x.item&&!x.guest&&x.patch.role!==undefined&&(raw.role==='web_admin'||(!cloudAdmin()&&raw.role==='master')))throw Error('권한 변경이 제한된 계정입니다.');
+                if(!x.guest&&x.patch.role!==undefined&&(raw.role==='web_admin'||(!cloudAdmin()&&raw.role==='master')))throw Error('권한 변경이 제한된 계정입니다.');
               });
               changes.forEach((x,i)=>tx.update(refs[i],x.patch));
             });
             if(cloudUser?.uid===state.owner&&cloudManager()){
               if(sharedKey){window.__sharedData[sharedKey]=clone(sharedValue);}
-              else for(const x of changes){const [coll,id]=x.path.split('/'),map=coll==='items'?itemDocs:coll==='users'?profileDocs:guestDocs;if(map.has(id))map.set(id,{...map.get(id),...x.patch});}
+              else for(const x of changes){const [coll,id]=x.path.split('/'),map=coll==='users'?profileDocs:guestDocs;if(map.has(id))map.set(id,{...map.get(id),...x.patch});}
               buildCloudView();
               for(const el of classBulkControls(k))if(el.dataset.bulkInitial!==undefined)el.dataset.bulkInitial=el.value;
               classBulkReset(k);
               if(k==='member')openUserManageModal();
-              if(k==='tier')renderAdminTierList();
               if(k==='score')openBossScoreEditModal();
-              if(k==='item')renderAdminItemList();
               classBulkRefresh(k,'저장 완료');
             }
           }catch(e){classBulkRefresh(k,'저장 실패 · 수정내용 유지');alert('일괄 저장 실패: '+errorText(e));}
           finally{state.busy=false;modal.inert=false;if(classBulkState[k]===state)classBulkRefresh(k,'저장 실패 · 수정내용 유지');}
         }
-        document.addEventListener('input',e=>{for(const k of ['member','tier','score'])if(classBulkIsOpen(k)&&classBulkEl(classBulkIds[k][1]).contains(e.target))classBulkRefresh(k);});
-        document.addEventListener('change',e=>{for(const k of ['member','tier','score'])if(classBulkIsOpen(k)&&classBulkEl(classBulkIds[k][1]).contains(e.target))classBulkRefresh(k);});
-        window.classBulkDetach=()=>{window.classRouteDetach?.();const editor=document.getElementById('class-v150-item-modal');if(editor)editor.hidden=true;for(const k of Object.keys(classBulkIds)){classBulkReset(k);classBulkEl(classBulkIds[k][0])?.classList.add('hidden');}document.getElementById('class-route-dialog')?.close();};
+        document.addEventListener('input',e=>{for(const k of ['member','score'])if(classBulkIsOpen(k)&&classBulkEl(classBulkIds[k][1]).contains(e.target))classBulkRefresh(k);});
+        document.addEventListener('change',e=>{for(const k of ['member','score'])if(classBulkIsOpen(k)&&classBulkEl(classBulkIds[k][1]).contains(e.target))classBulkRefresh(k);});
+        window.classBulkDetach=()=>{window.classRouteDetach?.();for(const k of Object.keys(classBulkIds)){classBulkReset(k);classBulkEl(classBulkIds[k][0])?.classList.add('hidden');}document.getElementById('class-route-dialog')?.close();};
         window.addEventListener('beforeunload',e=>{if(Object.keys(classBulkIds).some(k=>classBulkIsOpen(k)&&classBulkDirty(k))){e.preventDefault();e.returnValue='';}});
 
         function isMasterOrWebAdministrator() {
@@ -4718,15 +4688,14 @@ const kstWeek=calendarWeekKey();
             }
         }
 
-        function openItemManageModal() { if(classBulkIsOpen('item'))return;classBulkReset('item'); const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=false;renderAdminItemList();document.getElementById('item-manage-modal').classList.remove('hidden');classBulkRefresh('item'); }
-        function closeItemManageModal() { if(!classBulkClose('item'))return; document.getElementById('item-manage-modal').classList.add('hidden');const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=false;renderItems(); }
+        function openItemManageModal() { const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=false;renderAdminItemList();document.getElementById('item-manage-modal').classList.remove('hidden'); }
+        function closeItemManageModal() { document.getElementById('item-manage-modal').classList.add('hidden');const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=false;renderItems(); }
         function renderAdminItemList() {
             const list=document.getElementById('admin-item-list');if(!list)return;
             const count=document.getElementById('class-v323-admin-item-count');if(count)count.textContent=db.items.length+'개';
             const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold&&!fold.open){if(list.innerHTML)list.innerHTML='';return;}
             let html = '';
-            db.items.forEach((liveItem,index) => {
-                const item=classBulkItemView(liveItem);
+            db.items.forEach(item => {
                 normalizeDistributionItem(item);
                 const names = item.applicants.map(escapeDistributionText).join(', ') || '없음';
                 html += `
@@ -4735,18 +4704,31 @@ const kstWeek=calendarWeekKey();
                             <span class="text-amber-400">[${escapeDistributionText(item.category)}]</span>
                             <span class="font-bold text-white ml-1">${classCatalogNameMarkup(item)}</span>
                             <span class="text-slate-400 ml-2">(${Number(item.price || 0).toLocaleString()}다이아)</span>
-                            <div class="mt-1 text-slate-400">등급: <select aria-label="아이템 등급" data-item-action="grade" data-item-id="${escapeAttribute(item.id)}" class="bg-slate-950 border border-slate-600 text-white rounded px-1 py-1">${['','일반','고급','희귀','영웅','전설'].map(g=>`<option value="${g}" ${(item.grade ?? itemRarity(item.name) ?? '')===g?'selected':''}>${g||'없음'}</option>`).join('')}</select></div>
+                            <div class="mt-1 text-slate-400">등급: <select aria-label="아이템 등급" data-item-action="grade" data-item-id="${escapeAttribute(item.id)}" class="bg-slate-950 border border-slate-600 text-white rounded px-1 py-1">${['','일반','고급','희귀','영웅','전설'].map(g=>`<option value="${g}" ${(item.grade || itemRarity(item.name) || '')===g?'selected':''}>${g||'없음'}</option>`).join('')}</select></div>
                             <div class="mt-1 text-slate-400">신청자 ${item.applicants.length}명: ${names}</div>
                             <div class="mt-1 ${item.distributed ? 'text-emerald-400' : 'text-sky-400'}">${item.distributed ? '분배완료' : '분배 대기'}</div>
                         </div>
-                        <div class="flex flex-wrap gap-2 items-center"><select aria-label="분배 상태" data-item-action="status" data-item-id="${escapeAttribute(item.id)}" class="bg-slate-950 border border-slate-600 text-white rounded-lg px-2 py-1 cursor-pointer"><option value="progress" ${!item.distributed ? 'selected' : ''}>분배 대기</option><option value="done" ${item.distributed ? 'selected' : ''}>분배완료</option></select><button type="button" onclick="editAdminItemByIndex(${index})" class="text-amber-400 hover:text-amber-300 cursor-pointer" title="수정"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="deleteAdminItemByIndex(${index})" class="text-red-400 hover:text-red-300 cursor-pointer" title="삭제"><i class="fa-solid fa-trash"></i></button></div>
+                        <div class="flex flex-wrap gap-2 items-center"><select aria-label="분배 상태" data-item-action="status" data-item-id="${escapeAttribute(item.id)}" class="bg-slate-950 border border-slate-600 text-white rounded-lg px-2 py-1 cursor-pointer"><option value="progress" ${!item.distributed ? 'selected' : ''}>분배 대기</option><option value="done" ${item.distributed ? 'selected' : ''}>분배완료</option></select><button type="button" onclick="editAdminItemByIndex(${db.items.indexOf(item)})" class="text-amber-400 hover:text-amber-300 cursor-pointer" title="수정"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="deleteAdminItemByIndex(${db.items.indexOf(item)})" class="text-red-400 hover:text-red-300 cursor-pointer" title="삭제"><i class="fa-solid fa-trash"></i></button></div>
                     </div>
                 `;
             });
             list.innerHTML = html || '<div class="text-center py-4 text-xs text-slate-500">등록된 아이템이 없습니다.</div>';
         }
+        function setItemDistributionStatusByIndex(index, status) {
+            if (!isCurrentAdmin()) { alert('관리자 권한이 필요합니다.'); renderAdminItemList(); return; }
+            const item = db.items[index];
+            if (!item) { alert('아이템을 찾을 수 없습니다.'); renderAdminItemList(); return; }
+            const next = status === 'done';
+            if (item.distributed === next) return;
+            if (!confirm(`[${item.name}] 상태를 ${next ? '분배완료' : '분배 대기'}(으)로 변경할까요?`)) { renderAdminItemList(); return; }
+            item.distributed = next;
+            item.distributedAtMs=next?Date.now():0;
+            classSaveIndicator('분배 상태 저장 중');
+            saveDB().then(()=>classSaveIndicator('분배 상태 저장 완료'),()=>{classSaveIndicator('분배 상태 저장 실패',true);classRestoreLastServerView();});
+            renderAdminItemList();
+            renderItems();
+        }
         function addNewItem() {
-            if(!classBulkAllowImmediate('item'))return;
             classCatalogSyncGrade('new-item-name');
             const name = classCatalogFormName("new-item-name");
             const category = document.getElementById('new-item-cat').value;
@@ -4786,7 +4768,6 @@ const kstWeek=calendarWeekKey();
             saveDB().catch(()=>classRestoreLastServerView());renderAdminItemList();renderItems();
         }
         function deleteAdminItem(itemId) {
-            if(!classBulkAllowImmediate('item'))return;
             const item=db.items.find(i=>String(i.id)===String(itemId));
             if(!item||!confirm(`[${item.name}] 아이템과 신청 기록을 모두 삭제할까요?`))return;
             db.items=db.items.filter(i=>String(i.id)!==String(itemId));
@@ -7503,7 +7484,7 @@ async function classV144ResetTest(){
       <label>등급<select id="class-v150-grade"><option value="">없음</option><option>일반</option><option>고급</option><option>희귀</option><option>영웅</option><option>전설</option></select></label>
       <label>기준가 (다이아)<input id="class-v150-price" type="number" min="0" step="1" required></label>
       <label>분배 상태<select id="class-v150-status"><option value="waiting">분배 대기</option><option value="completed">분배완료</option></select></label>
-      <div class="class-v150-buttons"><button type="button" onclick="classV150CloseItemEdit()">취소</button><button id="class-v150-submit" type="submit">수정 반영</button></div>
+      <div class="class-v150-buttons"><button type="button" onclick="classV150CloseItemEdit()">취소</button><button id="class-v150-submit" type="submit">저장</button></div>
     </form>
   </div>
 </div>
@@ -7512,9 +7493,8 @@ let classV150EditingItemId = null;
 let classV150EditingSaving = false;
 function classV150OpenItemEdit(itemId){
   if(typeof isCurrentAdmin!=='function'||!isCurrentAdmin()){alert('운영진 이상만 수정할 수 있습니다.');return;}
-  const liveItem=db.items.find(i=>String(i.id)===String(itemId));
-  if(!liveItem){alert('아이템을 찾을 수 없습니다.');return;}
-  const item=classBulkItemView(liveItem);
+  const item=db.items.find(i=>String(i.id)===String(itemId));
+  if(!item){alert('아이템을 찾을 수 없습니다.');return;}
   classV150EditingItemId=String(item.id);
   document.getElementById('class-v150-name').value=itemDisplayName(item.name);
   classCatalogPrepareEdit(item);
@@ -7532,7 +7512,7 @@ function classV150CloseItemEdit(){
 }
 async function classV150SaveItemEdit(ev){
   ev.preventDefault();
-  if(classV150EditingSaving||classBulkState.item?.busy)return;
+  if(classV150EditingSaving)return;
   if(typeof isCurrentAdmin!=='function'||!isCurrentAdmin()){alert('운영진 이상만 수정할 수 있습니다.');return;}
   const item=db.items.find(i=>String(i.id)===classV150EditingItemId);
   if(!item){alert('아이템을 찾지 못했습니다.');return;}
@@ -7544,11 +7524,27 @@ async function classV150SaveItemEdit(ev){
   const status=document.getElementById('class-v150-status').value;
   if(!name||!['장비','스킬북','편린','기타'].includes(category)||!['','일반','고급','희귀','영웅','전설'].includes(grade)||!Number.isSafeInteger(price)||price<0){alert('이름, 분류, 등급 및 기준가를 확인해 주세요.');return;}
   const wrongCategory=classCatalogWrongCategory(name,category);if(wrongCategory){alert('이 아이템은 '+wrongCategory+' 종류입니다. 종류를 변경해 주세요.');return;}
-  if(!classBulkIsOpen('item'))openItemManageModal();
-  classBulkStageItem(item,{name,category,grade,price,distributed:status==='completed'});
-  classV150CloseItemEdit();
-  const fold=document.getElementById('class-v323-admin-item-list-wrap');if(fold)fold.open=true;
-  renderAdminItemList();
+  const previous={name:item.name,category:item.category,grade:item.grade,price:item.price,distributed:item.distributed,distributedAtMs:item.distributedAtMs};
+  const previouslyDistributed=!!item.distributed;
+  item.name=name;item.category=category;item.grade=grade;item.price=price;
+  item.distributed=status==='completed';
+  item.distributedAtMs=item.distributed?(previouslyDistributed?(Number(previous.distributedAtMs)||0):Date.now()):0;
+  classV150EditingSaving=true;
+  const submit=document.getElementById('class-v150-submit');submit.disabled=true;
+  classSaveIndicator('아이템 수정 저장 중');
+  try{
+    await saveDB();
+    classSaveIndicator('아이템 수정 저장 완료');
+    classV150EditingSaving=false;
+    classV150CloseItemEdit();
+    renderItems();renderAdminItemList();
+  }catch(err){
+    Object.assign(item,previous);
+    classSaveIndicator('아이템 수정 저장 실패',true);
+    alert('아이템 수정 저장에 실패했습니다. 서버 연결 및 권한을 확인해 주세요.');
+    if(typeof classRestoreLastServerView==='function')classRestoreLastServerView();
+    renderItems();
+  }finally{classV150EditingSaving=false;submit.disabled=false;}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('class-v150-item-modal')?.hidden===false)classV150CloseItemEdit();});
 </script>
@@ -7933,6 +7929,45 @@ function showRewardPopup(item){const dialog=$('class-reward-popup');if(dialog.op
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
+<style id="class-v329-bulk-black-white">
+/* Member, boss-score and routing bulk-edit footers use the monochrome dialog palette. */
+html body :is(#bulk-member,#bulk-score,#bulk-route){
+  display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;
+  padding:12px 16px;border-top:1px solid #d5d5d5!important;
+  background:#f7f7f7!important;color:#242424!important;flex-shrink:0;
+}
+html body .class-bulk-footer > span{
+  font-size:12px;flex:1;min-width:85px;color:#333!important;-webkit-text-fill-color:#333!important;
+}
+html body .class-bulk-footer > button{
+  border:1px solid #a8a8a8!important;border-radius:8px;padding:9px 12px;
+  font-size:13px;font-weight:700;background:#fff!important;color:#262626!important;
+  -webkit-text-fill-color:#262626!important;box-shadow:none!important;cursor:pointer;
+}
+html body .class-bulk-footer > button:last-child{
+  background:#242424!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#242424!important;
+}
+html body .class-bulk-footer > button:disabled{opacity:.45;cursor:default}
+html body .class-bulk-footer > button:focus-visible{outline:2px solid #555;outline-offset:2px}
+html body #class-route-dialog .class-bulk-footer{position:sticky;bottom:0;margin-top:12px}
+html body #class-route-dialog #route-grid .route-dirty{border-color:#555!important;background:#e5e5e5!important;box-shadow:inset 0 0 0 1px #555}
+html body #class-route-dialog #route-grid .route-dirty strong::after{content:" ·";font-weight:900;color:#333}
+html body #class-route-dialog #route-grid .route-cell.today strong{color:#242424!important;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:550px){html body .class-bulk-footer > span{flex-basis:100%}html body .class-bulk-footer > button{flex:1}}
+/* Remove legacy brown surfaces/buttons that bypassed the monochrome modal theme. */
+html body #user-manage-modal :is(#class-v144-admin-tools,#arcade-guest-admin){
+  background:#f5f5f5!important;color:#242424!important;border-color:#d0d0d0!important;
+}
+html body #user-manage-modal :is(#class-v144-admin-tools,#arcade-guest-admin) button:not(.danger){
+  background:#262626!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #262626!important;
+}
+html body #user-manage-modal :is(#class-v144-admin-tools,#arcade-guest-admin) :is(div,section)[style*="border"]{border-color:#d0d0d0!important;}
+html body #user-manage-modal #arcade-guest-admin .guest-admin-body{border-top-color:#d0d0d0!important}
+html body #user-manage-modal #arcade-guest-admin > summary::after{color:#333!important}
+html body #user-manage-modal :is(#user-manage-list,#class-v144-admin-tools,#arcade-guest-admin) button:not(.danger):not(.class-v151-password-warning):not([class*="text-red"]):not([class*="bg-red"]):not([class*="text-rose"]):not([class*="bg-rose"]):not([class*="bg-slate"]):not([class*="bg-white"]):not([class*="bg-gray"]) {
+  background:#262626!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#262626!important;
+}
+</style>
 </body>
 </html>
 <style>body.arcade-guest #class-profile-crest img,body.arcade-guest #class-online-count{display:none!important}body.arcade-guest #class-profile-crest::before{content:"";width:30px;height:30px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 fill=%27%239c805c%27%3E%3Ccircle cx=%2716%27 cy=%279%27 r=%276%27/%3E%3Cpath d=%27M4 29v-3a12 12 0 0 1 24 0v3z%27/%3E%3C/svg%3E")}body.arcade-guest #user-display-power{white-space:normal!important;overflow-wrap:anywhere}body.arcade-guest #my-profile-modal label:has(#my-profile-power),body.arcade-guest #my-profile-modal label:has(#my-profile-class),body.arcade-guest #my-profile-modal #class-self-staff-setting,body.arcade-guest #my-profile-modal button[onclick="saveMyProfile()"]{display:none!important}body:not(.arcade-guest) #guest-profile-fields{display:none!important}body.arcade-guest #class-admin-link,body.arcade-guest #class-arcade-rewards{display:none!important}body.arcade-guest #class-pages .class-page:not([data-page="quiz"]){display:none!important}#reg-guild-wrap[hidden],#register-fields>div[hidden]{display:none!important}</style>
